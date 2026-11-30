@@ -380,11 +380,14 @@
 
     .tab-container.active { display: block; animation: fadeInTab 0.18s ease-out; }
 
+    /* #2: Locked full-bleed chat container with fixed bottom input bar */
     .tab-container.help-full-bleed {
       padding: 0;
       flex-direction: column;
       height: calc(100dvh - var(--nav-height) - var(--safe-bottom));
+      min-height: 0;
       overflow: hidden;
+      position: relative;
     }
 
     .tab-container.help-full-bleed.active { display: flex; }
@@ -737,6 +740,7 @@
       align-items: center;
       gap: 12px;
       flex-shrink: 0;
+      z-index: 10;
     }
 
     .help-header-meta {
@@ -765,7 +769,9 @@
 
     .chat-messages-area {
       flex: 1 1 auto;
+      min-height: 0;
       overflow-y: auto;
+      overscroll-behavior: contain;
       padding: 16px;
       display: flex;
       flex-direction: column;
@@ -782,17 +788,24 @@
     .chat-time-stamp { font-size: 11px; color: var(--text-tertiary); margin-top: 4px; padding: 0 4px; }
     .chat-bubble-row.user .chat-time-stamp { text-align: right; }
 
+    /* Locked bottom input bar */
     .help-input-bar {
-      padding: 6px 12px;
+      position: sticky;
+      bottom: 0;
+      flex-shrink: 0;
+      width: 100%;
+      padding: 8px 12px;
       background: #ffffff;
       border-top: 1px solid var(--border-light);
       display: flex;
       align-items: center;
       gap: 10px;
+      z-index: 15;
     }
 
     .help-input-field {
       flex: 1;
+      min-width: 0;
       height: 44px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-light);
@@ -806,6 +819,7 @@
     .help-send-btn {
       width: 44px;
       height: 44px;
+      flex-shrink: 0;
       border-radius: 50%;
       border: none;
       background: #e5e7eb;
@@ -880,7 +894,29 @@
       width: 100%;
     }
 
-    .disclaimer-copy { font-size: 12.5px; line-height: 1.55; color: var(--text-tertiary); margin-top: 8px; }
+    .terms-section-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 6px;
+    }
+
+    .terms-heading {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .disclaimer-copy {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .disclaimer-copy:last-child { margin-bottom: 0; }
 
     .edit-profile-view { display: none; }
     .edit-profile-view.active { display: block; }
@@ -1444,9 +1480,18 @@
           <span>Log out</span>
         </button>
 
-        <p class="disclaimer-copy">
-          Terms & Conditions: Kineo is an AI cartoon video creation tool. You are solely responsible for any misuse of the platform, and the app developer has no connection or liability for such misuse. If a video fails to generate or any other issue occurs, full responsibility rests with you.
-        </p>
+        <div class="terms-section-card">
+          <div class="terms-heading">Terms &amp; Conditions</div>
+          <p class="disclaimer-copy">
+            Kineo is an AI cartoon video creation platform. You are solely responsible for all prompts, scripts, and outputs you generate, and you must ensure your usage complies with applicable laws and does not infringe third-party rights or cause misuse. The platform developer bears no liability for user misuse or how generated content is published or distributed.
+          </p>
+          <p class="disclaimer-copy">
+            Generated videos and audio are produced by automated AI models and may vary in visual consistency, timing, or rendering outcome. Kineo is provided on an as-is basis without guarantees against generation failures, delays, or technical interruptions, and operational responsibility for your content rests with you.
+          </p>
+          <p class="disclaimer-copy">
+            Eligible subscription purchases include a 7-day refund policy subject to verification and applicable terms. Please reach out through official support channels within 7 days of purchase if you request a refund review.
+          </p>
+        </div>
       </div>
 
       <div id="editProfileView" class="edit-profile-view">
@@ -1680,6 +1725,7 @@
     let cloudSubActive = false;
     let userCycleAnchorMs = null;
     let isActivatingKey = false;
+    let unsubscribeUserDoc = null;
 
     function renderBenefitsLists() {
       const makeCard = (b) => `
@@ -1698,7 +1744,7 @@
     }
     renderBenefitsLists();
 
-    // ==================== STORAGE & CLOUD SYNC ====================
+    // ==================== FIRESTORE & STORAGE SYNC (#3) ====================
     function userScopedKey(base) {
       const uid = currentUser && currentUser.uid ? currentUser.uid : "guest";
       return `kineo_v1_${uid}_${base}`;
@@ -1716,11 +1762,17 @@
       syncSubscriptionUI();
 
       db.collection("users").doc(currentUser.uid).set({
+        uid: currentUser.uid,
         email: currentUser.email || "",
         proActive: true,
+        subscription: {
+          isActive: true,
+          plan: "lifetime",
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        },
         activatedAt: firebase.firestore.FieldValue.serverTimestamp()
       }, { merge: true }).catch((e) => {
-        console.warn("Firestore subscription background sync:", e);
+        console.warn("Firestore subscription sync:", e);
       });
     }
 
@@ -1750,61 +1802,95 @@
       }
     }
 
+    function applyFirestoreUserData(user, data) {
+      if (!user || !user.uid || !data) return;
+      const localPro = localStorage.getItem(`kineo_v1_${user.uid}_pro_active`) === "true";
+      let anchorMs = getUserTimerAnchorMs(user);
+
+      if (typeof data.timerAnchorMs === "number" && data.timerAnchorMs > 0) {
+        anchorMs = data.timerAnchorMs;
+        localStorage.setItem(`kineo_v1_${user.uid}_timer_anchor_ms`, String(anchorMs));
+      }
+
+      const activeFromCloud = data.proActive === true || (data.subscription && data.subscription.isActive === true);
+      if (activeFromCloud) {
+        cloudSubActive = true;
+        localStorage.setItem(`kineo_v1_${user.uid}_pro_active`, "true");
+      } else if (!localPro) {
+        cloudSubActive = false;
+      }
+
+      if (data.profile && (data.profile.gender || data.profile.bio)) {
+        const mergedProfile = {
+          gender: data.profile.gender || "Prefer not to say",
+          bio: (typeof data.profile.bio === "string" && data.profile.bio.trim() !== "") ? data.profile.bio : "Welcome to Kineo"
+        };
+        localStorage.setItem(`kineo_v1_${user.uid}_profile_data`, JSON.stringify(mergedProfile));
+        renderProfileData();
+      }
+
+      if (data.chat && Array.isArray(data.chat.messages)) {
+        const createdAt = data.chat.createdAt || Date.now();
+        if (Date.now() - createdAt < TWENTY_FOUR_HOURS_MS) {
+          localStorage.setItem(`kineo_v1_${user.uid}_help_user_messages`, JSON.stringify({
+            createdAt,
+            messages: data.chat.messages
+          }));
+          if (document.getElementById("tabHelp").classList.contains("active")) {
+            initHelpChat();
+          }
+        }
+      }
+
+      userCycleAnchorMs = anchorMs;
+      updateOfferCountdownDisplay();
+      syncSubscriptionUI();
+    }
+
     async function syncUserCloudState(user) {
       if (!user || !user.uid) return;
       const localPro = localStorage.getItem(`kineo_v1_${user.uid}_pro_active`) === "true";
       cloudSubActive = localPro;
       let anchorMs = getUserTimerAnchorMs(user);
+      const docRef = db.collection("users").doc(user.uid);
 
       try {
-        const docRef = db.collection("users").doc(user.uid);
         const snap = await docRef.get();
-
         if (snap.exists) {
           const data = snap.data() || {};
-          if (typeof data.timerAnchorMs === "number" && data.timerAnchorMs > 0) {
-            anchorMs = data.timerAnchorMs;
-            localStorage.setItem(`kineo_v1_${user.uid}_timer_anchor_ms`, String(anchorMs));
-          } else {
+          applyFirestoreUserData(user, data);
+          if (!(typeof data.timerAnchorMs === "number" && data.timerAnchorMs > 0)) {
             docRef.set({ timerAnchorMs: anchorMs, email: user.email || "" }, { merge: true }).catch(() => {});
           }
-
-          if (data.proActive === true) {
-            cloudSubActive = true;
-            localStorage.setItem(`kineo_v1_${user.uid}_pro_active`, "true");
-          } else if (localPro) {
-            docRef.set({ proActive: true, email: user.email || "" }, { merge: true }).catch(() => {});
-          }
-
-          if (data.profile && (data.profile.gender || data.profile.bio)) {
-            const mergedProfile = {
-              gender: data.profile.gender || "Prefer not to say",
-              bio: (typeof data.profile.bio === "string" && data.profile.bio.trim() !== "") ? data.profile.bio : "Welcome to Kineo"
-            };
-            localStorage.setItem(`kineo_v1_${user.uid}_profile_data`, JSON.stringify(mergedProfile));
-            renderProfileData();
-          }
-
-          if (data.chat && Array.isArray(data.chat.messages)) {
-            const createdAt = data.chat.createdAt || Date.now();
-            if (Date.now() - createdAt < TWENTY_FOUR_HOURS_MS) {
-              localStorage.setItem(`kineo_v1_${user.uid}_help_user_messages`, JSON.stringify({
-                createdAt,
-                messages: data.chat.messages
-              }));
-              initHelpChat();
-            }
+          if (localPro && !(data.proActive === true || (data.subscription && data.subscription.isActive === true))) {
+            docRef.set({
+              proActive: true,
+              subscription: { isActive: true, plan: "lifetime" },
+              email: user.email || ""
+            }, { merge: true }).catch(() => {});
           }
         } else {
           const profile = getUserProfileStore();
-          docRef.set({
+          await docRef.set({
+            uid: user.uid,
             email: user.email || "",
             proActive: localPro,
+            subscription: {
+              isActive: localPro,
+              plan: localPro ? "lifetime" : "free"
+            },
             timerAnchorMs: anchorMs,
             profile: { gender: profile.gender, bio: profile.bio },
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
-          }, { merge: true }).catch(() => {});
+          }, { merge: true });
         }
+
+        if (typeof unsubscribeUserDoc === "function") unsubscribeUserDoc();
+        unsubscribeUserDoc = docRef.onSnapshot((liveSnap) => {
+          if (liveSnap.exists && currentUser && currentUser.uid === user.uid) {
+            applyFirestoreUserData(user, liveSnap.data() || {});
+          }
+        }, () => {});
       } catch (e) {
         console.warn("Cloud sync fallback active:", e);
       }
@@ -1969,6 +2055,10 @@
       if (user) {
         await enterAuthenticatedApp(user);
       } else {
+        if (typeof unsubscribeUserDoc === "function") {
+          unsubscribeUserDoc();
+          unsubscribeUserDoc = null;
+        }
         currentUser = null;
         cloudSubActive = false;
         userCycleAnchorMs = null;
@@ -1980,7 +2070,13 @@
     });
 
     async function logoutCurrentUser() {
-      try { await auth.signOut(); } catch (e) { console.error(e); }
+      try {
+        if (typeof unsubscribeUserDoc === "function") {
+          unsubscribeUserDoc();
+          unsubscribeUserDoc = null;
+        }
+        await auth.signOut();
+      } catch (e) { console.error(e); }
     }
 
     // ==================== TAB NAVIGATION ====================
