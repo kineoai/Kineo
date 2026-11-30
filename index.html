@@ -380,14 +380,24 @@
 
     .tab-container.active { display: block; animation: fadeInTab 0.18s ease-out; }
 
-    /* #2: Locked full-bleed chat container with fixed bottom input bar */
+    /* Locked full-bleed chat container right above bottom nav */
     .tab-container.help-full-bleed {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: calc(var(--nav-height) + var(--safe-bottom));
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
       padding: 0;
       flex-direction: column;
-      height: calc(100dvh - var(--nav-height) - var(--safe-bottom));
       min-height: 0;
       overflow: hidden;
-      position: relative;
+      background: #ffffff;
+      z-index: 25;
+      animation: none;
     }
 
     .tab-container.help-full-bleed.active { display: flex; }
@@ -771,6 +781,8 @@
       flex: 1 1 auto;
       min-height: 0;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
       overscroll-behavior: contain;
       padding: 16px;
       display: flex;
@@ -778,7 +790,7 @@
       gap: 12px;
     }
 
-    .chat-bubble-row { display: flex; flex-direction: column; max-width: 82%; }
+    .chat-bubble-row { display: flex; flex-direction: column; max-width: 82%; flex-shrink: 0; }
     .chat-bubble-row.ai { align-self: flex-start; }
     .chat-bubble-row.user { align-self: flex-end; }
 
@@ -790,8 +802,7 @@
 
     /* Locked bottom input bar */
     .help-input-bar {
-      position: sticky;
-      bottom: 0;
+      position: relative;
       flex-shrink: 0;
       width: 100%;
       padding: 8px 12px;
@@ -1744,7 +1755,7 @@
     }
     renderBenefitsLists();
 
-    // ==================== FIRESTORE & STORAGE SYNC (#3) ====================
+    // ==================== FIRESTORE & STORAGE SYNC ====================
     function userScopedKey(base) {
       const uid = currentUser && currentUser.uid ? currentUser.uid : "guest";
       return `kineo_v1_${uid}_${base}`;
@@ -2059,6 +2070,8 @@
           unsubscribeUserDoc();
           unsubscribeUserDoc = null;
         }
+        document.documentElement.style.overflow = "";
+        document.body.style.overflow = "";
         currentUser = null;
         cloudSubActive = false;
         userCycleAnchorMs = null;
@@ -2075,6 +2088,8 @@
           unsubscribeUserDoc();
           unsubscribeUserDoc = null;
         }
+        document.documentElement.style.overflow = "";
+        document.body.style.overflow = "";
         await auth.signOut();
       } catch (e) { console.error(e); }
     }
@@ -2088,6 +2103,10 @@
         help: "tabHelp",
         profile: "tabProfile"
       };
+
+      const isHelpTab = tabName === "help";
+      document.documentElement.style.overflow = isHelpTab ? "hidden" : "";
+      document.body.style.overflow = isHelpTab ? "hidden" : "";
 
       Object.values(tabMap).forEach((id) => document.getElementById(id).classList.remove("active"));
       document.getElementById(tabMap[tabName] || "tabHome").classList.add("active");
@@ -2108,7 +2127,7 @@
         syncSubscriptionUI();
       }
 
-      if (tabName !== "help") window.scrollTo({ top: 0, behavior: "smooth" });
+      if (!isHelpTab) window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function playTutorialVideo() {
@@ -2383,7 +2402,9 @@
       area.innerHTML = "";
       appendMessageNode(area, getFirstWelcomeMessage());
       getUserChatHistory().forEach((msg) => appendMessageNode(area, msg));
-      area.scrollTop = area.scrollHeight;
+      requestAnimationFrame(() => {
+        area.scrollTop = area.scrollHeight;
+      });
     }
 
     function appendMessageNode(container, msg) {
