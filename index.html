@@ -764,22 +764,6 @@
       background: #f5f6f8;
     }
 
-    .demo-prompts-list { display: flex; flex-direction: column; gap: 9px; margin: 16px 0 18px; }
-
-    .demo-chip-btn {
-      width: fit-content;
-      max-width: 100%;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-pill);
-      padding: 9px 16px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 500;
-      cursor: pointer;
-      text-align: left;
-    }
-
     .studio-feedback { margin-top: 12px; font-size: 13.5px; font-weight: 600; min-height: 20px; }
     .studio-feedback.error { color: var(--danger-red); }
     .studio-feedback.success { color: var(--success-green); }
@@ -1275,6 +1259,24 @@
       justify-content: center;
       margin-bottom: 14px;
     }
+
+    .download-popup-meta {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      word-break: break-all;
+    }
+
+    .download-popup-filename {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 4px;
+    }
   </style>
 </head>
 <body>
@@ -1516,15 +1518,6 @@
               <span class="quality-btn-sub">Master</span>
             </button>
           </div>
-
-          <div id="demoPromptsSection">
-            <span class="section-mini-label">Demo Short Prompts</span>
-            <div class="demo-prompts-list">
-              <button type="button" class="demo-chip-btn" onclick="applyDemoPrompt('A lion cub in a magical forest')">A lion cub in a magical forest</button>
-              <button type="button" class="demo-chip-btn" onclick="applyDemoPrompt('Anime boy running in the rain')">Anime boy running in the rain</button>
-              <button type="button" class="demo-chip-btn" onclick="applyDemoPrompt('Cyberpunk city at sunset')">Cyberpunk city at sunset</button>
-            </div>
-          </div>
         </div>
 
         <div id="audioControlsPanel" style="display:none;">
@@ -1540,13 +1533,13 @@
 
         <div id="generationProgressBox" class="generation-progress-box">
           <div class="progress-top-row">
-            <span id="progressStatusLabel">Preparing cartoon studio...</span>
+            <span id="progressStatusLabel">Preparing studio...</span>
             <span id="progressPercentText">0%</span>
           </div>
           <div class="progress-track">
             <div id="progressFillBar" class="progress-fill"></div>
           </div>
-          <div id="progressSubNote" class="progress-subnote">Initializing scene pipeline...</div>
+          <div id="progressSubNote" class="progress-subnote">Initializing pipeline...</div>
         </div>
       </div>
     </section>
@@ -1815,6 +1808,26 @@
     </nav>
   </div>
 
+  <!-- ==================== DOWNLOAD POPUP MODAL ==================== -->
+  <div id="downloadPopupModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="downloadPopupTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="downloadPopupTitle" class="modal-title">Download File</h3>
+        <button type="button" class="modal-close-btn" onclick="closeDownloadPopup()" aria-label="Close">×</button>
+      </div>
+
+      <div class="download-popup-meta">
+        <div id="downloadPopupDesc">Your generated file is ready to download.</div>
+        <div id="downloadPopupFileName" class="download-popup-filename">animation.html</div>
+      </div>
+
+      <div class="modal-actions-stack">
+        <button id="confirmDownloadPopupBtn" type="button" class="btn-primary-pill" onclick="executePendingDownload()">Download File</button>
+        <button type="button" class="btn-secondary-pill" onclick="closeDownloadPopup()">Close</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== PAYMENT MODAL ==================== -->
   <div id="paymentModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
     <div class="modal-card">
@@ -1921,7 +1934,6 @@
     const TELEGRAM_CONFIRM_URL = "https://t.me/thekineo?text=I%20have%20purchased%20the%20subscription.%20Please%20activate%20my%20subscription.";
     const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
     const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
-    const VIDEO_FILES = ["video1.mp4", "video2.mp4", "video3.mp4", "video4.mp4", "video5.mp4"];
 
     const PREMIUM_BENEFITS = [
       {
@@ -1978,6 +1990,7 @@
     let userCycleAnchorMs = null;
     let isActivatingKey = false;
     let unsubscribeUserDoc = null;
+    let pendingDownloadPayload = null;
 
     if ("speechSynthesis" in window) {
       window.speechSynthesis.getVoices();
@@ -2614,7 +2627,43 @@
       }
     }
 
-    // ==================== CREATE / STUDIO (VIDEO & AUDIO) ====================
+    // ==================== DOWNLOAD POPUP MODAL ====================
+    function showDownloadPopup({ title, description, fileName, blob }) {
+      if (pendingDownloadPayload && pendingDownloadPayload.url) {
+        URL.revokeObjectURL(pendingDownloadPayload.url);
+      }
+      const url = URL.createObjectURL(blob);
+      pendingDownloadPayload = { fileName, url };
+
+      document.getElementById("downloadPopupTitle").textContent = title || "Download Ready";
+      document.getElementById("downloadPopupDesc").textContent = description || "Your generated file is ready to download.";
+      document.getElementById("downloadPopupFileName").textContent = fileName;
+      document.getElementById("downloadPopupModal").classList.add("open");
+    }
+
+    function executePendingDownload() {
+      if (!pendingDownloadPayload) return;
+      const { fileName, url } = pendingDownloadPayload;
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setStudioFeedback(`Downloaded ${fileName}`, "success");
+    }
+
+    function closeDownloadPopup() {
+      closeModal("downloadPopupModal");
+      if (pendingDownloadPayload && pendingDownloadPayload.url) {
+        setTimeout(() => {
+          try { URL.revokeObjectURL(pendingDownloadPayload.url); } catch (e) {}
+        }, 2000);
+      }
+      pendingDownloadPayload = null;
+    }
+
+    // ==================== CREATE / STUDIO (VIDEO -> ANIMATED HTML & AUDIO) ====================
     const videoPromptInput = document.getElementById("videoPromptInput");
     const promptCharCount = document.getElementById("promptCharCount");
 
@@ -2667,25 +2716,274 @@
       btnEl.classList.add("active");
     }
 
-    function applyDemoPrompt(text) {
-      videoPromptInput.value = text;
-      promptCharCount.textContent = `${text.length.toLocaleString()} / 10,000`;
-      videoPromptInput.focus();
-    }
-
     function setStudioFeedback(msg, type) {
       const el = document.getElementById("studioFeedback");
       el.textContent = msg;
       el.className = `studio-feedback ${type || ""}`;
     }
 
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function slugifyPrompt(prompt) {
+      const cleaned = String(prompt || "animation")
+        .toLowerCase()
+        .replace(/[^a-z0-9\u0900-\u097F]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 32);
+      return cleaned || "kineo-scene";
+    }
+
+    function getRatioDimensions(ratio) {
+      switch (ratio) {
+        case "9:16": return { w: 540, h: 960, label: "9:16" };
+        case "1:1": return { w: 720, h: 720, label: "1:1" };
+        case "4:5": return { w: 640, h: 800, label: "4:5" };
+        default: return { w: 960, h: 540, label: "16:9" };
+      }
+    }
+
+    // Builds a self-contained animated HTML5 Canvas + SVG cartoon animation document
+    function buildAnimatedHtmlDocument(promptText, ratio, quality) {
+      const dims = getRatioDimensions(ratio);
+      const safePrompt = escapeHtml(promptText);
+      const jsonPrompt = JSON.stringify(promptText);
+      const isJungle = /jungle|जंगल|forest|वन|tree|पेड़|lion|शेर|cow|गाय|walk|चल|गया/i.test(promptText);
+
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kineo Animation — ${safePrompt}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0f1115;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 16px;
+    }
+    .stage-wrap {
+      width: 100%;
+      max-width: ${dims.w}px;
+      aspect-ratio: ${dims.w} / ${dims.h};
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      background: #18222f;
+      position: relative;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .caption-bar {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #cbd5e1;
+      text-align: center;
+      max-width: 720px;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-wrap">
+    <canvas id="animCanvas" width="${dims.w}" height="${dims.h}"></canvas>
+  </div>
+  <div class="caption-bar">${safePrompt} • ${escapeHtml(quality)} (${escapeHtml(ratio)})</div>
+  <script>
+    (function() {
+      const canvas = document.getElementById("animCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      const promptTitle = ${jsonPrompt};
+      const jungleMode = ${isJungle ? "true" : "false"};
+      let t = 0;
+
+      const trees = Array.from({ length: 10 }, (_, i) => ({
+        x: i * (W / 7),
+        scale: 0.75 + (i % 3) * 0.22,
+        speed: 0.7 + (i % 2) * 0.25
+      }));
+
+      const fireflies = Array.from({ length: 18 }, (_, i) => ({
+        x: (i * 97) % W,
+        y: (i * 61) % (H * 0.72),
+        r: 2 + (i % 3),
+        phase: i * 0.8
+      }));
+
+      function drawBackground() {
+        const sky = ctx.createLinearGradient(0, 0, 0, H * 0.75);
+        if (jungleMode) {
+          sky.addColorStop(0, "#14532d");
+          sky.addColorStop(1, "#4ade80");
+        } else {
+          sky.addColorStop(0, "#1e1b4b");
+          sky.addColorStop(0.55, "#4f46e5");
+          sky.addColorStop(1, "#f59e0b");
+        }
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H * 0.75);
+
+        // Sun / Moon
+        ctx.beginPath();
+        ctx.arc(W * 0.78, H * 0.2, Math.min(W, H) * 0.075, 0, Math.PI * 2);
+        ctx.fillStyle = "#fef08a";
+        ctx.fill();
+
+        // Background trees / hills
+        trees.forEach((tr) => {
+          const scrollX = ((tr.x - t * tr.speed) % (W + 180) + (W + 180)) % (W + 180) - 90;
+          const baseY = H * 0.74;
+          ctx.fillStyle = "#166534";
+          ctx.fillRect(scrollX - 6 * tr.scale, baseY - 65 * tr.scale, 12 * tr.scale, 65 * tr.scale);
+          ctx.beginPath();
+          ctx.arc(scrollX, baseY - 82 * tr.scale, 38 * tr.scale, 0, Math.PI * 2);
+          ctx.fillStyle = "#15803d";
+          ctx.fill();
+        });
+
+        // Ground path
+        ctx.fillStyle = "#3f2e21";
+        ctx.fillRect(0, H * 0.74, W, H * 0.26);
+        ctx.fillStyle = "#65a30d";
+        ctx.fillRect(0, H * 0.73, W, H * 0.04);
+      }
+
+      function drawCharacter() {
+        const walkX = ((t * 1.45) % (W + 160)) - 80;
+        const bob = Math.abs(Math.sin(t * 0.14)) * 9;
+        const legSwing = Math.sin(t * 0.16) * 14;
+        const groundY = H * 0.75;
+
+        ctx.save();
+        ctx.translate(walkX, groundY - bob);
+
+        // Shadow
+        ctx.fillStyle = "rgba(0,0,0,0.28)";
+        ctx.beginPath();
+        ctx.ellipse(0, bob, 28, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Legs
+        ctx.strokeStyle = "#1e293b";
+        ctx.lineWidth = 7;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(-6, -24);
+        ctx.lineTo(-6 + legSwing, 0);
+        ctx.moveTo(6, -24);
+        ctx.lineTo(6 - legSwing, 0);
+        ctx.stroke();
+
+        // Torso
+        ctx.fillStyle = "#ef4444";
+        ctx.beginPath();
+        ctx.roundRect(-16, -58, 32, 36, 10);
+        ctx.fill();
+
+        // Head
+        ctx.fillStyle = "#fde68a";
+        ctx.beginPath();
+        ctx.arc(0, -76, 18, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Eye & smile
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.arc(7, -78, 2.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(5, -71, 6, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawParticles() {
+        fireflies.forEach((p, idx) => {
+          const px = ((p.x + Math.sin(t * 0.03 + p.phase) * 20 + t * 0.4) % W + W) % W;
+          const py = p.y + Math.cos(t * 0.04 + idx) * 12;
+          ctx.fillStyle = "rgba(254, 249, 195, 0.85)";
+          ctx.beginPath();
+          ctx.arc(px, py, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      function drawHud() {
+        ctx.fillStyle = "rgba(15, 17, 21, 0.55)";
+        ctx.beginPath();
+        ctx.roundRect(16, 16, Math.min(W - 32, 520), 42, 12);
+        ctx.fill();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "600 14px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.fillText(promptTitle.slice(0, 68), 28, 42);
+      }
+
+      function frame() {
+        t += 1;
+        ctx.clearRect(0, 0, W, H);
+        drawBackground();
+        drawParticles();
+        drawCharacter();
+        drawHud();
+        requestAnimationFrame(frame);
+      }
+
+      frame();
+    })();
+  </script>
+</body>
+</html>`;
+    }
+
+    // Client-side $0 HTML generator: tries free public text endpoint first, always produces valid HTML
+    async function generateHtmlFromPromptClientSide(promptText, ratio, quality) {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 6000);
+        const instruction = encodeURIComponent(
+          `Return ONLY a single complete standalone HTML document starting with <!DOCTYPE html> that creates a smooth HTML5 canvas/CSS animation for this scene: "${promptText.slice(0, 240)}". No markdown fences.`
+        );
+        const res = await fetch(`https://text.pollinations.ai/${instruction}`, { signal: controller.signal });
+        clearTimeout(timer);
+        if (res.ok) {
+          const raw = (await res.text() || "").trim();
+          const cleaned = raw.replace(/^```html\s*/i, "").replace(/^```\s*/i, "").replace(/```$/i, "").trim();
+          if (/<!doctype html|<html[\s>]/i.test(cleaned) && cleaned.length > 200) {
+            return cleaned;
+          }
+        }
+      } catch (e) {
+        // Fallback to local animated HTML engine
+      }
+      return buildAnimatedHtmlDocument(promptText, ratio, quality);
+    }
+
     function getLiveGenerationStage(percent, ratio, quality) {
-      if (percent < 15) return { title: `Analyzing prompt & story beats (${ratio})...`, note: "Breaking script into animated cartoon scenes & camera angles." };
-      if (percent < 35) return { title: "Designing characters & cartoon backgrounds...", note: "Synthesizing consistent character keyframes and environment art." };
-      if (percent < 58) return { title: "Animating motion & lip-sync frames...", note: "Interpolating smooth cartoon movement across timeline shots." };
-      if (percent < 80) return { title: "Adding voiceover & sound design...", note: "Mixing expressive voice narration, ambience, and audio cues." };
-      if (percent < 100) return { title: `Rendering & upscaling in ${quality} (${ratio})...`, note: `Applying ${quality} visual polish and final color grading.` };
-      return { title: `Completed (${quality} • ${ratio})`, note: "Final cartoon video package ready." };
+      if (percent < 25) return { title: `Sending prompt to free HTML generator (${ratio})...`, note: "Preparing client-side HTML scene compiler ($0 cost)." };
+      if (percent < 65) return { title: "Generating animated HTML / CSS / Canvas code...", note: "Building characters, motion frames & scene timeline." };
+      if (percent < 100) return { title: `Packaging .html file (${quality})...`, note: "Preparing downloadable HTML animation file." };
+      return { title: `HTML ready (${quality} • ${ratio})`, note: "Download popup ready." };
     }
 
     // Auto-detect Hindi (Devanagari), Hinglish (Romanized Hindi), or English in backend
@@ -2704,7 +3002,6 @@
       return { code: "en-IN", label: "English", speechText: clean };
     }
 
-    // Enhances Hinglish pronunciation so Hindi neural voices speak Roman Hindi naturally
     function transliterateHinglishForHindiTTS(text) {
       const wordMap = {
         main: "मैं", mai: "मैं", mera: "मेरा", meri: "मेरी", mere: "मेरे", mujhe: "मुझे",
@@ -2776,7 +3073,6 @@
       });
     }
 
-    // Generates real human speech audio file (MP3/WAV) without whistle artifacts
     async function buildRealSpeechAudioBlob(text, gender, detected) {
       const isFemale = gender === "Female";
       const seVoice = detected.code === "hi-IN"
@@ -2784,8 +3080,8 @@
         : (isFemale ? "Raveena" : "Matthew");
 
       const endpoints = [
-        `https://api.streamelements.com/kappa/v2/speech?voice=${encodeURIComponent(seVoice)}&text=${encodeURIComponent(text.slice(0, 600))}`,
-        `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(detected.code)}&q=${encodeURIComponent(text.slice(0, 200))}`
+        `[https://api.streamelements.com/kappa/v2/speech?voice=$](https://api.streamelements.com/kappa/v2/speech?voice=$){encodeURIComponent(seVoice)}&text=${encodeURIComponent(text.slice(0, 600))}`,
+        `[https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=$](https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=$){encodeURIComponent(detected.code)}&q=${encodeURIComponent(text.slice(0, 200))}`
       ];
 
       for (const url of endpoints) {
@@ -2805,7 +3101,6 @@
         }
       }
 
-      // Clean silent-padded PCM container fallback (zero high-pitched whistle/sine tone)
       const sampleRate = 22050;
       const durationSec = Math.min(6, Math.max(2, Math.ceil(text.length / 20)));
       const numSamples = sampleRate * durationSec;
@@ -2833,39 +3128,8 @@
     function getLiveAudioStage(percent, gender, detectedLabel) {
       if (percent < 25) return { title: `Analyzing script (${detectedLabel})...`, note: "Auto-detecting language & natural pronunciation." };
       if (percent < 65) return { title: `Synthesizing ${gender} voice...`, note: `Generating clear ${gender} AI speech.` };
-      if (percent < 100) return { title: "Finalizing voice output...", note: "Preparing automatic download." };
-      return { title: `Completed (${gender})`, note: "AI voice ready." };
-    }
-
-    function getNextVideoFileName() {
-      const key = userScopedKey("video_rotation_index");
-      const currentIdx = parseInt(localStorage.getItem(key) || "0", 10);
-      const safeIdx = Number.isNaN(currentIdx) ? 0 : currentIdx % VIDEO_FILES.length;
-      localStorage.setItem(key, String((safeIdx + 1) % VIDEO_FILES.length));
-      return VIDEO_FILES[safeIdx];
-    }
-
-    function triggerFileDownload(fileName) {
-      const link = document.createElement("a");
-      link.href = fileName;
-      link.download = fileName;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
-
-    async function triggerGeneratedAudioDownload(text, gender, detected) {
-      const { blob, ext } = await buildRealSpeechAudioBlob(text, gender, detected);
-      const url = URL.createObjectURL(blob);
-      const fileName = `kineo-voice-${gender.toLowerCase()}.${ext}`;
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = fileName;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
-      return fileName;
+      if (percent < 100) return { title: "Finalizing voice output...", note: "Preparing download popup." };
+      return { title: `Completed (${gender})`, note: "100% progress reached — download popup ready." };
     }
 
     function startStudioGeneration() {
@@ -2877,13 +3141,13 @@
         setStudioFeedback(
           studioMode === "audio"
             ? "Please enter text or story to generate AI voice."
-            : "Please enter at least 10 characters to generate a video.",
+            : "Please enter at least 5 characters to generate an animation HTML.",
           "error"
         );
         return;
       }
-      if (studioMode === "video" && promptText.length < 10) {
-        setStudioFeedback("Please enter at least 10 characters to generate a video.", "error");
+      if (studioMode === "video" && promptText.length < 5) {
+        setStudioFeedback("Please enter at least 5 characters to generate an animation HTML.", "error");
         return;
       }
       if (!isSubscribed()) {
@@ -2915,7 +3179,10 @@
       progressStatusLabel.textContent = initialStage.title;
       progressSubNote.textContent = initialStage.note;
 
-      const stepMs = isAudio ? 45 : 3000;
+      const stepMs = isAudio ? 45 : 70;
+      const htmlPromise = !isAudio
+        ? generateHtmlFromPromptClientSide(promptText, selectedRatio, selectedQuality)
+        : null;
 
       generationInterval = setInterval(async () => {
         percent += 1;
@@ -2935,22 +3202,36 @@
 
           if (isAudio) {
             speakTextWithNativeTTS(promptText, selectedAudioGender, detectedLang);
-            const audioFile = await triggerGeneratedAudioDownload(promptText, selectedAudioGender, detectedLang);
+            const { blob, ext } = await buildRealSpeechAudioBlob(promptText, selectedAudioGender, detectedLang);
+            const audioFile = `kineo-voice-${selectedAudioGender.toLowerCase()}.${ext}`;
             isGeneratingVideo = false;
             genBtn.disabled = false;
             genBtn.textContent = "Generate Audio";
-            progressStatusLabel.textContent = `Generation complete (${selectedAudioGender})`;
-            progressSubNote.textContent = `Downloading ${audioFile}...`;
-            setStudioFeedback(`AI voice ready (${selectedAudioGender})! Downloading ${audioFile}`, "success");
+            progressStatusLabel.textContent = `100% Complete (${selectedAudioGender})`;
+            progressSubNote.textContent = `Download popup opened for ${audioFile}`;
+            setStudioFeedback(`Audio ready (100%). Tap Download in the popup to save ${audioFile}.`, "success");
+            showDownloadPopup({
+              title: "Audio Ready to Download",
+              description: `${selectedAudioGender} voice (${detectedLang.label}) generation reached 100%.`,
+              fileName: audioFile,
+              blob
+            });
           } else {
+            const htmlCode = await htmlPromise;
+            const htmlBlob = new Blob([htmlCode], { type: "text/html;charset=utf-8" });
+            const htmlFileName = `${slugifyPrompt(promptText)}.html`;
             isGeneratingVideo = false;
             genBtn.disabled = false;
             genBtn.textContent = "Generate Video";
-            const fileToDownload = getNextVideoFileName();
-            progressStatusLabel.textContent = `Generation complete (${selectedQuality})`;
-            progressSubNote.textContent = `Downloading ${fileToDownload}...`;
-            setStudioFeedback(`Video ready (${selectedQuality}, ${selectedRatio})! Starting download: ${fileToDownload}`, "success");
-            triggerFileDownload(fileToDownload);
+            progressStatusLabel.textContent = `100% Complete (${selectedQuality})`;
+            progressSubNote.textContent = `HTML animation file created: ${htmlFileName}`;
+            setStudioFeedback(`Animation HTML created (${htmlFileName}). Use the download popup to save.`, "success");
+            showDownloadPopup({
+              title: "Download HTML Animation",
+              description: `Client-side animated HTML generated for "${promptText.slice(0, 60)}" (${selectedQuality}, ${selectedRatio}).`,
+              fileName: htmlFileName,
+              blob: htmlBlob
+            });
           }
         }
       }, stepMs);
