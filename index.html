@@ -691,8 +691,8 @@
 
     .prompt-textarea.html-paste-mode {
       min-height: 210px;
-      background: #ffffff;
-      border-color: var(--accent-black);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
       font-size: 13px;
       line-height: 1.5;
@@ -701,7 +701,7 @@
       tab-size: 2;
     }
 
-    .prompt-textarea:focus { background: #ffffff; border-color: var(--accent-black); }
+    .prompt-textarea:focus { background: #ffffff; border-color: var(--border-medium); }
     .section-mini-label { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); margin: 16px 0 9px; display: block; }
 
     .ratio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
@@ -2668,11 +2668,12 @@
       const clean = String(codeStr || "").replace(/\r\n?/g, "\n").trim();
       if (!clean) return "";
 
+      const voidTags = new Set(["meta", "link", "input", "br", "hr", "img", "source", "track", "wbr", "area", "base", "col", "embed", "param"]);
       const lines = clean.split("\n");
       const nonEmptyLines = lines.filter((l) => l.trim().length > 0);
+
       if (nonEmptyLines.length >= 4) {
         let indent = 0;
-        const voidTags = new Set(["meta", "link", "input", "br", "hr", "img", "source", "track", "wbr", "area", "base", "col", "embed", "param"]);
         return nonEmptyLines.map((rawLine) => {
           const trimmed = rawLine.trim();
           const isClosingTag = /^<\//.test(trimmed);
@@ -2707,7 +2708,6 @@
         .replace(/\}\s*/g, "}\n");
 
       let indent = 0;
-      const voidTags = new Set(["meta", "link", "input", "br", "hr", "img", "source", "track", "wbr", "area", "base", "col", "embed", "param"]);
       return tokenized
         .split("\n")
         .map((part) => part.trim())
@@ -2737,9 +2737,28 @@
         .join("\n");
     }
 
+    function ensureFullHtmlDocument(codeStr, titleText) {
+      const formatted = formatCodeLineByLine(extractPureHtmlFromResponse(codeStr));
+      if (!formatted) return "";
+      const hasDoctype = /^<!doctype html/i.test(formatted);
+      const hasHtmlTag = /<html[\s>]/i.test(formatted) && /<\/html\s*>/i.test(formatted);
+
+      if (hasDoctype && hasHtmlTag) {
+        return formatted;
+      }
+
+      const safeTitle = String(titleText || "Kineo Scene").replace(/[<>]/g, "").slice(0, 80);
+      const bodyOrContent = hasHtmlTag
+        ? formatted.replace(/^<!doctype html[^>]*>\s*/i, "")
+        : formatCodeLineByLine(
+            `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8" />\n<meta name="viewport" content="width=device-width, initial-scale=1.0" />\n<title>${safeTitle}</title>\n</head>\n<body>\n${formatted}\n</body>\n</html>`
+          );
+
+      return hasDoctype ? bodyOrContent : formatCodeLineByLine(`<!DOCTYPE html>\n${bodyOrContent}`);
+    }
+
     function sanitizePastedHtmlForEditor(rawVal) {
-      const extracted = extractPureHtmlFromResponse(rawVal);
-      return formatCodeLineByLine(extracted);
+      return ensureFullHtmlDocument(rawVal, lastSavedPromptText || "Kineo Scene");
     }
 
     videoPromptInput.addEventListener("paste", (event) => {
@@ -2835,7 +2854,7 @@
 
     function buildProfessionalEnglishSearchPrompt(userPrompt, ratio, quality) {
       const normalized = String(userPrompt || "").replace(/\s+/g, " ").trim();
-      return `Please write the complete, self-contained HTML code (including CSS and JavaScript in a single file) for: ${normalized}. Format it for ${ratio} aspect ratio and ${quality} visual presentation.`;
+      return `Please write the complete, self-contained HTML code starting with <!DOCTYPE html> and ending with </html> (including CSS and JavaScript in a single file) for: ${normalized}. Format it for ${ratio} aspect ratio and ${quality} visual presentation.`;
     }
 
     async function copyTextToClipboard(text) {
@@ -2929,7 +2948,7 @@
 
       const cleanedHtml = sanitizePastedHtmlForEditor(htmlSource);
       videoPromptInput.value = cleanedHtml;
-      const finalHtml = cleanedHtml.length >= 10 ? cleanedHtml : htmlSource;
+      const finalHtml = cleanedHtml.length >= 10 ? cleanedHtml : ensureFullHtmlDocument(htmlSource, lastSavedPromptText || "Kineo Scene");
       const baseSlug = slugifyPrompt(lastSavedPromptText || "kineo-scene");
       const fileName = `${baseSlug}.html`;
       const htmlBlob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
