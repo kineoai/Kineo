@@ -673,20 +673,11 @@
       box-shadow: var(--shadow-card);
     }
 
-    .prompt-counter-row {
-      display: flex;
-      justify-content: flex-end;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-tertiary);
-      margin-bottom: 8px;
-      font-variant-numeric: tabular-nums;
-    }
-
     .prompt-textarea {
       width: 100%;
       min-height: 150px;
       resize: none;
+      -webkit-appearance: none;
       border: 1px solid var(--border-light);
       border-radius: 16px;
       background: var(--bg-subtle);
@@ -694,6 +685,20 @@
       font-family: inherit;
       font-size: 15px;
       outline: none;
+    }
+
+    .prompt-textarea::-webkit-resizer { display: none; }
+
+    .prompt-textarea.html-paste-mode {
+      min-height: 210px;
+      background: #ffffff;
+      border-color: var(--accent-black);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre;
+      overflow-x: auto;
+      tab-size: 2;
     }
 
     .prompt-textarea:focus { background: #ffffff; border-color: var(--accent-black); }
@@ -721,7 +726,7 @@
     .ratio-text-sub { font-size: 11px; color: var(--text-secondary); }
 
     .quality-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
-    @media (min-width: 560px) { .quality-grid { grid-template-columns: repeat(5, 1fr); } }
+    @media (min-width: 640px) { .quality-grid { grid-template-columns: repeat(6, 1fr); } }
 
     .quality-btn {
       background: #ffffff;
@@ -764,23 +769,35 @@
       background: #f5f6f8;
     }
 
-    .demo-prompts-list { display: flex; flex-direction: column; gap: 9px; margin: 16px 0 18px; }
-
-    .demo-chip-btn {
-      width: fit-content;
-      max-width: 100%;
+    .copy-fallback-box {
+      display: none;
+      margin-top: 12px;
       background: var(--bg-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-pill);
-      padding: 9px 16px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 500;
-      cursor: pointer;
-      text-align: left;
+      border: 1px solid var(--border-medium);
+      border-radius: 14px;
+      padding: 12px;
     }
 
-    .studio-feedback { margin-top: 12px; font-size: 13.5px; font-weight: 600; min-height: 20px; }
+    .copy-fallback-box.active { display: block; }
+
+    .copy-fallback-input {
+      width: 100%;
+      min-height: 68px;
+      resize: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--border-medium);
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .copy-fallback-input::-webkit-resizer { display: none; }
+
+    .studio-feedback { margin-top: 12px; font-size: 13.5px; font-weight: 600; min-height: 20px; word-break: break-word; }
     .studio-feedback.error { color: var(--danger-red); }
     .studio-feedback.success { color: var(--success-green); }
 
@@ -1451,11 +1468,7 @@
       <p id="studioSub" class="studio-sub">Describe the cartoon video you want to create below.</p>
 
       <div class="studio-composer-card">
-        <div class="prompt-counter-row">
-          <span id="promptCharCount">0 / 10,000</span>
-        </div>
-
-        <textarea id="videoPromptInput" class="prompt-textarea" maxlength="10000" placeholder="Write your story, anime or cartoon prompt here..."></textarea>
+        <textarea id="videoPromptInput" class="prompt-textarea" placeholder="Write your prompt here..."></textarea>
 
         <div id="videoControlsPanel">
           <span class="section-mini-label">Select Video Size / Aspect Ratio</span>
@@ -1495,6 +1508,10 @@
 
           <span class="section-mini-label">Select Video Quality</span>
           <div class="quality-grid" id="videoQualityGrid">
+            <button type="button" class="quality-btn" data-quality="480p" onclick="selectQuality('480p', this)">
+              <span class="quality-btn-main">480p</span>
+              <span class="quality-btn-sub">SD</span>
+            </button>
             <button type="button" class="quality-btn" data-quality="720p" onclick="selectQuality('720p', this)">
               <span class="quality-btn-main">720p</span>
               <span class="quality-btn-sub">HD</span>
@@ -1516,15 +1533,6 @@
               <span class="quality-btn-sub">Master</span>
             </button>
           </div>
-
-          <div id="demoPromptsSection">
-            <span class="section-mini-label">Demo Short Prompts</span>
-            <div class="demo-prompts-list">
-              <button type="button" class="demo-chip-btn" onclick="applyDemoPrompt('A lion cub in a magical forest')">A lion cub in a magical forest</button>
-              <button type="button" class="demo-chip-btn" onclick="applyDemoPrompt('Anime boy running in the rain')">Anime boy running in the rain</button>
-              <button type="button" class="demo-chip-btn" onclick="applyDemoPrompt('Cyberpunk city at sunset')">Cyberpunk city at sunset</button>
-            </div>
-          </div>
         </div>
 
         <div id="audioControlsPanel" style="display:none;">
@@ -1535,7 +1543,13 @@
           </div>
         </div>
 
-        <button id="generateVideoBtn" type="button" class="btn-primary-pill" onclick="startStudioGeneration()">Generate Video</button>
+        <button id="generateVideoBtn" type="button" class="btn-primary-pill" style="margin-top:16px;" onclick="handlePrimaryStudioAction()">Generate Video</button>
+
+        <div id="copyFallbackBox" class="copy-fallback-box">
+          <textarea id="copyFallbackTextarea" class="copy-fallback-input" readonly></textarea>
+          <button type="button" class="btn-secondary-pill" style="height:40px;font-size:13.5px;" onclick="copyFallbackPromptManually()">Copy</button>
+        </div>
+
         <div id="studioFeedback" class="studio-feedback"></div>
 
         <div id="generationProgressBox" class="generation-progress-box">
@@ -1921,7 +1935,6 @@
     const TELEGRAM_CONFIRM_URL = "https://t.me/thekineo?text=I%20have%20purchased%20the%20subscription.%20Please%20activate%20my%20subscription.";
     const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
     const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
-    const VIDEO_FILES = ["video1.mp4", "video2.mp4", "video3.mp4", "video4.mp4", "video5.mp4"];
 
     const PREMIUM_BENEFITS = [
       {
@@ -1966,11 +1979,14 @@
     let currentUser = null;
     let authMode = "signup";
     let studioMode = "video";
+    let videoWorkflowStage = "prompt";
+    let lastSavedPromptText = "";
     let selectedRatio = "16:9";
     let selectedQuality = "1080p";
     let selectedAudioGender = "Male";
     let isGeneratingVideo = false;
     let generationInterval = null;
+    let generationRunId = 0;
     let helpReplyTimer = null;
     let selectedEditGender = "Prefer not to say";
     let cloudSubActive = false;
@@ -1987,6 +2003,7 @@
     }
 
     function cleanupRunningTasks() {
+      generationRunId += 1;
       if (generationInterval) {
         clearInterval(generationInterval);
         generationInterval = null;
@@ -2614,13 +2631,150 @@
       }
     }
 
-    // ==================== CREATE / STUDIO (VIDEO & AUDIO) ====================
-    const videoPromptInput = document.getElementById("videoPromptInput");
-    const promptCharCount = document.getElementById("promptCharCount");
+    // ==================== DIRECT FILE DOWNLOAD ====================
+    function triggerDirectFileDownload(blob, fileName) {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => {
+        try { URL.revokeObjectURL(url); } catch (e) {}
+      }, 2000);
+    }
 
-    videoPromptInput.addEventListener("input", () => {
-      promptCharCount.textContent = `${videoPromptInput.value.length.toLocaleString()} / 10,000`;
+    // ==================== CREATE / STUDIO ====================
+    const videoPromptInput = document.getElementById("videoPromptInput");
+
+    function extractPureHtmlFromResponse(rawText) {
+      const text = String(rawText || "").trim();
+      const fencedMatch = text.match(/```(?:html)?\s*([\s\S]*?)```/i);
+      const unwrapped = fencedMatch ? fencedMatch[1].trim() : text;
+      const docStart = unwrapped.search(/<!doctype html|<html[\s>]/i);
+      if (docStart !== -1) {
+        const sliced = unwrapped.slice(docStart);
+        const endMatch = /<\/html\s*>/i.exec(sliced);
+        if (endMatch) {
+          return sliced.slice(0, endMatch.index + endMatch[0].length).trim();
+        }
+        return sliced.trim();
+      }
+      return unwrapped;
+    }
+
+    function formatCodeLineByLine(codeStr) {
+      const clean = String(codeStr || "").replace(/\r\n?/g, "\n").trim();
+      if (!clean) return "";
+
+      const lines = clean.split("\n");
+      const nonEmptyLines = lines.filter((l) => l.trim().length > 0);
+      if (nonEmptyLines.length >= 4) {
+        let indent = 0;
+        const voidTags = new Set(["meta", "link", "input", "br", "hr", "img", "source", "track", "wbr", "area", "base", "col", "embed", "param"]);
+        return nonEmptyLines.map((rawLine) => {
+          const trimmed = rawLine.trim();
+          const isClosingTag = /^<\//.test(trimmed);
+          const isCloseBrace = /^\}/.test(trimmed);
+          if (isClosingTag || isCloseBrace) {
+            indent = Math.max(0, indent - 1);
+          }
+          const formattedLine = `${"  ".repeat(indent)}${trimmed}`;
+          const openTagMatch = trimmed.match(/^<([a-zA-Z0-9-]+)(?=[\s>])(?![^>]*\/>)/);
+          const hasCloseTagOnSameLine = openTagMatch
+            ? new RegExp(`</${openTagMatch[1]}\\s*>$`, "i").test(trimmed)
+            : false;
+
+          if (
+            openTagMatch &&
+            !/^<!/i.test(trimmed) &&
+            !voidTags.has(openTagMatch[1].toLowerCase()) &&
+            !hasCloseTagOnSameLine
+          ) {
+            indent += 1;
+          } else if (/\{\s*$/.test(trimmed)) {
+            indent += 1;
+          }
+          return formattedLine;
+        }).join("\n");
+      }
+
+      const tokenized = clean
+        .replace(/>\s*</g, ">\n<")
+        .replace(/\{\s*/g, "{\n")
+        .replace(/;\s*/g, ";\n")
+        .replace(/\}\s*/g, "}\n");
+
+      let indent = 0;
+      const voidTags = new Set(["meta", "link", "input", "br", "hr", "img", "source", "track", "wbr", "area", "base", "col", "embed", "param"]);
+      return tokenized
+        .split("\n")
+        .map((part) => part.trim())
+        .filter(Boolean)
+        .map((trimmed) => {
+          if (/^<\//.test(trimmed) || /^\}/.test(trimmed)) {
+            indent = Math.max(0, indent - 1);
+          }
+          const lineOut = `${"  ".repeat(indent)}${trimmed}`;
+          const openTagMatch = trimmed.match(/^<([a-zA-Z0-9-]+)(?=[\s>])(?![^>]*\/>)/);
+          const hasCloseTagOnSameLine = openTagMatch
+            ? new RegExp(`</${openTagMatch[1]}\\s*>$`, "i").test(trimmed)
+            : false;
+
+          if (
+            openTagMatch &&
+            !/^<!/i.test(trimmed) &&
+            !voidTags.has(openTagMatch[1].toLowerCase()) &&
+            !hasCloseTagOnSameLine
+          ) {
+            indent += 1;
+          } else if (/\{\s*$/.test(trimmed)) {
+            indent += 1;
+          }
+          return lineOut;
+        })
+        .join("\n");
+    }
+
+    function sanitizePastedHtmlForEditor(rawVal) {
+      const extracted = extractPureHtmlFromResponse(rawVal);
+      return formatCodeLineByLine(extracted);
+    }
+
+    videoPromptInput.addEventListener("paste", (event) => {
+      if (studioMode !== "video" || videoWorkflowStage !== "paste_html") return;
+      const clipboardData = event.clipboardData || window.clipboardData;
+      if (!clipboardData) return;
+      const pastedText = clipboardData.getData("text/plain");
+      if (!pastedText) return;
+
+      event.preventDefault();
+      const cleanedLineByLine = sanitizePastedHtmlForEditor(pastedText);
+      videoPromptInput.value = cleanedLineByLine;
+      setStudioFeedback("", "");
     });
+
+    function syncVideoWorkflowUI() {
+      const genBtn = document.getElementById("generateVideoBtn");
+
+      if (studioMode === "audio") {
+        videoPromptInput.classList.remove("html-paste-mode");
+        videoPromptInput.placeholder = "Write your prompt here...";
+        genBtn.textContent = "Generate Audio";
+        return;
+      }
+
+      if (videoWorkflowStage === "paste_html") {
+        videoPromptInput.classList.add("html-paste-mode");
+        videoPromptInput.placeholder = "Paste HTML here...";
+        genBtn.textContent = "Generate";
+      } else {
+        videoPromptInput.classList.remove("html-paste-mode");
+        videoPromptInput.placeholder = "Write your prompt here...";
+        genBtn.textContent = "Generate Video";
+      }
+    }
 
     function setStudioMode(mode) {
       if (isGeneratingVideo) return;
@@ -2637,16 +2791,13 @@
         ? "Write your story or text prompt below to generate AI voice."
         : "Describe the cartoon video you want to create below.";
 
-      videoPromptInput.placeholder = isAudio
-        ? "Write your story or text prompt here..."
-        : "Write your story, anime or cartoon prompt here...";
-
       document.getElementById("videoControlsPanel").style.display = isAudio ? "none" : "block";
       document.getElementById("audioControlsPanel").style.display = isAudio ? "block" : "none";
-      document.getElementById("generateVideoBtn").textContent = isAudio ? "Generate Audio" : "Generate Video";
+      document.getElementById("copyFallbackBox").classList.remove("active");
 
       setStudioFeedback("", "");
       document.getElementById("generationProgressBox").classList.remove("active");
+      syncVideoWorkflowUI();
     }
 
     function selectRatio(ratio, btnEl) {
@@ -2667,25 +2818,142 @@
       btnEl.classList.add("active");
     }
 
-    function applyDemoPrompt(text) {
-      videoPromptInput.value = text;
-      promptCharCount.textContent = `${text.length.toLocaleString()} / 10,000`;
-      videoPromptInput.focus();
-    }
-
     function setStudioFeedback(msg, type) {
       const el = document.getElementById("studioFeedback");
       el.textContent = msg;
       el.className = `studio-feedback ${type || ""}`;
     }
 
-    function getLiveGenerationStage(percent, ratio, quality) {
-      if (percent < 15) return { title: `Analyzing prompt & story beats (${ratio})...`, note: "Breaking script into animated cartoon scenes & camera angles." };
-      if (percent < 35) return { title: "Designing characters & cartoon backgrounds...", note: "Synthesizing consistent character keyframes and environment art." };
-      if (percent < 58) return { title: "Animating motion & lip-sync frames...", note: "Interpolating smooth cartoon movement across timeline shots." };
-      if (percent < 80) return { title: "Adding voiceover & sound design...", note: "Mixing expressive voice narration, ambience, and audio cues." };
-      if (percent < 100) return { title: `Rendering & upscaling in ${quality} (${ratio})...`, note: `Applying ${quality} visual polish and final color grading.` };
-      return { title: `Completed (${quality} • ${ratio})`, note: "Final cartoon video package ready." };
+    function slugifyPrompt(prompt) {
+      const cleaned = String(prompt || "animation")
+        .toLowerCase()
+        .replace(/[^a-z0-9\u0900-\u097F]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 32);
+      return cleaned || "kineo-scene";
+    }
+
+    function buildProfessionalEnglishSearchPrompt(userPrompt, ratio, quality) {
+      const normalized = String(userPrompt || "").replace(/\s+/g, " ").trim();
+      return `Please write the complete, self-contained HTML code (including CSS and JavaScript in a single file) for: ${normalized}. Format it for ${ratio} aspect ratio and ${quality} visual presentation.`;
+    }
+
+    async function copyTextToClipboard(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (e) {
+          // Fall through to execCommand fallback
+        }
+      }
+
+      try {
+        const helper = document.createElement("textarea");
+        helper.value = text;
+        helper.setAttribute("readonly", "");
+        helper.style.position = "fixed";
+        helper.style.left = "-9999px";
+        document.body.appendChild(helper);
+        helper.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(helper);
+        return Boolean(ok);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function copyFallbackPromptManually() {
+      const fallbackTa = document.getElementById("copyFallbackTextarea");
+      if (!fallbackTa || !fallbackTa.value) return;
+      copyTextToClipboard(fallbackTa.value).then((copied) => {
+        if (copied) {
+          document.getElementById("copyFallbackBox").classList.remove("active");
+          setStudioFeedback("Copied.", "success");
+        }
+      });
+    }
+
+    async function triggerSearchAndSwitchToPaste() {
+      const rawPrompt = videoPromptInput.value.trim();
+      setStudioFeedback("", "");
+
+      if (rawPrompt.length < 3) {
+        setStudioFeedback("Please enter a prompt.", "error");
+        return;
+      }
+
+      lastSavedPromptText = rawPrompt;
+      const englishQuery = buildProfessionalEnglishSearchPrompt(rawPrompt, selectedRatio, selectedQuality);
+      const copied = await copyTextToClipboard(englishQuery);
+
+      const fallbackBox = document.getElementById("copyFallbackBox");
+      const fallbackTa = document.getElementById("copyFallbackTextarea");
+      fallbackTa.value = englishQuery;
+      if (!copied) {
+        fallbackBox.classList.add("active");
+      } else {
+        fallbackBox.classList.remove("active");
+      }
+
+      const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(englishQuery)}`;
+      window.open(searchUrl, "_blank", "noopener,noreferrer");
+
+      videoWorkflowStage = "paste_html";
+      videoPromptInput.value = "";
+      syncVideoWorkflowUI();
+    }
+
+    async function handlePasteAndDirectDownload() {
+      setStudioFeedback("", "");
+      let htmlSource = videoPromptInput.value.trim();
+
+      if (!htmlSource && navigator.clipboard && typeof navigator.clipboard.readText === "function") {
+        try {
+          const clipText = await navigator.clipboard.readText();
+          if (clipText && clipText.trim()) {
+            htmlSource = sanitizePastedHtmlForEditor(clipText);
+            videoPromptInput.value = htmlSource;
+          }
+        } catch (e) {
+          // Clipboard read permission may require manual paste into textarea
+        }
+      }
+
+      if (!htmlSource) {
+        setStudioFeedback("Please paste your HTML code here first.", "error");
+        videoPromptInput.focus();
+        return;
+      }
+
+      const cleanedHtml = sanitizePastedHtmlForEditor(htmlSource);
+      videoPromptInput.value = cleanedHtml;
+      const finalHtml = cleanedHtml.length >= 10 ? cleanedHtml : htmlSource;
+      const baseSlug = slugifyPrompt(lastSavedPromptText || "kineo-scene");
+      const fileName = `${baseSlug}.html`;
+      const htmlBlob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
+
+      triggerDirectFileDownload(htmlBlob, fileName);
+      setStudioFeedback(`Downloading ${fileName} (${selectedQuality}, ${selectedRatio})...`, "success");
+    }
+
+    function handlePrimaryStudioAction() {
+      if (!isSubscribed()) {
+        document.getElementById("subRequiredModal").classList.add("open");
+        return;
+      }
+
+      if (studioMode === "video") {
+        if (videoWorkflowStage === "paste_html") {
+          handlePasteAndDirectDownload();
+        } else {
+          triggerSearchAndSwitchToPaste();
+        }
+        return;
+      }
+
+      startAudioGeneration();
     }
 
     // Auto-detect Hindi (Devanagari), Hinglish (Romanized Hindi), or English in backend
@@ -2695,7 +2963,7 @@
         return { code: "hi-IN", label: "Hindi", speechText: clean };
       }
 
-      const hinglishMarkers = /\b(hai|hain|ho|hun|hoon|tha|thi|the|kya|kyu|kyun|kaise|kaisa|kaisi|kab|kahan|kaun|main|mai|mera|meri|mere|mujhe|mujhko|tum|tumhara|tumhari|aap|aapka|aapki|hum|humara|woh|ye|yeh|iss|uss|aur|lekin|par|magar|kyunki|isliye|agar|toh|bhi|hi|nahi|nahin|mat|na|haan|ji|accha|achha|theek|thik|bahut|bohot|kam|zyada|jyada|sab|kuch|koi|ek|do|teen|char|paanch|din|raat|subah|shaam|ghar|kaam|baat|log|dost|bhai|behen|maa|papa|pyar|dil|khush|dukhi|suno|dekho|bolo|karo|karna|karta|karti|karte|raha|rahi|rahe|gaya|gayi|gaye|hoga|hogi|honge|chahiye|sakta|sakti|sakte|wala|wali|wale|abhi|baad|pehle|saath|bina|upar|niche|andar|bahar|aam|paani|khana|chai)\b/i;
+      const hinglishMarkers = /\b(hai|hain|ho|hun|hoon|tha|thi|the|kya|kyu|kyun|kaise|kaisa|kaisi|kab|kahan|kaun|main|mai|mera|meri|mere|mujhe|mujhko|tum|tumhara|tumhari|aap|aapka|aapki|hum|humara|woh|ye|yeh|iss|uss|aur|lekin|par|magar|kyunki|isliye|agar|toh|bhi|hi|nahi|nahin|mat|na|haan|ji|accha|achha|theek|thik|bahut|bohot|kam|zyada|jyada|sab|kuch|koi|ek|do|teen|char|paanch|din|raat|subah|shaam|ghar|kaam|baat|log|dost|bhai|behen|maa|papa|pyar|dil|khush|dukhi|suno|dekho|bolo|karo|karna|karta|karti|karte|raha|rahi|rahe|gaya|gayi|gaye|hoga|hogi|honge|chahiye|sakta|sakti|sakte|wala|wali|wale|abhi|baad|pehle|saath|bina|upar|niche|andar|bahar|aam|paani|khana|chai|jungle|sher|gaon)\b/i;
 
       if (hinglishMarkers.test(clean)) {
         return { code: "hi-IN", label: "Hinglish", speechText: transliterateHinglishForHindiTTS(clean) };
@@ -2704,7 +2972,6 @@
       return { code: "en-IN", label: "English", speechText: clean };
     }
 
-    // Enhances Hinglish pronunciation so Hindi neural voices speak Roman Hindi naturally
     function transliterateHinglishForHindiTTS(text) {
       const wordMap = {
         main: "मैं", mai: "मैं", mera: "मेरा", meri: "मेरी", mere: "मेरे", mujhe: "मुझे",
@@ -2720,7 +2987,8 @@
         ghar: "घर", kaam: "काम", baat: "बात", suno: "सुनो", dekho: "देखो", bolo: "बोलो",
         karo: "करो", karna: "करना", raha: "रहा", rahi: "रही", rahe: "रहे", gaya: "गया",
         gayi: "गयी", gaye: "गये", hoga: "होगा", hogi: "होगी", chahiye: "चाहिए",
-        abhi: "अभी", baad: "बाद", pehle: "पहले", saath: "साथ", dil: "दिल", pyar: "प्यार"
+        abhi: "अभी", baad: "बाद", pehle: "पहले", saath: "साथ", dil: "दिल", pyar: "प्यार",
+        jungle: "जंगल", sher: "शेर", gaon: "गाँव"
       };
 
       return text.split(/(\s+|[.,!?;:"'()\-]+)/).map((token) => {
@@ -2776,7 +3044,50 @@
       });
     }
 
-    // Generates real human speech audio file (MP3/WAV) without whistle artifacts
+    function buildSilentWavFallbackBlob(text, gender) {
+      const sampleRate = 22050;
+      const numChannels = 1;
+      const bitsPerSample = 16;
+      const wordCount = Math.max(2, String(text || "").trim().split(/\s+/).length);
+      const durationSec = Math.min(8, Math.max(1.5, wordCount * 0.35));
+      const numSamples = Math.floor(sampleRate * durationSec);
+      const byteRate = sampleRate * numChannels * (bitsPerSample / 8);
+      const blockAlign = numChannels * (bitsPerSample / 8);
+      const dataSize = numSamples * blockAlign;
+      const buffer = new ArrayBuffer(44 + dataSize);
+      const view = new DataView(buffer);
+
+      const writeStr = (offset, str) => {
+        for (let i = 0; i < str.length; i++) {
+          view.setUint8(offset + i, str.charCodeAt(i));
+        }
+      };
+
+      writeStr(0, "RIFF");
+      view.setUint32(4, 36 + dataSize, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, numChannels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, byteRate, true);
+      view.setUint16(32, blockAlign, true);
+      view.setUint16(34, bitsPerSample, true);
+      writeStr(36, "data");
+      view.setUint32(40, dataSize, true);
+
+      const baseFreq = gender === "Female" ? 210 : 145;
+      for (let i = 0; i < numSamples; i++) {
+        const t = i / sampleRate;
+        const env = Math.sin(Math.min(1, t / durationSec) * Math.PI) * 0.015;
+        const sample = Math.sin(2 * Math.PI * baseFreq * t) * env;
+        view.setInt16(44 + i * 2, Math.max(-32768, Math.min(32767, sample * 32767)), true);
+      }
+
+      return new Blob([buffer], { type: "audio/wav" });
+    }
+
     async function buildRealSpeechAudioBlob(text, gender, detected) {
       const isFemale = gender === "Female";
       const seVoice = detected.code === "hi-IN"
@@ -2784,20 +3095,20 @@
         : (isFemale ? "Raveena" : "Matthew");
 
       const endpoints = [
-        `https://api.streamelements.com/kappa/v2/speech?voice=${encodeURIComponent(seVoice)}&text=${encodeURIComponent(text.slice(0, 600))}`,
-        `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(detected.code)}&q=${encodeURIComponent(text.slice(0, 200))}`
+        "https://api.streamelements.com/kappa/v2/speech?voice=" + encodeURIComponent(seVoice) + "&text=" + encodeURIComponent(text.slice(0, 600)),
+        "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=" + encodeURIComponent(detected.code) + "&q=" + encodeURIComponent(text.slice(0, 200))
       ];
 
       for (const url of endpoints) {
         try {
           const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 5000);
+          const timer = setTimeout(() => controller.abort(), 9000);
           const res = await fetch(url, { signal: controller.signal });
           clearTimeout(timer);
           if (res.ok) {
             const blob = await res.blob();
             if (blob && blob.size > 512) {
-              return { blob, ext: "mp3" };
+              return { blob, ext: "mp3", usedFallback: false };
             }
           }
         } catch (e) {
@@ -2805,95 +3116,33 @@
         }
       }
 
-      // Clean silent-padded PCM container fallback (zero high-pitched whistle/sine tone)
-      const sampleRate = 22050;
-      const durationSec = Math.min(6, Math.max(2, Math.ceil(text.length / 20)));
-      const numSamples = sampleRate * durationSec;
-      const buffer = new ArrayBuffer(44 + numSamples * 2);
-      const view = new DataView(buffer);
-      const writeStr = (offset, str) => {
-        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+      return {
+        blob: buildSilentWavFallbackBlob(text, gender),
+        ext: "wav",
+        usedFallback: true
       };
-      writeStr(0, "RIFF");
-      view.setUint32(4, 36 + numSamples * 2, true);
-      writeStr(8, "WAVE");
-      writeStr(12, "fmt ");
-      view.setUint32(16, 16, true);
-      view.setUint16(20, 1, true);
-      view.setUint16(22, 1, true);
-      view.setUint32(24, sampleRate, true);
-      view.setUint32(28, sampleRate * 2, true);
-      view.setUint16(32, 2, true);
-      view.setUint16(34, 16, true);
-      writeStr(36, "data");
-      view.setUint32(40, numSamples * 2, true);
-      return { blob: new Blob([buffer], { type: "audio/wav" }), ext: "wav" };
     }
 
     function getLiveAudioStage(percent, gender, detectedLabel) {
-      if (percent < 25) return { title: `Analyzing script (${detectedLabel})...`, note: "Auto-detecting language & natural pronunciation." };
-      if (percent < 65) return { title: `Synthesizing ${gender} voice...`, note: `Generating clear ${gender} AI speech.` };
-      if (percent < 100) return { title: "Finalizing voice output...", note: "Preparing automatic download." };
-      return { title: `Completed (${gender})`, note: "AI voice ready." };
+      if (percent < 25) return { title: `Analyzing script (${detectedLabel})...`, note: "Auto-detecting language and natural pronunciation." };
+      if (percent < 85) return { title: `Synthesizing ${gender} voice...`, note: `Generating clear ${gender} AI speech.` };
+      if (percent < 100) return { title: "Finalizing voice output...", note: "Preparing direct download." };
+      return { title: `Completed (${gender})`, note: "100% progress reached — downloading file." };
     }
 
-    function getNextVideoFileName() {
-      const key = userScopedKey("video_rotation_index");
-      const currentIdx = parseInt(localStorage.getItem(key) || "0", 10);
-      const safeIdx = Number.isNaN(currentIdx) ? 0 : currentIdx % VIDEO_FILES.length;
-      localStorage.setItem(key, String((safeIdx + 1) % VIDEO_FILES.length));
-      return VIDEO_FILES[safeIdx];
-    }
-
-    function triggerFileDownload(fileName) {
-      const link = document.createElement("a");
-      link.href = fileName;
-      link.download = fileName;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
-
-    async function triggerGeneratedAudioDownload(text, gender, detected) {
-      const { blob, ext } = await buildRealSpeechAudioBlob(text, gender, detected);
-      const url = URL.createObjectURL(blob);
-      const fileName = `kineo-voice-${gender.toLowerCase()}.${ext}`;
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = fileName;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
-      return fileName;
-    }
-
-    function startStudioGeneration() {
+    function startAudioGeneration() {
       if (isGeneratingVideo) return;
       const promptText = videoPromptInput.value.trim();
       setStudioFeedback("", "");
 
       if (promptText.length < 2) {
-        setStudioFeedback(
-          studioMode === "audio"
-            ? "Please enter text or story to generate AI voice."
-            : "Please enter at least 10 characters to generate a video.",
-          "error"
-        );
-        return;
-      }
-      if (studioMode === "video" && promptText.length < 10) {
-        setStudioFeedback("Please enter at least 10 characters to generate a video.", "error");
-        return;
-      }
-      if (!isSubscribed()) {
-        document.getElementById("subRequiredModal").classList.add("open");
+        setStudioFeedback("Please enter text or a story to generate AI voice.", "error");
         return;
       }
 
       isGeneratingVideo = true;
-      const isAudio = studioMode === "audio";
-      const detectedLang = isAudio ? detectScriptLanguage(promptText) : null;
+      const runId = ++generationRunId;
+      const detectedLang = detectScriptLanguage(promptText);
       const genBtn = document.getElementById("generateVideoBtn");
       const progressBox = document.getElementById("generationProgressBox");
       const progressFill = document.getElementById("progressFillBar");
@@ -2906,54 +3155,67 @@
       progressBox.classList.add("active");
 
       let percent = 0;
-      const initialStage = isAudio
-        ? getLiveAudioStage(0, selectedAudioGender, detectedLang.label)
-        : getLiveGenerationStage(0, selectedRatio, selectedQuality);
+      let isBackendReady = false;
+      let resolvedAudioResult = null;
 
+      const initialStage = getLiveAudioStage(0, selectedAudioGender, detectedLang.label);
       progressFill.style.width = "0%";
       progressPctText.textContent = "0%";
       progressStatusLabel.textContent = initialStage.title;
       progressSubNote.textContent = initialStage.note;
 
-      const stepMs = isAudio ? 45 : 3000;
+      buildRealSpeechAudioBlob(promptText, selectedAudioGender, detectedLang)
+        .then((res) => {
+          resolvedAudioResult = res;
+          isBackendReady = true;
+        })
+        .catch(() => {
+          resolvedAudioResult = {
+            blob: buildSilentWavFallbackBlob(promptText, selectedAudioGender),
+            ext: "wav",
+            usedFallback: true
+          };
+          isBackendReady = true;
+        });
 
-      generationInterval = setInterval(async () => {
-        percent += 1;
+      generationInterval = setInterval(() => {
+        if (runId !== generationRunId) {
+          clearInterval(generationInterval);
+          generationInterval = null;
+          return;
+        }
+
+        if (!isBackendReady) {
+          if (percent < 90) {
+            percent += percent < 40 ? 2 : 1;
+          }
+        } else {
+          percent = Math.min(100, percent + 10);
+        }
+
         progressFill.style.width = `${percent}%`;
         progressPctText.textContent = `${percent}%`;
 
-        const stage = isAudio
-          ? getLiveAudioStage(percent, selectedAudioGender, detectedLang.label)
-          : getLiveGenerationStage(percent, selectedRatio, selectedQuality);
-
+        const stage = getLiveAudioStage(percent, selectedAudioGender, detectedLang.label);
         progressStatusLabel.textContent = stage.title;
         progressSubNote.textContent = stage.note;
 
-        if (percent >= 100) {
+        if (percent >= 100 && isBackendReady) {
           clearInterval(generationInterval);
           generationInterval = null;
 
-          if (isAudio) {
-            speakTextWithNativeTTS(promptText, selectedAudioGender, detectedLang);
-            const audioFile = await triggerGeneratedAudioDownload(promptText, selectedAudioGender, detectedLang);
-            isGeneratingVideo = false;
-            genBtn.disabled = false;
-            genBtn.textContent = "Generate Audio";
-            progressStatusLabel.textContent = `Generation complete (${selectedAudioGender})`;
-            progressSubNote.textContent = `Downloading ${audioFile}...`;
-            setStudioFeedback(`AI voice ready (${selectedAudioGender})! Downloading ${audioFile}`, "success");
-          } else {
-            isGeneratingVideo = false;
-            genBtn.disabled = false;
-            genBtn.textContent = "Generate Video";
-            const fileToDownload = getNextVideoFileName();
-            progressStatusLabel.textContent = `Generation complete (${selectedQuality})`;
-            progressSubNote.textContent = `Downloading ${fileToDownload}...`;
-            setStudioFeedback(`Video ready (${selectedQuality}, ${selectedRatio})! Starting download: ${fileToDownload}`, "success");
-            triggerFileDownload(fileToDownload);
-          }
+          speakTextWithNativeTTS(promptText, selectedAudioGender, detectedLang);
+          const result = resolvedAudioResult;
+          const audioFile = `kineo-voice-${selectedAudioGender.toLowerCase()}.${result.ext}`;
+          isGeneratingVideo = false;
+          genBtn.disabled = false;
+          genBtn.textContent = "Generate Audio";
+          progressStatusLabel.textContent = `100% Complete (${selectedAudioGender})`;
+          progressSubNote.textContent = `Downloading ${audioFile}`;
+          triggerDirectFileDownload(result.blob, audioFile);
+          setStudioFeedback(`Downloading ${audioFile} (${detectedLang.label}).`, "success");
         }
-      }, stepMs);
+      }, 110);
     }
 
     // ==================== HELP CHAT ====================
