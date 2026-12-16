@@ -701,7 +701,7 @@
     }
 
     .prompt-textarea:focus { background: #ffffff; border-color: var(--border-light); }
-    .section-mini-label { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); margin: 16px 0 9px; display: block; }
+    .section-mini-label { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); margin: 14px 0 8px; display: block; }
 
     .ratio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
     @media (min-width: 560px) { .ratio-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -747,7 +747,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 9px;
-      margin-bottom: 18px;
+      margin-bottom: 0;
     }
 
     .audio-option-btn {
@@ -795,17 +795,25 @@
 
     .copy-fallback-input::-webkit-resizer { display: none; }
 
-    .studio-feedback { margin-top: 12px; font-size: 13.5px; font-weight: 600; min-height: 20px; word-break: break-word; }
-    .studio-feedback.error { color: var(--danger-red); }
-    .studio-feedback.success { color: var(--success-green); }
+    .studio-feedback {
+      display: none;
+      margin-top: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      word-break: break-word;
+    }
+    .studio-feedback.error {
+      display: block;
+      color: var(--danger-red);
+    }
 
     .generation-progress-box {
       display: none;
-      margin-top: 18px;
+      margin-top: 14px;
       background: #f8f9fb;
       border: 1px solid var(--border-light);
       border-radius: 16px;
-      padding: 16px;
+      padding: 15px 16px;
     }
 
     .generation-progress-box.active { display: block; }
@@ -1151,13 +1159,14 @@
       position: fixed;
       left: 0;
       right: 0;
-      bottom: 0;
-      min-height: var(--nav-height);
-      height: auto;
-      padding-bottom: max(4px, var(--safe-bottom));
+      bottom: -2px;
+      min-height: calc(var(--nav-height) + 2px);
+      height: calc(var(--nav-height) + var(--safe-bottom) + 2px);
+      padding-bottom: calc(var(--safe-bottom) + 2px);
       background: #ffffff;
       border-top: 1px solid var(--border-light);
-      box-shadow: 0 4px 0 #ffffff;
+      border-bottom: none;
+      outline: none;
       display: flex;
       align-items: center;
       justify-content: space-around;
@@ -1545,7 +1554,7 @@
           </div>
         </div>
 
-        <button id="generateVideoBtn" type="button" class="btn-primary-pill" style="margin-top:16px;" onclick="handlePrimaryStudioAction()">Generate Video</button>
+        <button id="generateVideoBtn" type="button" class="btn-primary-pill" style="margin-top:14px;" onclick="handlePrimaryStudioAction()">Generate Video</button>
 
         <div id="copyFallbackBox" class="copy-fallback-box">
           <textarea id="copyFallbackTextarea" class="copy-fallback-input" readonly></textarea>
@@ -2666,199 +2675,39 @@
       return unwrapped;
     }
 
-    function formatCodeLineByLine(codeStr) {
-      const clean = String(codeStr || "").replace(/\r\n?/g, "\n").trim();
-      if (!clean) return "";
-
-      const voidTags = new Set(["meta", "link", "input", "br", "hr", "img", "source", "track", "wbr", "area", "base", "col", "embed", "param"]);
-      const lines = clean.split("\n");
-      const nonEmptyLines = lines.filter((l) => l.trim().length > 0);
-
-      if (nonEmptyLines.length >= 4) {
-        let indent = 0;
-        return nonEmptyLines.map((rawLine) => {
-          const trimmed = rawLine.trim();
-          const isClosingTag = /^<\//.test(trimmed);
-          const isCloseBrace = /^\}/.test(trimmed);
-          if (isClosingTag || isCloseBrace) {
-            indent = Math.max(0, indent - 1);
-          }
-          const formattedLine = `${"  ".repeat(indent)}${trimmed}`;
-          const openTagMatch = trimmed.match(/^<([a-zA-Z0-9-]+)(?=[\s>])(?![^>]*\/>)/);
-          const hasCloseTagOnSameLine = openTagMatch
-            ? new RegExp(`</${openTagMatch[1]}\\s*>$`, "i").test(trimmed)
-            : false;
-
-          if (
-            openTagMatch &&
-            !/^<!/i.test(trimmed) &&
-            !voidTags.has(openTagMatch[1].toLowerCase()) &&
-            !hasCloseTagOnSameLine
-          ) {
-            indent += 1;
-          } else if (/\{\s*$/.test(trimmed)) {
-            indent += 1;
-          }
-          return formattedLine;
-        }).join("\n");
-      }
-
-      const tokenized = clean
-        .replace(/>\s*</g, ">\n<")
-        .replace(/\{\s*/g, "{\n")
-        .replace(/;\s*/g, ";\n")
-        .replace(/\}\s*/g, "}\n");
-
-      let indent = 0;
-      return tokenized
-        .split("\n")
-        .map((part) => part.trim())
-        .filter(Boolean)
-        .map((trimmed) => {
-          if (/^<\//.test(trimmed) || /^\}/.test(trimmed)) {
-            indent = Math.max(0, indent - 1);
-          }
-          const lineOut = `${"  ".repeat(indent)}${trimmed}`;
-          const openTagMatch = trimmed.match(/^<([a-zA-Z0-9-]+)(?=[\s>])(?![^>]*\/>)/);
-          const hasCloseTagOnSameLine = openTagMatch
-            ? new RegExp(`</${openTagMatch[1]}\\s*>$`, "i").test(trimmed)
-            : false;
-
-          if (
-            openTagMatch &&
-            !/^<!/i.test(trimmed) &&
-            !voidTags.has(openTagMatch[1].toLowerCase()) &&
-            !hasCloseTagOnSameLine
-          ) {
-            indent += 1;
-          } else if (/\{\s*$/.test(trimmed)) {
-            indent += 1;
-          }
-          return lineOut;
-        })
-        .join("\n");
-    }
-
-    function injectCleanRecordingRuntime(htmlDoc) {
-      const cleanGuardStyle = `
-<style id="kineo-clean-record-style">
-  html, body {
-    margin: 0 !important;
-    padding: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 100dvh !important;
-    overflow: hidden !important;
-    background: #000000 !important;
-  }
-  canvas {
-    display: block !important;
-    width: 100vw !important;
-    height: 100vh !important;
-    max-width: 100% !important;
-    max-height: 100% !important;
-  }
-</style>`;
-
-      const cleanGuardScript = `
-<script id="kineo-clean-record-script">
-(function() {
-  function hideOverlayControls() {
-    try {
-      var nodes = document.querySelectorAll("button, [role='button'], input, select, textarea, .controls, .toolbar, .hud, .ui-overlay, .menu, .nav, header, footer");
-      nodes.forEach(function(el) {
-        if (!el || el.closest("canvas")) return;
-        var tag = (el.tagName || "").toLowerCase();
-        if (tag === "html" || tag === "body" || tag === "script" || tag === "style") return;
-        var style = window.getComputedStyle(el);
-        var isOverlayPos = style.position === "fixed" || style.position === "absolute" || style.position === "sticky";
-        if (isOverlayPos || tag === "button" || el.getAttribute("role") === "button" || tag === "input" || tag === "select" || tag === "textarea") {
-          el.style.setProperty("display", "none", "important");
-          el.style.setProperty("visibility", "hidden", "important");
-          el.style.setProperty("opacity", "0", "important");
-          el.style.setProperty("pointer-events", "none", "important");
-        }
-      });
-    } catch (e) {}
-  }
-
-  function resizeCanvasesToViewport() {
-    try {
-      var w = window.innerWidth || document.documentElement.clientWidth || 1280;
-      var h = window.innerHeight || document.documentElement.clientHeight || 720;
-      var canvases = document.querySelectorAll("canvas");
-      canvases.forEach(function(c) {
-        if (!c.width || c.width < 10) c.width = w;
-        if (!c.height || c.height < 10) c.height = h;
-      });
-    } catch (e) {}
-  }
-
-  function autoStartAnimation() {
-    resizeCanvasesToViewport();
-    hideOverlayControls();
-    var triggerNames = ["start", "init", "animate", "render", "play", "run", "loop", "begin", "draw"];
-    triggerNames.forEach(function(fnName) {
-      try {
-        if (typeof window[fnName] === "function" && !window["__kineoStarted_" + fnName]) {
-          window["__kineoStarted_" + fnName] = true;
-          window[fnName]();
-        }
-      } catch (e) {}
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", autoStartAnimation, { once: true });
-  } else {
-    autoStartAnimation();
-  }
-  window.addEventListener("load", autoStartAnimation, { once: true });
-  window.addEventListener("resize", resizeCanvasesToViewport);
-  setInterval(hideOverlayControls, 600);
-})();
-<\/script>`;
-
-      let doc = String(htmlDoc || "");
-      if (/<\/head\s*>/i.test(doc)) {
-        doc = doc.replace(/<\/head\s*>/i, `${cleanGuardStyle}\n</head>`);
-      } else if (/<body[\s>]/i.test(doc)) {
-        doc = doc.replace(/<body([^>]*)>/i, `<body$1>\n${cleanGuardStyle}`);
-      } else {
-        doc = `${cleanGuardStyle}\n${doc}`;
-      }
-
-      if (/<\/body\s*>/i.test(doc)) {
-        doc = doc.replace(/<\/body\s*>/i, `${cleanGuardScript}\n</body>`);
-      } else if (/<\/html\s*>/i.test(doc)) {
-        doc = doc.replace(/<\/html\s*>/i, `${cleanGuardScript}\n</html>`);
-      } else {
-        doc = `${doc}\n${cleanGuardScript}`;
-      }
-
-      return doc;
-    }
-
     function ensureFullHtmlDocument(codeStr, titleText) {
-      const formatted = formatCodeLineByLine(extractPureHtmlFromResponse(codeStr));
-      if (!formatted) return "";
-      const hasDoctype = /^<!doctype html/i.test(formatted);
-      const hasHtmlTag = /<html[\s>]/i.test(formatted) && /<\/html\s*>/i.test(formatted);
-
+      const pure = extractPureHtmlFromResponse(codeStr).replace(/\r\n?/g, "\n").trim();
+      if (!pure) return "";
+      const hasDoctype = /^<!doctype html/i.test(pure);
+      const hasHtmlTag = /<html[\s>]/i.test(pure);
+      const hasClosingHtml = /<\/html\s*>/i.test(pure);
+      const hasClosingBody = /<\/body\s*>/i.test(pure);
       const safeTitle = String(titleText || "Kineo Scene").replace(/[<>]/g, "").slice(0, 80);
-      let baseDoc = formatted;
 
-      if (!(hasDoctype && hasHtmlTag)) {
-        const bodyOrContent = hasHtmlTag
-          ? formatted.replace(/^<!doctype html[^>]*>\s*/i, "")
-          : formatCodeLineByLine(
-              `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8" />\n<meta name="viewport" content="width=device-width, initial-scale=1.0" />\n<title>${safeTitle}</title>\n</head>\n<body>\n${formatted}\n</body>\n</html>`
-            );
-
-        baseDoc = hasDoctype ? bodyOrContent : formatCodeLineByLine(`<!DOCTYPE html>\n${bodyOrContent}`);
+      if (!hasHtmlTag) {
+        return [
+          "<!DOCTYPE html>",
+          '<html lang="en">',
+          "<head>",
+          '  <meta charset="UTF-8" />',
+          '  <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
+          `  <title>${safeTitle}</title>`,
+          "</head>",
+          "<body>",
+          pure,
+          "</body>",
+          "</html>"
+        ].join("\n");
       }
 
-      return formatCodeLineByLine(injectCleanRecordingRuntime(baseDoc));
+      let closedDoc = hasDoctype ? pure : `<!DOCTYPE html>\n${pure}`;
+      if (!hasClosingBody) {
+        closedDoc += "\n</body>";
+      }
+      if (!hasClosingHtml) {
+        closedDoc += "\n</html>";
+      }
+      return closedDoc;
     }
 
     function sanitizePastedHtmlForEditor(rawVal) {
@@ -2873,8 +2722,8 @@
       if (!pastedText) return;
 
       event.preventDefault();
-      const cleanedLineByLine = sanitizePastedHtmlForEditor(pastedText);
-      videoPromptInput.value = cleanedLineByLine;
+      const cleanedHtml = sanitizePastedHtmlForEditor(pastedText);
+      videoPromptInput.value = cleanedHtml;
       setStudioFeedback("", "");
     });
 
@@ -2943,8 +2792,13 @@
 
     function setStudioFeedback(msg, type) {
       const el = document.getElementById("studioFeedback");
-      el.textContent = msg;
-      el.className = `studio-feedback ${type || ""}`;
+      if (type === "error" && msg) {
+        el.textContent = msg;
+        el.className = "studio-feedback error";
+      } else {
+        el.textContent = "";
+        el.className = "studio-feedback";
+      }
     }
 
     function slugifyPrompt(prompt) {
@@ -2958,7 +2812,7 @@
 
     function buildProfessionalEnglishSearchPrompt(userPrompt, ratio, quality) {
       const normalized = String(userPrompt || "").replace(/\s+/g, " ").trim();
-      return `Please write the complete, self-contained HTML code starting with <!DOCTYPE html> and ending with </html> (including CSS and JavaScript in a single file) for: ${normalized}. Format it for ${ratio} aspect ratio and ${quality} visual presentation.`;
+      return `Write ONLY the complete, self-contained HTML code starting with <!DOCTYPE html> and properly closed with </body></html> (all CSS and JS inside a single file, no truncated tags, no extra buttons, no overlays, no text controls—just clean full-screen animation ready for screen recording) for: ${normalized}. Format for ${ratio} aspect ratio and ${quality} visual quality.`;
     }
 
     async function copyTextToClipboard(text) {
@@ -2993,7 +2847,7 @@
       copyTextToClipboard(fallbackTa.value).then((copied) => {
         if (copied) {
           document.getElementById("copyFallbackBox").classList.remove("active");
-          setStudioFeedback("Copied.", "success");
+          setStudioFeedback("", "");
         }
       });
     }
@@ -3058,7 +2912,7 @@
       const htmlBlob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
 
       triggerDirectFileDownload(htmlBlob, fileName);
-      setStudioFeedback(`Downloading ${fileName} (${selectedQuality}, ${selectedRatio})...`, "success");
+      setStudioFeedback("", "");
     }
 
     function handlePrimaryStudioAction() {
@@ -3336,7 +3190,7 @@
           progressStatusLabel.textContent = `100% Complete (${selectedAudioGender})`;
           progressSubNote.textContent = `Downloading ${audioFile}`;
           triggerDirectFileDownload(result.blob, audioFile);
-          setStudioFeedback(`Downloading ${audioFile} (${detectedLang.label}).`, "success");
+          setStudioFeedback("", "");
         }
       }, 110);
     }
