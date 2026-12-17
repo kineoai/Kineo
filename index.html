@@ -2863,9 +2863,9 @@
       const englishQuery = buildProfessionalEnglishSearchPrompt(rawPrompt, selectedRatio, selectedQuality);
       await copyTextToClipboard(englishQuery);
 
-      // Unlimited full query passed to search URL without truncation
-      const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(englishQuery)}`;
-      window.open(searchUrl, "_blank", "noopener,noreferrer");
+      // Redirect directly to Gemini app instead of Google Search
+      const geminiUrl = "https://gemini.google.com/app";
+      window.open(geminiUrl, "_blank", "noopener,noreferrer");
 
       videoWorkflowStage = "paste_html";
       videoPromptInput.value = "";
