@@ -1917,7 +1917,7 @@
 
     const PREMIUM_BENEFITS = [
       {
-        title: "Unlimited 10min+ AI Videos",
+        title: "Unlimited 1 Hour+ AI Videos",
         sub: "Create extended cartoon episodes",
         icon: '<polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>'
       },
@@ -2777,7 +2777,7 @@
 
     function buildProfessionalEnglishSearchPrompt(userPrompt, ratio, quality) {
       const normalized = String(userPrompt || "").replace(/\s+/g, " ").trim();
-      return `Write ONLY the complete, self-contained HTML code starting with <!DOCTYPE html> and properly closed with </body></html> (all CSS and JS inside a single file, no truncated tags, no extra buttons, no overlays, no text controls—just clean full-screen animation ready for screen recording) for: ${normalized}. Format for ${ratio} aspect ratio and ${quality} visual quality.`;
+      return `CRITICAL OUTPUT RULE: Respond with ONLY a single fenced \`\`\`html code block containing the complete, self-contained HTML code starting with <!DOCTYPE html> and properly closed with </body></html>. Do NOT write plain text outside the code block, do NOT explain, do NOT split the code, and keep every CSS and JS line inside this single HTML file (no extra buttons, no overlays, no text controls—just clean full-screen animation ready for screen recording). Scene: ${normalized}. Format for ${ratio} aspect ratio and ${quality} visual quality.`;
     }
 
     async function copyTextToClipboard(text) {
