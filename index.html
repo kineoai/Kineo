@@ -2763,6 +2763,7 @@
       if (isGeneratingVideo) return;
       studioMode = mode === "audio" ? "audio" : "video";
       videoWorkflowStage = "prompt";
+      videoPromptInput.value = "";
       const isAudio = studioMode === "audio";
 
       document.getElementById("modeVideoBtn").classList.toggle("active", !isAudio);
