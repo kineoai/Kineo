@@ -767,34 +767,6 @@
       background: #f2f4f7;
     }
 
-    .copy-fallback-box {
-      display: none;
-      margin-top: 12px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: 14px;
-      padding: 12px;
-    }
-
-    .copy-fallback-box.active { display: block; }
-
-    .copy-fallback-input {
-      width: 100%;
-      min-height: 68px;
-      resize: none;
-      -webkit-appearance: none;
-      border: 1px solid var(--border-light);
-      border-radius: 10px;
-      background: #ffffff;
-      padding: 8px 10px;
-      font-family: inherit;
-      font-size: 13px;
-      color: var(--text-primary);
-      margin-bottom: 8px;
-    }
-
-    .copy-fallback-input::-webkit-resizer { display: none; }
-
     .studio-feedback {
       display: none;
       margin-top: 10px;
@@ -1556,11 +1528,6 @@
 
         <button id="generateVideoBtn" type="button" class="btn-primary-pill" style="margin-top:14px;" onclick="handlePrimaryStudioAction()">Generate Video</button>
 
-        <div id="copyFallbackBox" class="copy-fallback-box">
-          <textarea id="copyFallbackTextarea" class="copy-fallback-input" readonly></textarea>
-          <button type="button" class="btn-secondary-pill" style="height:40px;font-size:13.5px;" onclick="copyFallbackPromptManually()">Copy</button>
-        </div>
-
         <div id="studioFeedback" class="studio-feedback"></div>
 
         <div id="generationProgressBox" class="generation-progress-box">
@@ -1944,6 +1911,7 @@
     // ==================== CONSTANTS & STATE ====================
     const ACTIVATION_KEY_SECRET = "D2H0A2N3";
     const TELEGRAM_CONFIRM_URL = "https://t.me/thekineo?text=I%20have%20purchased%20the%20subscription.%20Please%20activate%20my%20subscription.";
+    const AUDIO_PROXY_WORKER_URL = "https://autumn-mountain-0cd3.kineoofficial.workers.dev/";
     const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
     const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -2151,9 +2119,7 @@
           updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         },
         activatedAt: firebase.firestore.FieldValue.serverTimestamp()
-      }, { merge: true }).catch((e) => {
-        console.warn("Firestore subscription sync:", e);
-      });
+      }, { merge: true }).catch(() => {});
     }
 
     function getUserTimerAnchorMs(user = currentUser) {
@@ -2299,7 +2265,7 @@
           }
         }, () => {});
       } catch (e) {
-        console.warn("Cloud sync fallback active:", e);
+        // Fallback to local state
       }
 
       userCycleAnchorMs = anchorMs;
@@ -2492,7 +2458,7 @@
         document.documentElement.style.overflow = "";
         document.body.style.overflow = "";
         await auth.signOut();
-      } catch (e) { console.error(e); }
+      } catch (e) {}
     }
 
     // ==================== TAB NAVIGATION ====================
@@ -2722,8 +2688,7 @@
       if (!pastedText) return;
 
       event.preventDefault();
-      const cleanedHtml = sanitizePastedHtmlForEditor(pastedText);
-      videoPromptInput.value = cleanedHtml;
+      videoPromptInput.value = sanitizePastedHtmlForEditor(pastedText);
       setStudioFeedback("", "");
     });
 
@@ -2751,6 +2716,7 @@
     function setStudioMode(mode) {
       if (isGeneratingVideo) return;
       studioMode = mode === "audio" ? "audio" : "video";
+      videoWorkflowStage = "prompt";
       const isAudio = studioMode === "audio";
 
       document.getElementById("modeVideoBtn").classList.toggle("active", !isAudio);
@@ -2765,7 +2731,6 @@
 
       document.getElementById("videoControlsPanel").style.display = isAudio ? "none" : "block";
       document.getElementById("audioControlsPanel").style.display = isAudio ? "block" : "none";
-      document.getElementById("copyFallbackBox").classList.remove("active");
 
       setStudioFeedback("", "");
       document.getElementById("generationProgressBox").classList.remove("active");
@@ -2820,9 +2785,7 @@
         try {
           await navigator.clipboard.writeText(text);
           return true;
-        } catch (e) {
-          // Fall through to execCommand fallback
-        }
+        } catch (e) {}
       }
 
       try {
@@ -2841,17 +2804,6 @@
       }
     }
 
-    function copyFallbackPromptManually() {
-      const fallbackTa = document.getElementById("copyFallbackTextarea");
-      if (!fallbackTa || !fallbackTa.value) return;
-      copyTextToClipboard(fallbackTa.value).then((copied) => {
-        if (copied) {
-          document.getElementById("copyFallbackBox").classList.remove("active");
-          setStudioFeedback("", "");
-        }
-      });
-    }
-
     async function triggerSearchAndSwitchToPaste() {
       const rawPrompt = videoPromptInput.value.trim();
       setStudioFeedback("", "");
@@ -2863,16 +2815,7 @@
 
       lastSavedPromptText = rawPrompt;
       const englishQuery = buildProfessionalEnglishSearchPrompt(rawPrompt, selectedRatio, selectedQuality);
-      const copied = await copyTextToClipboard(englishQuery);
-
-      const fallbackBox = document.getElementById("copyFallbackBox");
-      const fallbackTa = document.getElementById("copyFallbackTextarea");
-      fallbackTa.value = englishQuery;
-      if (!copied) {
-        fallbackBox.classList.add("active");
-      } else {
-        fallbackBox.classList.remove("active");
-      }
+      await copyTextToClipboard(englishQuery);
 
       const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(englishQuery)}`;
       window.open(searchUrl, "_blank", "noopener,noreferrer");
@@ -2884,19 +2827,7 @@
 
     async function handlePasteAndDirectDownload() {
       setStudioFeedback("", "");
-      let htmlSource = videoPromptInput.value.trim();
-
-      if (!htmlSource && navigator.clipboard && typeof navigator.clipboard.readText === "function") {
-        try {
-          const clipText = await navigator.clipboard.readText();
-          if (clipText && clipText.trim()) {
-            htmlSource = sanitizePastedHtmlForEditor(clipText);
-            videoPromptInput.value = htmlSource;
-          }
-        } catch (e) {
-          // Clipboard read permission may require manual paste into textarea
-        }
-      }
+      const htmlSource = videoPromptInput.value.trim();
 
       if (!htmlSource) {
         setStudioFeedback("Please paste your HTML code here first.", "error");
@@ -2904,14 +2835,16 @@
         return;
       }
 
-      const cleanedHtml = sanitizePastedHtmlForEditor(htmlSource);
-      videoPromptInput.value = cleanedHtml;
-      const finalHtml = cleanedHtml.length >= 10 ? cleanedHtml : ensureFullHtmlDocument(htmlSource, lastSavedPromptText || "Kineo Scene");
+      const finalHtml = sanitizePastedHtmlForEditor(htmlSource);
       const baseSlug = slugifyPrompt(lastSavedPromptText || "kineo-scene");
       const fileName = `${baseSlug}.html`;
       const htmlBlob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
 
       triggerDirectFileDownload(htmlBlob, fileName);
+
+      videoWorkflowStage = "prompt";
+      videoPromptInput.value = "";
+      syncVideoWorkflowUI();
       setStudioFeedback("", "");
     }
 
@@ -2933,7 +2866,6 @@
       startAudioGeneration();
     }
 
-    // Auto-detect Hindi (Devanagari), Hinglish (Romanized Hindi), or English in backend
     function detectScriptLanguage(text) {
       const clean = (text || "").trim();
       if (/[\u0900-\u097F]/.test(clean)) {
@@ -2943,77 +2875,49 @@
       const hinglishMarkers = /\b(hai|hain|ho|hun|hoon|tha|thi|the|kya|kyu|kyun|kaise|kaisa|kaisi|kab|kahan|kaun|main|mai|mera|meri|mere|mujhe|mujhko|tum|tumhara|tumhari|aap|aapka|aapki|hum|humara|woh|ye|yeh|iss|uss|aur|lekin|par|magar|kyunki|isliye|agar|toh|bhi|hi|nahi|nahin|mat|na|haan|ji|accha|achha|theek|thik|bahut|bohot|kam|zyada|jyada|sab|kuch|koi|ek|do|teen|char|paanch|din|raat|subah|shaam|ghar|kaam|baat|log|dost|bhai|behen|maa|papa|pyar|dil|khush|dukhi|suno|dekho|bolo|karo|karna|karta|karti|karte|raha|rahi|rahe|gaya|gayi|gaye|hoga|hogi|honge|chahiye|sakta|sakti|sakte|wala|wali|wale|abhi|baad|pehle|saath|bina|upar|niche|andar|bahar|aam|paani|khana|chai|jungle|sher|gaon)\b/i;
 
       if (hinglishMarkers.test(clean)) {
-        return { code: "hi-IN", label: "Hinglish", speechText: transliterateHinglishForHindiTTS(clean) };
+        return { code: "hi-IN", label: "Hinglish", speechText: clean };
       }
 
       return { code: "en-IN", label: "English", speechText: clean };
     }
 
-    function transliterateHinglishForHindiTTS(text) {
-      const wordMap = {
-        main: "मैं", mai: "मैं", mera: "मेरा", meri: "मेरी", mere: "मेरे", mujhe: "मुझे",
-        tum: "तुम", tumhara: "तुम्हारा", tumhari: "तुम्हारी", aap: "आप", aapka: "आपका", aapki: "आपकी",
-        hum: "हम", humara: "हमारा", yeh: "यह", ye: "ये", woh: "वो", wo: "वो",
-        kya: "क्या", kyun: "क्यों", kyu: "क्यों", kaise: "कैसे", kaisa: "कैसा", kaisi: "कैसी",
-        kab: "कब", kahan: "कहाँ", kaun: "कौन", hai: "है", hain: "हैं", hoon: "हूँ", hun: "हूँ",
-        ho: "हो", tha: "था", thi: "थी", the: "थे", aur: "और", lekin: "लेकिन", par: "पर",
-        kyunki: "क्योंकि", isliye: "इसलिए", agar: "अगर", toh: "तो", bhi: "भी",
-        nahi: "नहीं", nahin: "नहीं", haan: "हाँ", ji: "जी", accha: "अच्छा", achha: "अच्छा",
-        theek: "ठीक", thik: "ठीक", bahut: "बहुत", bohot: "बहुत", sab: "सब", kuch: "कुछ",
-        koi: "कोई", ek: "एक", aam: "आम", namaste: "नमस्ते", dost: "दोस्त", bhai: "भाई",
-        ghar: "घर", kaam: "काम", baat: "बात", suno: "सुनो", dekho: "देखो", bolo: "बोलो",
-        karo: "करो", karna: "करना", raha: "रहा", rahi: "रही", rahe: "रहे", gaya: "गया",
-        gayi: "गयी", gaye: "गये", hoga: "होगा", hogi: "होगी", chahiye: "चाहिए",
-        abhi: "अभी", baad: "बाद", pehle: "पहले", saath: "साथ", dil: "दिल", pyar: "प्यार",
-        jungle: "जंगल", sher: "शेर", gaon: "गाँव"
-      };
-
-      return text.split(/(\s+|[.,!?;:"'()\-]+)/).map((token) => {
-        const lower = token.toLowerCase();
-        return Object.prototype.hasOwnProperty.call(wordMap, lower) ? wordMap[lower] : token;
-      }).join("");
-    }
-
-    function pickBestBrowserVoice(langCode, gender) {
-      if (!("speechSynthesis" in window)) return null;
-      const voices = window.speechSynthesis.getVoices() || [];
-      if (!voices.length) return null;
-
-      const isFemale = gender === "Female";
-      const femaleHints = /(female|woman|girl|swara|neerja|heera|kalpana|lekha|priya|kavya|aditi|raveena|samantha|victoria|zira|aria|jenny|natasha|veena)/i;
-      const maleHints = /(male|man|boy|madhur|prabhat|hemant|ravi|david|mark|daniel|alex|rishi|guy|christopher|eric|roger)/i;
-      const targetHint = isFemale ? femaleHints : maleHints;
-      const oppositeHint = isFemale ? maleHints : femaleHints;
-
-      const langPrefix = langCode.split("-")[0].toLowerCase();
-      const langVoices = voices.filter((v) => (v.lang || "").toLowerCase().startsWith(langPrefix));
-      const pool = langVoices.length ? langVoices : voices;
-
-      return (
-        pool.find((v) => targetHint.test(v.name) && /neural|natural|google|microsoft/i.test(v.name)) ||
-        pool.find((v) => targetHint.test(v.name)) ||
-        pool.find((v) => !oppositeHint.test(v.name)) ||
-        pool[0]
-      );
-    }
-
-    function speakTextWithNativeTTS(text, gender, detected) {
+    function speakWithBrowserVoice(text, gender, detected) {
       return new Promise((resolve) => {
-        if (!("speechSynthesis" in window)) {
+        if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
           resolve(false);
           return;
         }
         try {
           window.speechSynthesis.cancel();
-          const utterance = new SpeechSynthesisUtterance(detected.speechText || text);
-          utterance.lang = detected.code;
-          const voice = pickBestBrowserVoice(detected.code, gender);
-          if (voice) utterance.voice = voice;
-          utterance.pitch = gender === "Female" ? 1.15 : 0.92;
-          utterance.rate = 0.97;
-          utterance.volume = 1;
-          utterance.onend = () => resolve(true);
-          utterance.onerror = () => resolve(false);
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = detected.code || "en-IN";
+          utterance.pitch = gender === "Female" ? 1.18 : 0.9;
+          utterance.rate = 1.0;
+
+          const voices = window.speechSynthesis.getVoices() || [];
+          const langPrefix = (detected.code || "en").split("-")[0].toLowerCase();
+          const matchingLang = voices.filter((v) => (v.lang || "").toLowerCase().startsWith(langPrefix));
+          const pool = matchingLang.length > 0 ? matchingLang : voices;
+
+          const femaleHints = ["female", "zira", "samantha", "priya", "lekha", "heera", "aditi", "google हिन्दी"];
+          const maleHints = ["male", "david", "rishi", "prabhat", "matthew", "alex"];
+          const hints = gender === "Female" ? femaleHints : maleHints;
+
+          const chosen = pool.find((v) => hints.some((h) => (v.name || "").toLowerCase().includes(h))) || pool[0];
+          if (chosen) utterance.voice = chosen;
+
+          let finished = false;
+          const done = (ok) => {
+            if (!finished) {
+              finished = true;
+              clearTimeout(safetyTimer);
+              resolve(ok);
+            }
+          };
+
+          const safetyTimer = setTimeout(() => done(true), Math.min(25000, Math.max(3000, text.length * 90)));
+          utterance.onend = () => done(true);
+          utterance.onerror = () => done(false);
           window.speechSynthesis.speak(utterance);
         } catch (e) {
           resolve(false);
@@ -3021,90 +2925,42 @@
       });
     }
 
-    function buildSilentWavFallbackBlob(text, gender) {
-      const sampleRate = 22050;
-      const numChannels = 1;
-      const bitsPerSample = 16;
-      const wordCount = Math.max(2, String(text || "").trim().split(/\s+/).length);
-      const durationSec = Math.min(8, Math.max(1.5, wordCount * 0.35));
-      const numSamples = Math.floor(sampleRate * durationSec);
-      const byteRate = sampleRate * numChannels * (bitsPerSample / 8);
-      const blockAlign = numChannels * (bitsPerSample / 8);
-      const dataSize = numSamples * blockAlign;
-      const buffer = new ArrayBuffer(44 + dataSize);
-      const view = new DataView(buffer);
-
-      const writeStr = (offset, str) => {
-        for (let i = 0; i < str.length; i++) {
-          view.setUint8(offset + i, str.charCodeAt(i));
-        }
-      };
-
-      writeStr(0, "RIFF");
-      view.setUint32(4, 36 + dataSize, true);
-      writeStr(8, "WAVE");
-      writeStr(12, "fmt ");
-      view.setUint32(16, 16, true);
-      view.setUint16(20, 1, true);
-      view.setUint16(22, numChannels, true);
-      view.setUint32(24, sampleRate, true);
-      view.setUint32(28, byteRate, true);
-      view.setUint16(32, blockAlign, true);
-      view.setUint16(34, bitsPerSample, true);
-      writeStr(36, "data");
-      view.setUint32(40, dataSize, true);
-
-      const baseFreq = gender === "Female" ? 210 : 145;
-      for (let i = 0; i < numSamples; i++) {
-        const t = i / sampleRate;
-        const env = Math.sin(Math.min(1, t / durationSec) * Math.PI) * 0.015;
-        const sample = Math.sin(2 * Math.PI * baseFreq * t) * env;
-        view.setInt16(44 + i * 2, Math.max(-32768, Math.min(32767, sample * 32767)), true);
-      }
-
-      return new Blob([buffer], { type: "audio/wav" });
-    }
-
-    async function buildRealSpeechAudioBlob(text, gender, detected) {
+    async function fetchRealSpeechAudioBlob(text, gender, detected) {
       const isFemale = gender === "Female";
-      const seVoice = detected.code === "hi-IN"
-        ? (isFemale ? "Aditi" : "Raveena")
-        : (isFemale ? "Raveena" : "Matthew");
+      const seVoice = isFemale ? "Raveena" : "Matthew";
 
-      const endpoints = [
+      const rawEndpoints = [
         "https://api.streamelements.com/kappa/v2/speech?voice=" + encodeURIComponent(seVoice) + "&text=" + encodeURIComponent(text.slice(0, 600)),
         "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=" + encodeURIComponent(detected.code) + "&q=" + encodeURIComponent(text.slice(0, 200))
       ];
 
+      const endpoints = rawEndpoints.map(
+        (targetUrl) => AUDIO_PROXY_WORKER_URL + "?url=" + encodeURIComponent(targetUrl)
+      );
+
       for (const url of endpoints) {
         try {
           const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 9000);
+          const timer = setTimeout(() => controller.abort(), 12000);
           const res = await fetch(url, { signal: controller.signal });
           clearTimeout(timer);
           if (res.ok) {
             const blob = await res.blob();
-            if (blob && blob.size > 512) {
-              return { blob, ext: "mp3", usedFallback: false };
+            if (blob && blob.size > 512 && ((blob.type || "").startsWith("audio") || blob.type === "application/octet-stream" || !blob.type)) {
+              return { blob, ext: "mp3" };
             }
           }
-        } catch (e) {
-          // Try next endpoint
-        }
+        } catch (e) {}
       }
 
-      return {
-        blob: buildSilentWavFallbackBlob(text, gender),
-        ext: "wav",
-        usedFallback: true
-      };
+      throw new Error("Could not fetch audio file through Cloudflare Worker proxy.");
     }
 
     function getLiveAudioStage(percent, gender, detectedLabel) {
-      if (percent < 25) return { title: `Analyzing script (${detectedLabel})...`, note: "Auto-detecting language and natural pronunciation." };
-      if (percent < 85) return { title: `Synthesizing ${gender} voice...`, note: `Generating clear ${gender} AI speech.` };
-      if (percent < 100) return { title: "Finalizing voice output...", note: "Preparing direct download." };
-      return { title: `Completed (${gender})`, note: "100% progress reached — downloading file." };
+      if (percent < 25) return { title: `Analyzing script (${detectedLabel})...`, note: "Auto-detecting language and voice profile." };
+      if (percent < 85) return { title: `Synthesizing ${gender} voice...`, note: `Generating ${gender} AI voice via Kineo server.` };
+      if (percent < 100) return { title: "Finalizing voice output...", note: "Preparing MP3 download." };
+      return { title: `Completed (${gender})`, note: "100% progress reached." };
     }
 
     function startAudioGeneration() {
@@ -3134,6 +2990,7 @@
       let percent = 0;
       let isBackendReady = false;
       let resolvedAudioResult = null;
+      let audioFetchError = "";
 
       const initialStage = getLiveAudioStage(0, selectedAudioGender, detectedLang.label);
       progressFill.style.width = "0%";
@@ -3141,18 +2998,16 @@
       progressStatusLabel.textContent = initialStage.title;
       progressSubNote.textContent = initialStage.note;
 
-      buildRealSpeechAudioBlob(promptText, selectedAudioGender, detectedLang)
+      fetchRealSpeechAudioBlob(promptText, selectedAudioGender, detectedLang)
         .then((res) => {
           resolvedAudioResult = res;
           isBackendReady = true;
         })
-        .catch(() => {
-          resolvedAudioResult = {
-            blob: buildSilentWavFallbackBlob(promptText, selectedAudioGender),
-            ext: "wav",
-            usedFallback: true
-          };
-          isBackendReady = true;
+        .catch((err) => {
+          audioFetchError = (err && err.message) ? err.message : "Could not download audio file.";
+          return speakWithBrowserVoice(promptText, selectedAudioGender, detectedLang).finally(() => {
+            isBackendReady = true;
+          });
         });
 
       generationInterval = setInterval(() => {
@@ -3181,16 +3036,24 @@
           clearInterval(generationInterval);
           generationInterval = null;
 
-          speakTextWithNativeTTS(promptText, selectedAudioGender, detectedLang);
-          const result = resolvedAudioResult;
-          const audioFile = `kineo-voice-${selectedAudioGender.toLowerCase()}.${result.ext}`;
           isGeneratingVideo = false;
           genBtn.disabled = false;
           genBtn.textContent = "Generate Audio";
-          progressStatusLabel.textContent = `100% Complete (${selectedAudioGender})`;
-          progressSubNote.textContent = `Downloading ${audioFile}`;
-          triggerDirectFileDownload(result.blob, audioFile);
-          setStudioFeedback("", "");
+
+          if (resolvedAudioResult) {
+            const audioFile = `kineo-voice-${selectedAudioGender.toLowerCase()}.mp3`;
+            progressStatusLabel.textContent = `100% Complete (${selectedAudioGender})`;
+            progressSubNote.textContent = `Downloading ${audioFile}`;
+            triggerDirectFileDownload(resolvedAudioResult.blob, audioFile);
+            setStudioFeedback("", "");
+          } else {
+            progressStatusLabel.textContent = `Spoken via Browser Voice (${selectedAudioGender})`;
+            progressSubNote.textContent = "Worker audio unavailable; browser speech played instead.";
+            setStudioFeedback(
+              audioFetchError || "Could not download MP3 file from proxy worker.",
+              "error"
+            );
+          }
         }
       }, 110);
     }
