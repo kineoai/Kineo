@@ -224,6 +224,23 @@
       text-align: left;
     }
 
+    .auth-back-link {
+      align-self: flex-start;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 0;
+    }
+
+    .auth-back-link:hover { color: var(--text-primary); }
+
     .auth-mode-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -949,12 +966,13 @@
       font-size: 15px;
       font-weight: 700;
       color: var(--danger-red);
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       cursor: pointer;
-      width: 100%;
+      width: fit-content;
+      padding: 4px 6px;
     }
 
     .kineo-terms-gate {
@@ -1303,6 +1321,14 @@
       </button>
 
       <form id="emailAuthForm" class="auth-form-card" style="display:none;" onsubmit="handleEmailAuthSubmit(event)">
+        <button type="button" class="auth-back-link" onclick="backToWelcomeOverview()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back</span>
+        </button>
+
         <div class="auth-mode-tabs" role="tablist">
           <button id="modeSignUpTab" type="button" class="auth-mode-tab active" onclick="setAuthMode('signup')">Sign up</button>
           <button id="modeSignInTab" type="button" class="auth-mode-tab" onclick="setAuthMode('signin')">Log in</button>
@@ -1973,6 +1999,15 @@
     let userCycleAnchorMs = null;
     let isActivatingKey = false;
     let unsubscribeUserDoc = null;
+
+    // Close modals on backdrop click
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) {
+          backdrop.classList.remove("open");
+        }
+      });
+    });
 
     if ("speechSynthesis" in window) {
       window.speechSynthesis.getVoices();
@@ -2648,7 +2683,7 @@
       const hasHtmlTag = /<html[\s>]/i.test(pure);
       const hasClosingHtml = /<\/html\s*>/i.test(pure);
       const hasClosingBody = /<\/body\s*>/i.test(pure);
-      const safeTitle = String(titleText || "Kineo Scene").replace(/[<>]/g, "").slice(0, 80);
+      const safeTitle = String(titleText || "Kineo Scene").replace(/[<>]/g, "");
 
       if (!hasHtmlTag) {
         return [
@@ -2680,6 +2715,7 @@
       return ensureFullHtmlDocument(rawVal, lastSavedPromptText || "Kineo Scene");
     }
 
+    // Do NOT force-close HTML tags during paste so users can safely paste code in multiple chunks
     videoPromptInput.addEventListener("paste", (event) => {
       if (studioMode !== "video" || videoWorkflowStage !== "paste_html") return;
       const clipboardData = event.clipboardData || window.clipboardData;
@@ -2687,8 +2723,16 @@
       const pastedText = clipboardData.getData("text/plain");
       if (!pastedText) return;
 
-      event.preventDefault();
-      videoPromptInput.value = sanitizePastedHtmlForEditor(pastedText);
+      const cleanedChunk = pastedText.replace(/^```(?:html)?\s*/i, "").replace(/```\s*$/i, "");
+      if (cleanedChunk !== pastedText) {
+        event.preventDefault();
+        const start = videoPromptInput.selectionStart || 0;
+        const end = videoPromptInput.selectionEnd || 0;
+        const current = videoPromptInput.value;
+        videoPromptInput.value = current.slice(0, start) + cleanedChunk + current.slice(end);
+        const nextPos = start + cleanedChunk.length;
+        videoPromptInput.selectionStart = videoPromptInput.selectionEnd = nextPos;
+      }
       setStudioFeedback("", "");
     });
 
@@ -2770,8 +2814,7 @@
       const cleaned = String(prompt || "animation")
         .toLowerCase()
         .replace(/[^a-z0-9\u0900-\u097F]+/g, "-")
-        .replace(/^-+|-+$/g, "")
-        .slice(0, 32);
+        .replace(/^-+|-+$/g, "");
       return cleaned || "kineo-scene";
     }
 
@@ -2808,7 +2851,7 @@
       const rawPrompt = videoPromptInput.value.trim();
       setStudioFeedback("", "");
 
-      if (rawPrompt.length < 3) {
+      if (rawPrompt.length < 1) {
         setStudioFeedback("Please enter a prompt.", "error");
         return;
       }
@@ -2817,6 +2860,7 @@
       const englishQuery = buildProfessionalEnglishSearchPrompt(rawPrompt, selectedRatio, selectedQuality);
       await copyTextToClipboard(englishQuery);
 
+      // Unlimited full query passed to search URL without truncation
       const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(englishQuery)}`;
       window.open(searchUrl, "_blank", "noopener,noreferrer");
 
@@ -2881,77 +2925,93 @@
       return { code: "en-IN", label: "English", speechText: clean };
     }
 
+    function splitTextIntoChunks(text, maxLen) {
+      const clean = String(text || "").replace(/\s+/g, " ").trim();
+      if (clean.length <= maxLen) return clean ? [clean] : [];
+      const chunks = [];
+      let remaining = clean;
+      while (remaining.length > maxLen) {
+        let sliceEnd = remaining.lastIndexOf(". ", maxLen);
+        if (sliceEnd === -1) sliceEnd = remaining.lastIndexOf(" ", maxLen);
+        if (sliceEnd <= 0) sliceEnd = maxLen;
+        chunks.push(remaining.slice(0, sliceEnd).trim());
+        remaining = remaining.slice(sliceEnd).trim();
+      }
+      if (remaining) chunks.push(remaining);
+      return chunks;
+    }
+
     function speakWithBrowserVoice(text, gender, detected) {
-      return new Promise((resolve) => {
-        if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
-          resolve(false);
-          return;
-        }
+      if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+        return false;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = detected.code || "en-IN";
+        utterance.pitch = gender === "Female" ? 1.18 : 0.9;
+        utterance.rate = 1.0;
+
+        const voices = window.speechSynthesis.getVoices() || [];
+        const langPrefix = (detected.code || "en").split("-")[0].toLowerCase();
+        const matchingLang = voices.filter((v) => (v.lang || "").toLowerCase().startsWith(langPrefix));
+        const pool = matchingLang.length > 0 ? matchingLang : voices;
+
+        const femaleHints = ["female", "zira", "samantha", "priya", "lekha", "heera", "aditi", "google हिन्दी"];
+        const maleHints = ["male", "david", "rishi", "prabhat", "matthew", "alex"];
+        const hints = gender === "Female" ? femaleHints : maleHints;
+
+        const chosen = pool.find((v) => hints.some((h) => (v.name || "").toLowerCase().includes(h))) || pool[0];
+        if (chosen) utterance.voice = chosen;
+
+        window.speechSynthesis.speak(utterance);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function fetchAudioChunksMerged(chunks, urlBuilder) {
+      const blobs = [];
+      for (const chunk of chunks) {
+        const targetUrl = urlBuilder(chunk);
+        const proxyUrl = AUDIO_PROXY_WORKER_URL + "?url=" + encodeURIComponent(targetUrl);
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 12000);
         try {
-          window.speechSynthesis.cancel();
-          const utterance = new SpeechSynthesisUtterance(text);
-          utterance.lang = detected.code || "en-IN";
-          utterance.pitch = gender === "Female" ? 1.18 : 0.9;
-          utterance.rate = 1.0;
-
-          const voices = window.speechSynthesis.getVoices() || [];
-          const langPrefix = (detected.code || "en").split("-")[0].toLowerCase();
-          const matchingLang = voices.filter((v) => (v.lang || "").toLowerCase().startsWith(langPrefix));
-          const pool = matchingLang.length > 0 ? matchingLang : voices;
-
-          const femaleHints = ["female", "zira", "samantha", "priya", "lekha", "heera", "aditi", "google हिन्दी"];
-          const maleHints = ["male", "david", "rishi", "prabhat", "matthew", "alex"];
-          const hints = gender === "Female" ? femaleHints : maleHints;
-
-          const chosen = pool.find((v) => hints.some((h) => (v.name || "").toLowerCase().includes(h))) || pool[0];
-          if (chosen) utterance.voice = chosen;
-
-          let finished = false;
-          const done = (ok) => {
-            if (!finished) {
-              finished = true;
-              clearTimeout(safetyTimer);
-              resolve(ok);
-            }
-          };
-
-          const safetyTimer = setTimeout(() => done(true), Math.min(25000, Math.max(3000, text.length * 90)));
-          utterance.onend = () => done(true);
-          utterance.onerror = () => done(false);
-          window.speechSynthesis.speak(utterance);
+          const res = await fetch(proxyUrl, { signal: controller.signal });
+          clearTimeout(timer);
+          if (!res.ok) return null;
+          const blob = await res.blob();
+          if (!blob || blob.size <= 512) return null;
+          if (!((blob.type || "").startsWith("audio") || blob.type === "application/octet-stream" || !blob.type)) return null;
+          blobs.push(blob);
         } catch (e) {
-          resolve(false);
+          clearTimeout(timer);
+          return null;
         }
-      });
+      }
+      return blobs.length > 0 ? new Blob(blobs, { type: "audio/mpeg" }) : null;
     }
 
     async function fetchRealSpeechAudioBlob(text, gender, detected) {
       const isFemale = gender === "Female";
       const seVoice = isFemale ? "Raveena" : "Matthew";
 
-      const rawEndpoints = [
-        "https://api.streamelements.com/kappa/v2/speech?voice=" + encodeURIComponent(seVoice) + "&text=" + encodeURIComponent(text.slice(0, 600)),
-        "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=" + encodeURIComponent(detected.code) + "&q=" + encodeURIComponent(text.slice(0, 200))
-      ];
-
-      const endpoints = rawEndpoints.map(
-        (targetUrl) => AUDIO_PROXY_WORKER_URL + "?url=" + encodeURIComponent(targetUrl)
+      // Unlimited length text processed in sequential chunks and merged into a single audio blob
+      const seChunks = splitTextIntoChunks(text, 550);
+      const seMerged = await fetchAudioChunksMerged(
+        seChunks,
+        (chunk) => "https://api.streamelements.com/kappa/v2/speech?voice=" + encodeURIComponent(seVoice) + "&text=" + encodeURIComponent(chunk)
       );
+      if (seMerged) return { blob: seMerged, ext: "mp3" };
 
-      for (const url of endpoints) {
-        try {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 12000);
-          const res = await fetch(url, { signal: controller.signal });
-          clearTimeout(timer);
-          if (res.ok) {
-            const blob = await res.blob();
-            if (blob && blob.size > 512 && ((blob.type || "").startsWith("audio") || blob.type === "application/octet-stream" || !blob.type)) {
-              return { blob, ext: "mp3" };
-            }
-          }
-        } catch (e) {}
-      }
+      const gtChunks = splitTextIntoChunks(text, 190);
+      const gtMerged = await fetchAudioChunksMerged(
+        gtChunks,
+        (chunk) => "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=" + encodeURIComponent(detected.code) + "&q=" + encodeURIComponent(chunk)
+      );
+      if (gtMerged) return { blob: gtMerged, ext: "mp3" };
 
       throw new Error("Could not fetch audio file through Cloudflare Worker proxy.");
     }
@@ -2968,7 +3028,7 @@
       const promptText = videoPromptInput.value.trim();
       setStudioFeedback("", "");
 
-      if (promptText.length < 2) {
+      if (promptText.length < 1) {
         setStudioFeedback("Please enter text or a story to generate AI voice.", "error");
         return;
       }
@@ -3005,9 +3065,9 @@
         })
         .catch((err) => {
           audioFetchError = (err && err.message) ? err.message : "Could not download audio file.";
-          return speakWithBrowserVoice(promptText, selectedAudioGender, detectedLang).finally(() => {
-            isBackendReady = true;
-          });
+          // Play browser speech non-blocking so progress bar finishes cleanly without getting stuck at 90%
+          speakWithBrowserVoice(promptText, selectedAudioGender, detectedLang);
+          isBackendReady = true;
         });
 
       generationInterval = setInterval(() => {
