@@ -1423,7 +1423,7 @@
           <circle cx="12" cy="12" r="9"></circle>
           <polyline points="12 7 12 12 15.5 14"></polyline>
         </svg>
-        <span>Offer ends in <span id="offerTimerDigits" class="timer-digits">24:00:00</span></span>
+        <span>Offer ends in <span id="offerTimerDigits" class="timer-digits">23:59:59</span></span>
       </div>
 
       <div id="activePlanBanner" class="active-plan-banner">
@@ -2000,6 +2000,7 @@
     let userCycleAnchorMs = null;
     let isActivatingKey = false;
     let unsubscribeUserDoc = null;
+    let globalTickerInterval = null;
 
     // Close modals on backdrop click
     document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
@@ -2028,6 +2029,7 @@
         clearTimeout(helpReplyTimer);
         helpReplyTimer = null;
       }
+      setHelpTypingState(false);
       if ("speechSynthesis" in window) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
       }
@@ -2159,7 +2161,14 @@
     }
 
     function getUserTimerAnchorMs(user = currentUser) {
-      if (!user || !user.uid) return Date.now();
+      if (!user || !user.uid) {
+        const guestKey = "kineo_v1_guest_timer_anchor_ms";
+        const existingGuest = parseInt(localStorage.getItem(guestKey) || "0", 10);
+        if (existingGuest > 0) return existingGuest;
+        const nowGuest = Date.now();
+        localStorage.setItem(guestKey, String(nowGuest));
+        return nowGuest;
+      }
       const key = `kineo_v1_${user.uid}_timer_anchor_ms`;
       const existing = parseInt(localStorage.getItem(key) || "0", 10);
       if (existing > 0) return existing;
@@ -2171,9 +2180,13 @@
     }
 
     function ensureSubscriptionTabAnchor() {
-      if (!currentUser || !currentUser.uid) return;
+      if (!currentUser || !currentUser.uid) {
+        userCycleAnchorMs = getUserTimerAnchorMs(null);
+        return;
+      }
       const anchorKey = userScopedKey("timer_anchor_ms");
-      if (!localStorage.getItem(anchorKey)) {
+      const existing = parseInt(localStorage.getItem(anchorKey) || "0", 10);
+      if (!existing || existing <= 0) {
         const nowMs = Date.now();
         localStorage.setItem(anchorKey, String(nowMs));
         userCycleAnchorMs = nowMs;
@@ -2181,6 +2194,8 @@
           email: currentUser.email || "",
           timerAnchorMs: nowMs
         }, { merge: true }).catch(() => {});
+      } else {
+        userCycleAnchorMs = existing;
       }
     }
 
@@ -2474,11 +2489,12 @@
         currentUser = null;
         cloudSubActive = false;
         cloudSubActivatedAtMs = null;
-        userCycleAnchorMs = null;
+        userCycleAnchorMs = getUserTimerAnchorMs(null);
         emailAuthSubmitBtn.disabled = false;
         document.getElementById("mainApp").classList.remove("active");
         document.getElementById("loginScreen").style.display = "flex";
         backToWelcomeOverview();
+        updateOfferCountdownDisplay();
       }
     });
 
@@ -2557,20 +2573,51 @@
     function updateOfferCountdownDisplay() {
       const timerEl = document.getElementById("offerTimerDigits");
       if (!timerEl) return;
-      const anchor = userCycleAnchorMs || (currentUser ? getUserTimerAnchorMs(currentUser) : Date.now());
-      const remainingSec = Math.max(1, Math.ceil((TWENTY_FOUR_HOURS_MS - (Math.max(0, Date.now() - anchor) % TWENTY_FOUR_HOURS_MS)) / 1000));
+
+      let anchor = Number(userCycleAnchorMs);
+      if (!Number.isFinite(anchor) || anchor <= 0) {
+        anchor = getUserTimerAnchorMs(currentUser);
+        userCycleAnchorMs = anchor;
+      }
+
+      const now = Date.now();
+      const elapsed = Math.max(0, now - anchor);
+      const remainder = elapsed % TWENTY_FOUR_HOURS_MS;
+      const remainingMs = remainder === 0 ? TWENTY_FOUR_HOURS_MS : (TWENTY_FOUR_HOURS_MS - remainder);
+      const remainingSec = Math.max(1, Math.ceil(remainingMs / 1000));
+
       const hrs = String(Math.floor(remainingSec / 3600)).padStart(2, "0");
       const mins = String(Math.floor((remainingSec % 3600) / 60)).padStart(2, "0");
       const secs = String(remainingSec % 60).padStart(2, "0");
       timerEl.textContent = `${hrs}:${mins}:${secs}`;
     }
 
-    setInterval(() => {
-      updateOfferCountdownDisplay();
-      if (currentUser && isSubscribed() && !isSevenDayRefundWindowActive()) {
-        renderBenefitsLists();
+    function startGlobalTimers() {
+      if (globalTickerInterval) {
+        clearInterval(globalTickerInterval);
       }
-    }, 1000);
+      userCycleAnchorMs = getUserTimerAnchorMs(currentUser);
+      updateOfferCountdownDisplay();
+
+      globalTickerInterval = setInterval(() => {
+        updateOfferCountdownDisplay();
+        if (currentUser && isSubscribed() && !isSevenDayRefundWindowActive()) {
+          renderBenefitsLists();
+        }
+      }, 1000);
+    }
+
+    startGlobalTimers();
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        updateOfferCountdownDisplay();
+      }
+    });
+
+    window.addEventListener("pageshow", () => {
+      updateOfferCountdownDisplay();
+    });
 
     function openPaymentModal() { document.getElementById("paymentModal").classList.add("open"); }
     function confirmPaymentAndRedirectTelegram() {
@@ -2710,7 +2757,6 @@
       return closedDoc;
     }
 
-    // Do NOT force-close HTML tags during paste so users can safely paste code in multiple chunks
     videoPromptInput.addEventListener("paste", (event) => {
       if (studioMode !== "video" || videoWorkflowStage !== "paste_html") return;
       const clipboardData = event.clipboardData || window.clipboardData;
@@ -2856,7 +2902,6 @@
       const englishQuery = buildProfessionalEnglishSearchPrompt(rawPrompt, selectedRatio, selectedQuality);
       await copyTextToClipboard(englishQuery);
 
-      // Redirect directly to Gemini app instead of Google Search
       const geminiUrl = "https://gemini.google.com/app";
       window.open(geminiUrl, "_blank", "noopener,noreferrer");
 
@@ -2994,7 +3039,6 @@
       const isFemale = gender === "Female";
       const seVoice = isFemale ? "Raveena" : "Matthew";
 
-      // Unlimited length text processed in sequential chunks and merged into a single audio blob
       const seChunks = splitTextIntoChunks(text, 550);
       const seMerged = await fetchAudioChunksMerged(
         seChunks,
@@ -3054,14 +3098,25 @@
       progressStatusLabel.textContent = initialStage.title;
       progressSubNote.textContent = initialStage.note;
 
+      const safetyFallbackTimer = setTimeout(() => {
+        if (runId === generationRunId && !isBackendReady) {
+          audioFetchError = "Audio server timed out; using browser voice fallback.";
+          speakWithBrowserVoice(promptText, selectedAudioGender, detectedLang);
+          isBackendReady = true;
+        }
+      }, 25000);
+
       fetchRealSpeechAudioBlob(promptText, selectedAudioGender, detectedLang)
         .then((blob) => {
+          clearTimeout(safetyFallbackTimer);
+          if (runId !== generationRunId) return;
           resolvedAudioBlob = blob;
           isBackendReady = true;
         })
         .catch((err) => {
+          clearTimeout(safetyFallbackTimer);
+          if (runId !== generationRunId) return;
           audioFetchError = (err && err.message) ? err.message : "Could not download audio file.";
-          // Play browser speech non-blocking so progress bar finishes cleanly without getting stuck at 90%
           speakWithBrowserVoice(promptText, selectedAudioGender, detectedLang);
           isBackendReady = true;
         });
