@@ -207,9 +207,7 @@
       transition: all 0.15s ease;
     }
 
-    .welcome-entry-trigger-btn:hover {
-      background: var(--bg-subtle);
-    }
+    .welcome-entry-trigger-btn:hover { background: var(--bg-subtle); }
 
     .auth-form-card {
       width: 100%;
@@ -333,14 +331,8 @@
       transition: background-color 0.15s ease, transform 0.15s ease;
     }
 
-    .auth-submit-btn:hover:not(:disabled), .btn-primary-pill:hover:not(:disabled) {
-      background: var(--accent-hover);
-    }
-
-    .auth-submit-btn:disabled, .btn-primary-pill:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
-    }
+    .auth-submit-btn:hover:not(:disabled), .btn-primary-pill:hover:not(:disabled) { background: var(--accent-hover); }
+    .auth-submit-btn:disabled, .btn-primary-pill:disabled { opacity: 0.7; cursor: not-allowed; }
 
     .btn-secondary-pill {
       width: 100%;
@@ -780,9 +772,7 @@
       text-align: center;
     }
 
-    .audio-option-btn.active {
-      background: #f2f4f7;
-    }
+    .audio-option-btn.active { background: #f2f4f7; }
 
     .studio-feedback {
       display: none;
@@ -791,10 +781,7 @@
       font-weight: 600;
       word-break: break-word;
     }
-    .studio-feedback.error {
-      display: block;
-      color: var(--danger-red);
-    }
+    .studio-feedback.error { display: block; color: var(--danger-red); }
 
     .generation-progress-box {
       display: none;
@@ -2000,23 +1987,18 @@
     let userCycleAnchorMs = null;
     let isActivatingKey = false;
     let unsubscribeUserDoc = null;
-    let globalTickerInterval = null;
+    let globalTickerTimeout = null;
     let lastRefundWindowState = null;
 
-    // Close modals on backdrop click
     document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
       backdrop.addEventListener("click", (e) => {
-        if (e.target === backdrop) {
-          backdrop.classList.remove("open");
-        }
+        if (e.target === backdrop) backdrop.classList.remove("open");
       });
     });
 
     if ("speechSynthesis" in window) {
       window.speechSynthesis.getVoices();
-      window.speechSynthesis.onvoiceschanged = () => {
-        window.speechSynthesis.getVoices();
-      };
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
 
     function cleanupRunningTasks() {
@@ -2036,9 +2018,29 @@
       }
     }
 
+    function safeStorageGet(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+
+    function safeStorageSet(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
+
+    function safeStorageRemove(key) {
+      try { localStorage.removeItem(key); } catch (e) {}
+    }
+
     function userScopedKey(base) {
       const uid = currentUser && currentUser.uid ? currentUser.uid : "guest";
       return `kineo_v1_${uid}_${base}`;
+    }
+
+    function normalizeAnchorMs(rawMs, fallbackMs = Date.now()) {
+      const parsed = Number(rawMs);
+      const now = Date.now();
+      if (!Number.isFinite(parsed) || parsed <= 0) return fallbackMs;
+      if (parsed > now + 60000) return now;
+      return parsed;
     }
 
     function getSubscriptionActivatedAtMs() {
@@ -2046,7 +2048,7 @@
       if (typeof cloudSubActivatedAtMs === "number" && cloudSubActivatedAtMs > 0) {
         return cloudSubActivatedAtMs;
       }
-      const savedMs = parseInt(localStorage.getItem(userScopedKey("sub_activated_at_ms")) || "0", 10);
+      const savedMs = parseInt(safeStorageGet(userScopedKey("sub_activated_at_ms")) || "0", 10);
       return savedMs > 0 ? savedMs : null;
     }
 
@@ -2080,7 +2082,7 @@
     // ==================== FIRESTORE & STORAGE SYNC ====================
     function hasAcceptedProfileTerms() {
       if (!currentUser || !currentUser.uid) return false;
-      return localStorage.getItem(userScopedKey("profile_terms_accepted")) === "true";
+      return safeStorageGet(userScopedKey("profile_terms_accepted")) === "true";
     }
 
     function syncProfileGateView() {
@@ -2109,9 +2111,7 @@
     function updateProfileAcceptBtnState() {
       const checkboxEl = document.getElementById("profileTermsCheckbox");
       const errEl = document.getElementById("profileTermsGateError");
-      if (checkboxEl && checkboxEl.checked && errEl) {
-        errEl.textContent = "";
-      }
+      if (checkboxEl && checkboxEl.checked && errEl) errEl.textContent = "";
     }
 
     function acceptProfileTermsGate() {
@@ -2122,7 +2122,7 @@
         return;
       }
       if (currentUser && currentUser.uid) {
-        localStorage.setItem(userScopedKey("profile_terms_accepted"), "true");
+        safeStorageSet(userScopedKey("profile_terms_accepted"), "true");
         db.collection("users").doc(currentUser.uid).set({
           email: currentUser.email || "",
           termsAccepted: true,
@@ -2136,7 +2136,7 @@
 
     function isSubscribed() {
       if (!currentUser) return false;
-      return cloudSubActive || localStorage.getItem(userScopedKey("pro_active")) === "true";
+      return cloudSubActive || safeStorageGet(userScopedKey("pro_active")) === "true";
     }
 
     function setSubscribedActive() {
@@ -2144,8 +2144,8 @@
       const nowMs = Date.now();
       cloudSubActive = true;
       cloudSubActivatedAtMs = nowMs;
-      localStorage.setItem(userScopedKey("pro_active"), "true");
-      localStorage.setItem(userScopedKey("sub_activated_at_ms"), String(nowMs));
+      safeStorageSet(userScopedKey("pro_active"), "true");
+      safeStorageSet(userScopedKey("sub_activated_at_ms"), String(nowMs));
       syncSubscriptionUI();
 
       db.collection("users").doc(currentUser.uid).set({
@@ -2166,19 +2166,27 @@
     function getUserTimerAnchorMs(user = currentUser) {
       if (!user || !user.uid) {
         const guestKey = "kineo_v1_guest_timer_anchor_ms";
-        const existingGuest = parseInt(localStorage.getItem(guestKey) || "0", 10);
-        if (existingGuest > 0) return existingGuest;
+        const existingGuest = parseInt(safeStorageGet(guestKey) || "0", 10);
+        if (existingGuest > 0) {
+          const normGuest = normalizeAnchorMs(existingGuest, Date.now());
+          safeStorageSet(guestKey, String(normGuest));
+          return normGuest;
+        }
         const nowGuest = Date.now();
-        localStorage.setItem(guestKey, String(nowGuest));
+        safeStorageSet(guestKey, String(nowGuest));
         return nowGuest;
       }
       const key = `kineo_v1_${user.uid}_timer_anchor_ms`;
-      const existing = parseInt(localStorage.getItem(key) || "0", 10);
-      if (existing > 0) return existing;
+      const existing = parseInt(safeStorageGet(key) || "0", 10);
+      if (existing > 0) {
+        const norm = normalizeAnchorMs(existing, Date.now());
+        safeStorageSet(key, String(norm));
+        return norm;
+      }
 
       const authCreatedMs = user.metadata && user.metadata.creationTime ? Date.parse(user.metadata.creationTime) : 0;
-      const anchor = (Number.isFinite(authCreatedMs) && authCreatedMs > 0) ? authCreatedMs : Date.now();
-      localStorage.setItem(key, String(anchor));
+      const anchor = normalizeAnchorMs(authCreatedMs, Date.now());
+      safeStorageSet(key, String(anchor));
       return anchor;
     }
 
@@ -2188,40 +2196,41 @@
         return;
       }
       const anchorKey = userScopedKey("timer_anchor_ms");
-      const existing = parseInt(localStorage.getItem(anchorKey) || "0", 10);
+      const existing = parseInt(safeStorageGet(anchorKey) || "0", 10);
       if (!existing || existing <= 0) {
         const nowMs = Date.now();
-        localStorage.setItem(anchorKey, String(nowMs));
+        safeStorageSet(anchorKey, String(nowMs));
         userCycleAnchorMs = nowMs;
         db.collection("users").doc(currentUser.uid).set({
           email: currentUser.email || "",
           timerAnchorMs: nowMs
         }, { merge: true }).catch(() => {});
       } else {
-        userCycleAnchorMs = existing;
+        userCycleAnchorMs = normalizeAnchorMs(existing, Date.now());
+        safeStorageSet(anchorKey, String(userCycleAnchorMs));
       }
     }
 
     function applyFirestoreUserData(user, data) {
       if (!user || !user.uid || !data) return;
-      const localPro = localStorage.getItem(`kineo_v1_${user.uid}_pro_active`) === "true";
+      const localPro = safeStorageGet(`kineo_v1_${user.uid}_pro_active`) === "true";
       let anchorMs = getUserTimerAnchorMs(user);
 
       if (typeof data.timerAnchorMs === "number" && data.timerAnchorMs > 0) {
-        anchorMs = data.timerAnchorMs;
-        localStorage.setItem(`kineo_v1_${user.uid}_timer_anchor_ms`, String(anchorMs));
+        anchorMs = normalizeAnchorMs(data.timerAnchorMs, anchorMs);
+        safeStorageSet(`kineo_v1_${user.uid}_timer_anchor_ms`, String(anchorMs));
       }
 
       if (typeof data.subActivatedAtMs === "number" && data.subActivatedAtMs > 0) {
         cloudSubActivatedAtMs = data.subActivatedAtMs;
-        localStorage.setItem(`kineo_v1_${user.uid}_sub_activated_at_ms`, String(data.subActivatedAtMs));
+        safeStorageSet(`kineo_v1_${user.uid}_sub_activated_at_ms`, String(data.subActivatedAtMs));
       } else if (data.subscription && typeof data.subscription.activatedAtMs === "number" && data.subscription.activatedAtMs > 0) {
         cloudSubActivatedAtMs = data.subscription.activatedAtMs;
-        localStorage.setItem(`kineo_v1_${user.uid}_sub_activated_at_ms`, String(data.subscription.activatedAtMs));
+        safeStorageSet(`kineo_v1_${user.uid}_sub_activated_at_ms`, String(data.subscription.activatedAtMs));
       }
 
       if (data.termsAccepted === true) {
-        localStorage.setItem(`kineo_v1_${user.uid}_profile_terms_accepted`, "true");
+        safeStorageSet(`kineo_v1_${user.uid}_profile_terms_accepted`, "true");
         if (document.getElementById("tabProfile").classList.contains("active")) {
           syncProfileGateView();
         }
@@ -2230,11 +2239,11 @@
       const activeFromCloud = data.proActive === true || (data.subscription && data.subscription.isActive === true);
       if (activeFromCloud) {
         cloudSubActive = true;
-        localStorage.setItem(`kineo_v1_${user.uid}_pro_active`, "true");
+        safeStorageSet(`kineo_v1_${user.uid}_pro_active`, "true");
         if (!getSubscriptionActivatedAtMs()) {
           const fallbackMs = anchorMs || Date.now();
           cloudSubActivatedAtMs = fallbackMs;
-          localStorage.setItem(`kineo_v1_${user.uid}_sub_activated_at_ms`, String(fallbackMs));
+          safeStorageSet(`kineo_v1_${user.uid}_sub_activated_at_ms`, String(fallbackMs));
         }
       } else if (!localPro) {
         cloudSubActive = false;
@@ -2245,14 +2254,14 @@
           gender: data.profile.gender || "Prefer not to say",
           bio: (typeof data.profile.bio === "string" && data.profile.bio.trim() !== "") ? data.profile.bio : "Welcome to Kineo"
         };
-        localStorage.setItem(`kineo_v1_${user.uid}_profile_data`, JSON.stringify(mergedProfile));
+        safeStorageSet(`kineo_v1_${user.uid}_profile_data`, JSON.stringify(mergedProfile));
         renderProfileData();
       }
 
       if (data.chat && Array.isArray(data.chat.messages)) {
         const createdAt = data.chat.createdAt || Date.now();
         if (Date.now() - createdAt < TWENTY_FOUR_HOURS_MS) {
-          localStorage.setItem(`kineo_v1_${user.uid}_help_user_messages`, JSON.stringify({
+          safeStorageSet(`kineo_v1_${user.uid}_help_user_messages`, JSON.stringify({
             createdAt,
             messages: data.chat.messages
           }));
@@ -2269,8 +2278,8 @@
 
     async function syncUserCloudState(user) {
       if (!user || !user.uid) return;
-      const localPro = localStorage.getItem(`kineo_v1_${user.uid}_pro_active`) === "true";
-      const localActivatedAt = parseInt(localStorage.getItem(`kineo_v1_${user.uid}_sub_activated_at_ms`) || "0", 10);
+      const localPro = safeStorageGet(`kineo_v1_${user.uid}_pro_active`) === "true";
+      const localActivatedAt = parseInt(safeStorageGet(`kineo_v1_${user.uid}_sub_activated_at_ms`) || "0", 10);
       cloudSubActive = localPro;
       cloudSubActivatedAtMs = localActivatedAt > 0 ? localActivatedAt : null;
       let anchorMs = getUserTimerAnchorMs(user);
@@ -2376,9 +2385,7 @@
       document.getElementById("authMainSubtitle").textContent = isSignUp
         ? "Create your Kineo account with your email and a password to start making cartoon videos."
         : "Log in with your registered email and password to continue.";
-      if (authPasswordLabel) {
-        authPasswordLabel.textContent = isSignUp ? "Create password" : "Enter your password";
-      }
+      if (authPasswordLabel) authPasswordLabel.textContent = isSignUp ? "Create password" : "Enter your password";
       emailAuthSubmitBtn.textContent = isSignUp ? "Sign up" : "Log in";
       authPasswordInput.setAttribute("autocomplete", isSignUp ? "new-password" : "current-password");
       document.getElementById("forgotPasswordRow").style.display = isSignUp ? "none" : "flex";
@@ -2411,14 +2418,11 @@
       emailAuthSubmitBtn.textContent = authMode === "signup" ? "Creating account..." : "Logging in...";
 
       try {
-        await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
         const cred = authMode === "signup"
           ? await auth.createUserWithEmailAndPassword(email, password)
           : await auth.signInWithEmailAndPassword(email, password);
 
-        if (cred && cred.user) {
-          await enterAuthenticatedApp(cred.user);
-        }
+        if (cred && cred.user) await enterAuthenticatedApp(cred.user);
       } catch (err) {
         const code = err && err.code ? err.code : "";
         if (code === "auth/email-already-in-use") {
@@ -2464,7 +2468,7 @@
     async function enterAuthenticatedApp(user) {
       currentUser = user;
       userCycleAnchorMs = getUserTimerAnchorMs(user);
-      const localAct = parseInt(localStorage.getItem(`kineo_v1_${user.uid}_sub_activated_at_ms`) || "0", 10);
+      const localAct = parseInt(safeStorageGet(`kineo_v1_${user.uid}_sub_activated_at_ms`) || "0", 10);
       cloudSubActivatedAtMs = localAct > 0 ? localAct : null;
       setAuthMessage("");
       emailAuthSubmitBtn.disabled = false;
@@ -2577,56 +2581,58 @@
       const timerEl = document.getElementById("offerTimerDigits");
       if (!timerEl) return;
 
-      let anchor = Number(userCycleAnchorMs);
-      if (!Number.isFinite(anchor) || anchor <= 0) {
-        anchor = getUserTimerAnchorMs(currentUser);
-        userCycleAnchorMs = anchor;
-      }
+      const anchor = normalizeAnchorMs(userCycleAnchorMs, getUserTimerAnchorMs(currentUser));
+      userCycleAnchorMs = anchor;
 
-      const elapsedSec = Math.floor(Math.max(0, Date.now() - anchor) / 1000);
-      const totalCycleSec = 24 * 3600;
-      const remainingSec = (totalCycleSec - 1) - (elapsedSec % totalCycleSec);
+      const elapsedMs = Math.max(0, Date.now() - anchor);
+      const totalCycleMs = 24 * 3600 * 1000;
+      const remainingMs = totalCycleMs - (elapsedMs % totalCycleMs);
+      const remainingSec = Math.max(0, Math.ceil(remainingMs / 1000) - 1);
 
       const hrs = String(Math.floor(remainingSec / 3600)).padStart(2, "0");
       const mins = String(Math.floor((remainingSec % 3600) / 60)).padStart(2, "0");
       const secs = String(remainingSec % 60).padStart(2, "0");
-      timerEl.textContent = `${hrs}:${mins}:${secs}`;
+      const formatted = `${hrs}:${mins}:${secs}`;
+      if (timerEl.textContent !== formatted) timerEl.textContent = formatted;
     }
 
-    function startGlobalTimers() {
-      if (globalTickerInterval) {
-        clearInterval(globalTickerInterval);
+    function scheduleNextAlignedTick() {
+      if (globalTickerTimeout) {
+        clearTimeout(globalTickerTimeout);
+        globalTickerTimeout = null;
       }
-      userCycleAnchorMs = getUserTimerAnchorMs(currentUser);
-      updateOfferCountdownDisplay();
+      const now = Date.now();
+      const msToNextSecond = 1000 - (now % 1000);
 
-      globalTickerInterval = setInterval(() => {
+      globalTickerTimeout = setTimeout(() => {
         updateOfferCountdownDisplay();
         if (currentUser && isSubscribed()) {
           const currentRefundState = isSevenDayRefundWindowActive();
-          if (currentRefundState !== lastRefundWindowState) {
-            renderBenefitsLists();
-          }
+          if (currentRefundState !== lastRefundWindowState) renderBenefitsLists();
         }
-      }, 1000);
+        scheduleNextAlignedTick();
+      }, Math.max(50, msToNextSecond));
+    }
+
+    function startGlobalTimers() {
+      userCycleAnchorMs = getUserTimerAnchorMs(currentUser);
+      updateOfferCountdownDisplay();
+      scheduleNextAlignedTick();
     }
 
     startGlobalTimers();
 
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) {
+    ["visibilitychange", "pageshow", "focus"].forEach((evtName) => {
+      window.addEventListener(evtName, () => {
+        if (evtName === "visibilitychange" && document.hidden) return;
+        userCycleAnchorMs = normalizeAnchorMs(userCycleAnchorMs, getUserTimerAnchorMs(currentUser));
         updateOfferCountdownDisplay();
+        scheduleNextAlignedTick();
         if (currentUser && isSubscribed()) {
           const currentRefundState = isSevenDayRefundWindowActive();
-          if (currentRefundState !== lastRefundWindowState) {
-            renderBenefitsLists();
-          }
+          if (currentRefundState !== lastRefundWindowState) renderBenefitsLists();
         }
-      }
-    });
-
-    window.addEventListener("pageshow", () => {
-      updateOfferCountdownDisplay();
+      });
     });
 
     function openPaymentModal() { document.getElementById("paymentModal").classList.add("open"); }
@@ -2656,9 +2662,7 @@
       document.getElementById("activationErrorMsg").textContent = "";
     }
 
-    function closeModal(modalId) {
-      document.getElementById(modalId).classList.remove("open");
-    }
+    function closeModal(modalId) { document.getElementById(modalId).classList.remove("open"); }
 
     function submitActivationKey() {
       if (isActivatingKey) return;
@@ -2724,9 +2728,7 @@
       if (docStart !== -1) {
         const sliced = unwrapped.slice(docStart);
         const endMatch = /<\/html\s*>/i.exec(sliced);
-        if (endMatch) {
-          return sliced.slice(0, endMatch.index + endMatch[0].length).trim();
-        }
+        if (endMatch) return sliced.slice(0, endMatch.index + endMatch[0].length).trim();
         return sliced.trim();
       }
       return unwrapped;
@@ -2758,12 +2760,8 @@
       }
 
       let closedDoc = hasDoctype ? pure : `<!DOCTYPE html>\n${pure}`;
-      if (!hasClosingBody) {
-        closedDoc += "\n</body>";
-      }
-      if (!hasClosingHtml) {
-        closedDoc += "\n</html>";
-      }
+      if (!hasClosingBody) closedDoc += "\n</body>";
+      if (!hasClosingHtml) closedDoc += "\n</html>";
       return closedDoc;
     }
 
@@ -2789,14 +2787,12 @@
 
     function syncVideoWorkflowUI() {
       const genBtn = document.getElementById("generateVideoBtn");
-
       if (studioMode === "audio") {
         videoPromptInput.classList.remove("html-paste-mode");
         videoPromptInput.placeholder = "Write your prompt here...";
         genBtn.textContent = "Generate Audio";
         return;
       }
-
       if (videoWorkflowStage === "paste_html") {
         videoPromptInput.classList.add("html-paste-mode");
         videoPromptInput.placeholder = "Paste HTML here...";
@@ -2950,11 +2946,8 @@
       }
 
       if (studioMode === "video") {
-        if (videoWorkflowStage === "paste_html") {
-          handlePasteAndDirectDownload();
-        } else {
-          triggerSearchAndSwitchToPaste();
-        }
+        if (videoWorkflowStage === "paste_html") handlePasteAndDirectDownload();
+        else triggerSearchAndSwitchToPaste();
         return;
       }
 
@@ -2963,16 +2956,11 @@
 
     function detectScriptLanguage(text) {
       const clean = (text || "").trim();
-      if (/[\u0900-\u097F]/.test(clean)) {
-        return { code: "hi-IN", label: "Hindi" };
-      }
+      if (/[\u0900-\u097F]/.test(clean)) return { code: "hi-IN", label: "Hindi" };
 
       const hinglishMarkers = /\b(hai|hain|ho|hun|hoon|tha|thi|the|kya|kyu|kyun|kaise|kaisa|kaisi|kab|kahan|kaun|main|mai|mera|meri|mere|mujhe|mujhko|tum|tumhara|tumhari|aap|aapka|aapki|hum|humara|woh|ye|yeh|iss|uss|aur|lekin|par|magar|kyunki|isliye|agar|toh|bhi|hi|nahi|nahin|mat|na|haan|ji|accha|achha|theek|thik|bahut|bohot|kam|zyada|jyada|sab|kuch|koi|ek|do|teen|char|paanch|din|raat|subah|shaam|ghar|kaam|baat|log|dost|bhai|behen|maa|papa|pyar|dil|khush|dukhi|suno|dekho|bolo|karo|karna|karta|karti|karte|raha|rahi|rahe|gaya|gayi|gaye|hoga|hogi|honge|chahiye|sakta|sakti|sakte|wala|wali|wale|abhi|baad|pehle|saath|bina|upar|niche|andar|bahar|aam|paani|khana|chai|jungle|sher|gaon)\b/i;
 
-      if (hinglishMarkers.test(clean)) {
-        return { code: "hi-IN", label: "Hinglish" };
-      }
-
+      if (hinglishMarkers.test(clean)) return { code: "hi-IN", label: "Hinglish" };
       return { code: "en-IN", label: "English" };
     }
 
@@ -2993,9 +2981,7 @@
     }
 
     function speakWithBrowserVoice(text, gender, detected) {
-      if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
-        return false;
-      }
+      if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return false;
       try {
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(text);
@@ -3127,9 +3113,7 @@
         }
 
         if (!isBackendReady) {
-          if (percent < 90) {
-            percent += percent < 40 ? 2 : 1;
-          }
+          if (percent < 90) percent += percent < 40 ? 2 : 1;
         } else {
           percent = Math.min(100, percent + 10);
         }
@@ -3178,10 +3162,10 @@
     function getFirstWelcomeMessage() {
       const welcomeKey = userScopedKey("help_first_welcome");
       let savedWelcome = null;
-      try { savedWelcome = JSON.parse(localStorage.getItem(welcomeKey) || "null"); } catch (e) {}
+      try { savedWelcome = JSON.parse(safeStorageGet(welcomeKey) || "null"); } catch (e) {}
       if (!savedWelcome || !savedWelcome.text) {
         savedWelcome = { sender: "ai", text: "How may I assist you today?", time: getFormattedIndianTime(new Date()) };
-        localStorage.setItem(welcomeKey, JSON.stringify(savedWelcome));
+        safeStorageSet(welcomeKey, JSON.stringify(savedWelcome));
       }
       return savedWelcome;
     }
@@ -3189,10 +3173,10 @@
     function getUserChatHistory() {
       const historyKey = userScopedKey("help_user_messages");
       let data = null;
-      try { data = JSON.parse(localStorage.getItem(historyKey) || "null"); } catch (e) {}
+      try { data = JSON.parse(safeStorageGet(historyKey) || "null"); } catch (e) {}
       if (!data) return [];
       if (Date.now() - (data.createdAt || 0) >= TWENTY_FOUR_HOURS_MS) {
-        localStorage.removeItem(historyKey);
+        safeStorageRemove(historyKey);
         return [];
       }
       return Array.isArray(data.messages) ? data.messages : [];
@@ -3202,14 +3186,14 @@
       const historyKey = userScopedKey("help_user_messages");
       let createdAt = Date.now();
       try {
-        const existing = JSON.parse(localStorage.getItem(historyKey) || "null");
+        const existing = JSON.parse(safeStorageGet(historyKey) || "null");
         if (existing && existing.createdAt && (Date.now() - existing.createdAt < TWENTY_FOUR_HOURS_MS)) {
           createdAt = existing.createdAt;
         }
       } catch (e) {}
 
       const payload = { createdAt, messages };
-      localStorage.setItem(historyKey, JSON.stringify(payload));
+      safeStorageSet(historyKey, JSON.stringify(payload));
       if (currentUser && currentUser.uid) {
         db.collection("users").doc(currentUser.uid).set({ chat: payload }, { merge: true }).catch(() => {});
       }
@@ -3220,9 +3204,7 @@
       area.innerHTML = "";
       appendMessageNode(area, getFirstWelcomeMessage());
       getUserChatHistory().forEach((msg) => appendMessageNode(area, msg));
-      requestAnimationFrame(() => {
-        area.scrollTop = area.scrollHeight;
-      });
+      requestAnimationFrame(() => { area.scrollTop = area.scrollHeight; });
     }
 
     function appendMessageNode(container, msg) {
@@ -3299,7 +3281,7 @@
       const email = (currentUser && currentUser.email) ? currentUser.email : "user@gmail.com";
       const defaults = { gender: "Prefer not to say", bio: "Welcome to Kineo" };
       try {
-        const saved = JSON.parse(localStorage.getItem(userScopedKey("profile_data")) || "null");
+        const saved = JSON.parse(safeStorageGet(userScopedKey("profile_data")) || "null");
         return {
           email,
           gender: (saved && saved.gender) ? saved.gender : defaults.gender,
@@ -3332,9 +3314,7 @@
 
     function closeEditProfileView() {
       document.getElementById("editProfileView").classList.remove("active");
-      if (hasAcceptedProfileTerms()) {
-        document.getElementById("profileOverviewView").style.display = "block";
-      }
+      if (hasAcceptedProfileTerms()) document.getElementById("profileOverviewView").style.display = "block";
     }
 
     function selectGenderPill(genderVal) {
@@ -3355,7 +3335,7 @@
     function saveProfileEdits() {
       const bioVal = document.getElementById("editBioTextarea").value.trim() || "Welcome to Kineo";
       const profilePayload = { gender: selectedEditGender, bio: bioVal };
-      localStorage.setItem(userScopedKey("profile_data"), JSON.stringify(profilePayload));
+      safeStorageSet(userScopedKey("profile_data"), JSON.stringify(profilePayload));
 
       if (currentUser && currentUser.uid) {
         db.collection("users").doc(currentUser.uid).set({
@@ -3370,3 +3350,4 @@
   </script>
 </body>
 </html>
+```[cite: 1]
