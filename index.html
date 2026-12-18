@@ -1927,8 +1927,7 @@
       projectId: "kineo-680e6",
       storageBucket: "kineo-680e6.firebasestorage.app",
       messagingSenderId: "483117256924",
-      appId: "1:483117256924:web:5f19b883d07cb12f536419",
-      measurementId: "G-3YRP92MKXV"
+      appId: "1:483117256924:web:5f19b883d07cb12f536419"
     };
 
     firebase.initializeApp(firebaseConfig);
@@ -2301,9 +2300,7 @@
             applyFirestoreUserData(user, liveSnap.data() || {});
           }
         }, () => {});
-      } catch (e) {
-        // Fallback to local state
-      }
+      } catch (e) {}
 
       userCycleAnchorMs = anchorMs;
       updateOfferCountdownDisplay();
@@ -2713,10 +2710,6 @@
       return closedDoc;
     }
 
-    function sanitizePastedHtmlForEditor(rawVal) {
-      return ensureFullHtmlDocument(rawVal, lastSavedPromptText || "Kineo Scene");
-    }
-
     // Do NOT force-close HTML tags during paste so users can safely paste code in multiple chunks
     videoPromptInput.addEventListener("paste", (event) => {
       if (studioMode !== "video" || videoWorkflowStage !== "paste_html") return;
@@ -2882,7 +2875,7 @@
         return;
       }
 
-      const finalHtml = sanitizePastedHtmlForEditor(htmlSource);
+      const finalHtml = ensureFullHtmlDocument(htmlSource, lastSavedPromptText || "Kineo Scene");
       const baseSlug = slugifyPrompt(lastSavedPromptText || "kineo-scene");
       const fileName = `${baseSlug}.html`;
       const htmlBlob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
@@ -2916,16 +2909,16 @@
     function detectScriptLanguage(text) {
       const clean = (text || "").trim();
       if (/[\u0900-\u097F]/.test(clean)) {
-        return { code: "hi-IN", label: "Hindi", speechText: clean };
+        return { code: "hi-IN", label: "Hindi" };
       }
 
       const hinglishMarkers = /\b(hai|hain|ho|hun|hoon|tha|thi|the|kya|kyu|kyun|kaise|kaisa|kaisi|kab|kahan|kaun|main|mai|mera|meri|mere|mujhe|mujhko|tum|tumhara|tumhari|aap|aapka|aapki|hum|humara|woh|ye|yeh|iss|uss|aur|lekin|par|magar|kyunki|isliye|agar|toh|bhi|hi|nahi|nahin|mat|na|haan|ji|accha|achha|theek|thik|bahut|bohot|kam|zyada|jyada|sab|kuch|koi|ek|do|teen|char|paanch|din|raat|subah|shaam|ghar|kaam|baat|log|dost|bhai|behen|maa|papa|pyar|dil|khush|dukhi|suno|dekho|bolo|karo|karna|karta|karti|karte|raha|rahi|rahe|gaya|gayi|gaye|hoga|hogi|honge|chahiye|sakta|sakti|sakte|wala|wali|wale|abhi|baad|pehle|saath|bina|upar|niche|andar|bahar|aam|paani|khana|chai|jungle|sher|gaon)\b/i;
 
       if (hinglishMarkers.test(clean)) {
-        return { code: "hi-IN", label: "Hinglish", speechText: clean };
+        return { code: "hi-IN", label: "Hinglish" };
       }
 
-      return { code: "en-IN", label: "English", speechText: clean };
+      return { code: "en-IN", label: "English" };
     }
 
     function splitTextIntoChunks(text, maxLen) {
@@ -3007,14 +3000,14 @@
         seChunks,
         (chunk) => "https://api.streamelements.com/kappa/v2/speech?voice=" + encodeURIComponent(seVoice) + "&text=" + encodeURIComponent(chunk)
       );
-      if (seMerged) return { blob: seMerged, ext: "mp3" };
+      if (seMerged) return seMerged;
 
       const gtChunks = splitTextIntoChunks(text, 190);
       const gtMerged = await fetchAudioChunksMerged(
         gtChunks,
         (chunk) => "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=" + encodeURIComponent(detected.code) + "&q=" + encodeURIComponent(chunk)
       );
-      if (gtMerged) return { blob: gtMerged, ext: "mp3" };
+      if (gtMerged) return gtMerged;
 
       throw new Error("Could not fetch audio file through Cloudflare Worker proxy.");
     }
@@ -3052,7 +3045,7 @@
 
       let percent = 0;
       let isBackendReady = false;
-      let resolvedAudioResult = null;
+      let resolvedAudioBlob = null;
       let audioFetchError = "";
 
       const initialStage = getLiveAudioStage(0, selectedAudioGender, detectedLang.label);
@@ -3062,8 +3055,8 @@
       progressSubNote.textContent = initialStage.note;
 
       fetchRealSpeechAudioBlob(promptText, selectedAudioGender, detectedLang)
-        .then((res) => {
-          resolvedAudioResult = res;
+        .then((blob) => {
+          resolvedAudioBlob = blob;
           isBackendReady = true;
         })
         .catch((err) => {
@@ -3103,11 +3096,11 @@
           genBtn.disabled = false;
           genBtn.textContent = "Generate Audio";
 
-          if (resolvedAudioResult) {
+          if (resolvedAudioBlob) {
             const audioFile = `kineo-voice-${selectedAudioGender.toLowerCase()}.mp3`;
             progressStatusLabel.textContent = `100% Complete (${selectedAudioGender})`;
             progressSubNote.textContent = `Downloading ${audioFile}`;
-            triggerDirectFileDownload(resolvedAudioResult.blob, audioFile);
+            triggerDirectFileDownload(resolvedAudioBlob, audioFile);
             setStudioFeedback("", "");
           } else {
             progressStatusLabel.textContent = `Spoken via Browser Voice (${selectedAudioGender})`;
