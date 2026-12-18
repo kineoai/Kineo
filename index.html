@@ -2001,6 +2001,7 @@
     let isActivatingKey = false;
     let unsubscribeUserDoc = null;
     let globalTickerInterval = null;
+    let lastRefundWindowState = null;
 
     // Close modals on backdrop click
     document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
@@ -2068,8 +2069,10 @@
           </div>
         </div>`;
 
+      const refundActive = isSevenDayRefundWindowActive();
+      lastRefundWindowState = refundActive;
       document.getElementById("homeBenefitsContainer").innerHTML = PREMIUM_BENEFITS.map(makeCard).join("");
-      const subList = isSevenDayRefundWindowActive() ? [...PREMIUM_BENEFITS, REFUND_BENEFIT] : [...PREMIUM_BENEFITS];
+      const subList = refundActive ? [...PREMIUM_BENEFITS, REFUND_BENEFIT] : [...PREMIUM_BENEFITS];
       document.getElementById("subBenefitsContainer").innerHTML = subList.map(makeCard).join("");
     }
     renderBenefitsLists();
@@ -2580,11 +2583,9 @@
         userCycleAnchorMs = anchor;
       }
 
-      const now = Date.now();
-      const elapsed = Math.max(0, now - anchor);
-      const remainder = elapsed % TWENTY_FOUR_HOURS_MS;
-      const remainingMs = remainder === 0 ? TWENTY_FOUR_HOURS_MS : (TWENTY_FOUR_HOURS_MS - remainder);
-      const remainingSec = Math.max(1, Math.ceil(remainingMs / 1000));
+      const elapsedSec = Math.floor(Math.max(0, Date.now() - anchor) / 1000);
+      const totalCycleSec = 24 * 3600;
+      const remainingSec = (totalCycleSec - 1) - (elapsedSec % totalCycleSec);
 
       const hrs = String(Math.floor(remainingSec / 3600)).padStart(2, "0");
       const mins = String(Math.floor((remainingSec % 3600) / 60)).padStart(2, "0");
@@ -2601,8 +2602,11 @@
 
       globalTickerInterval = setInterval(() => {
         updateOfferCountdownDisplay();
-        if (currentUser && isSubscribed() && !isSevenDayRefundWindowActive()) {
-          renderBenefitsLists();
+        if (currentUser && isSubscribed()) {
+          const currentRefundState = isSevenDayRefundWindowActive();
+          if (currentRefundState !== lastRefundWindowState) {
+            renderBenefitsLists();
+          }
         }
       }, 1000);
     }
@@ -2612,6 +2616,12 @@
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) {
         updateOfferCountdownDisplay();
+        if (currentUser && isSubscribed()) {
+          const currentRefundState = isSevenDayRefundWindowActive();
+          if (currentRefundState !== lastRefundWindowState) {
+            renderBenefitsLists();
+          }
+        }
       }
     });
 
@@ -3098,24 +3108,12 @@
       progressStatusLabel.textContent = initialStage.title;
       progressSubNote.textContent = initialStage.note;
 
-      const safetyFallbackTimer = setTimeout(() => {
-        if (runId === generationRunId && !isBackendReady) {
-          audioFetchError = "Audio server timed out; using browser voice fallback.";
-          speakWithBrowserVoice(promptText, selectedAudioGender, detectedLang);
-          isBackendReady = true;
-        }
-      }, 25000);
-
       fetchRealSpeechAudioBlob(promptText, selectedAudioGender, detectedLang)
         .then((blob) => {
-          clearTimeout(safetyFallbackTimer);
-          if (runId !== generationRunId) return;
           resolvedAudioBlob = blob;
           isBackendReady = true;
         })
         .catch((err) => {
-          clearTimeout(safetyFallbackTimer);
-          if (runId !== generationRunId) return;
           audioFetchError = (err && err.message) ? err.message : "Could not download audio file.";
           speakWithBrowserVoice(promptText, selectedAudioGender, detectedLang);
           isBackendReady = true;
@@ -3286,6 +3284,7 @@
         appendMessageNode(area, replyMsg);
         area.scrollTop = area.scrollHeight;
         setHelpTypingState(false);
+        helpReplyTimer = null;
       }, 5000);
     }
 
