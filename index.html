@@ -1985,7 +1985,7 @@
 
     document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
       backdrop.addEventListener("click", (e) => {
-        if (e.target === backdrop) backdrop.classList.remove("open");
+        if (e.target === backdrop) closeModal(backdrop.id);
       });
     });
 
@@ -2065,8 +2065,11 @@
     async function hasAcceptedTermsInFirestore(uid) {
       if (!uid) return false;
       try {
-        const snap = await db.collection("users").doc(uid).get();
-        if (snap.exists) {
+        const snap = await Promise.race([
+          db.collection("users").doc(uid).get(),
+          new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 3000))
+        ]);
+        if (snap && snap.exists) {
           const data = snap.data() || {};
           if (data.termsAccepted === true) {
             safeStorageSet(`kineo_v1_${uid}_profile_terms_accepted`, "true");
@@ -2080,6 +2083,8 @@
     function showSignupTermsGate(user) {
       pendingSignupUser = user;
       pendingSignupUid = user && user.uid ? user.uid : null;
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
       document.getElementById("mainApp").classList.remove("active");
       document.getElementById("loginScreen").style.display = "flex";
       emailAuthForm.style.display = "none";
@@ -2126,25 +2131,32 @@
       }
 
       isAcceptingTerms = true;
+      pendingSignupUser = null;
+      pendingSignupUid = null;
       if (btnEl) btnEl.disabled = true;
       if (errEl) errEl.textContent = "";
 
       safeStorageSet(`kineo_v1_${user.uid}_profile_terms_accepted`, "true");
+
       try {
-        await db.collection("users").doc(user.uid).set({
-          uid: user.uid,
-          email: user.email || "",
-          termsAccepted: true,
-          termsAcceptedAt: firebase.firestore.FieldValue.serverTimestamp()
-        }, { merge: true });
+        await Promise.race([
+          db.collection("users").doc(user.uid).set({
+            uid: user.uid,
+            email: user.email || "",
+            termsAccepted: true,
+            termsAcceptedAt: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true }),
+          new Promise((resolve) => setTimeout(resolve, 2500))
+        ]);
       } catch (e) {}
 
-      pendingSignupUser = null;
-      pendingSignupUid = null;
-      isAcceptingTerms = false;
-      if (btnEl) btnEl.disabled = false;
-      document.getElementById("signupTermsGate").style.display = "none";
-      await enterAuthenticatedApp(user);
+      try {
+        document.getElementById("signupTermsGate").style.display = "none";
+        await enterAuthenticatedApp(user);
+      } finally {
+        isAcceptingTerms = false;
+        if (btnEl) btnEl.disabled = false;
+      }
     }
 
     function isSubscribed() {
@@ -2468,12 +2480,17 @@
 
     async function enterAuthenticatedApp(user) {
       currentUser = user;
+      pendingSignupUser = null;
+      pendingSignupUid = null;
+      isAcceptingTerms = false;
       turnstileToken = "";
       userCycleAnchorMs = getUserTimerAnchorMs(user);
       const localAct = parseInt(safeStorageGet(`kineo_v1_${user.uid}_sub_activated_at_ms`) || "0", 10);
       cloudSubActivatedAtMs = localAct > 0 ? localAct : null;
       setAuthMessage("");
       emailAuthSubmitBtn.disabled = false;
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
       document.getElementById("signupTermsGate").style.display = "none";
       document.getElementById("loginScreen").style.display = "none";
       document.getElementById("mainApp").classList.add("active");
@@ -2487,7 +2504,8 @@
 
     auth.onAuthStateChanged(async (user) => {
       if (user) {
-        if (pendingSignupUid === user.uid || isAcceptingTerms) {
+        if (isAcceptingTerms) return;
+        if (pendingSignupUid === user.uid) {
           showSignupTermsGate(user);
           return;
         }
@@ -2530,6 +2548,7 @@
         document.body.style.overflow = "";
         pendingSignupUser = null;
         pendingSignupUid = null;
+        isAcceptingTerms = false;
         await auth.signOut();
       } catch (e) {}
     }
@@ -2646,7 +2665,17 @@
       document.getElementById("activationErrorMsg").textContent = "";
     }
 
-    function closeModal(modalId) { document.getElementById(modalId).classList.remove("open"); }
+    function closeModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (el) el.classList.remove("open");
+      if (modalId === "activationModal") {
+        isActivatingKey = false;
+        const inputEl = document.getElementById("activationKeyInput");
+        const btnEl = document.getElementById("activateKeySubmitBtn");
+        if (inputEl) inputEl.disabled = false;
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = "Activate Subscription"; }
+      }
+    }
 
     function submitActivationKey() {
       if (isActivatingKey) return;
@@ -2663,8 +2692,6 @@
           document.getElementById("activationSuccessPanel").classList.add("active");
           setTimeout(() => {
             closeModal("activationModal");
-            isActivatingKey = false; inputEl.disabled = false;
-            btnEl.disabled = false; btnEl.textContent = "Activate Subscription";
           }, 1100);
         }, 250);
       } else {
@@ -3034,6 +3061,7 @@
       helpInputEl.value = ""; helpSendBtn.classList.remove("ready"); setHelpTypingState(true);
       if (helpReplyTimer) clearTimeout(helpReplyTimer);
       helpReplyTimer = setTimeout(() => {
+        if (!currentUser) { setHelpTypingState(false); helpReplyTimer = null; return; }
         const replyMsg = { sender: "ai", text: "Live chat support is currently unavailable. We apologize for the inconvenience—please try again later.", time: getFormattedIndianTime(new Date()) };
         const updated = getUserChatHistory(); updated.push(replyMsg); saveUserChatHistory(updated);
         appendMessageNode(area, replyMsg); area.scrollTop = area.scrollHeight;
