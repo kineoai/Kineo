@@ -1006,6 +1006,7 @@
       font-size: 12.5px;
       line-height: 1.55;
       color: #4b5260;
+      text-align: left;
     }
 
     .kineo-terms-box h4 {
@@ -1362,6 +1363,71 @@
         <button id="emailAuthSubmitBtn" type="submit" class="auth-submit-btn">Sign up</button>
       </form>
 
+      <!-- FIRST-TIME SIGN-UP TERMS GATE -->
+      <div id="signupTermsGate" class="kineo-terms-gate" style="display:none;">
+        <h2 class="kineo-terms-title">Terms & Conditions</h2>
+
+        <div id="signupTermsGateScroll" class="kineo-terms-box" tabindex="0">
+          <p>Welcome to Kineo (Kineo.live), an AI platform for generating text-to-cartoon videos and text-to-voice audio. By accessing or using Kineo, you agree to these Terms and Conditions.</p>
+
+          <h4>1. Eligibility & Age Requirement</h4>
+          <p>You must be at least 13 years old to use Kineo. Users aged 13–17 require parent or legal guardian consent and supervision.</p>
+
+          <h4>2. Account Access & Authentication</h4>
+          <p>Kineo is a 100% paid platform; aside from email and an 8-character password for login, no extra personal data is collected. You are responsible for keeping your credentials secure. Report any unauthorized access to support@kineo.live.</p>
+
+          <h4>3. Services and Lifetime Access</h4>
+          <p>Kineo provides AI tools for text-to-cartoon video generation and text-to-voice audio synthesis. There is no credit system or recurring usage cap; a single one-time lifetime subscription grants unlimited access to Kineo's included services at the price displayed at checkout.</p>
+
+          <h4>4. Acceptable Use</h4>
+          <p>Use Kineo lawfully and responsibly. You must not generate, upload, or distribute content that is unlawful, abusive, defamatory, or infringes on the rights of others.</p>
+
+          <h4>5. Ownership and Commercial Use Rights</h4>
+          <p>You retain 100% ownership of your inputs and all cartoon videos and voice audio you generate on Kineo, with full commercial rights to publish, distribute, and monetize them without restriction from Kineo.</p>
+
+          <h4>6. Quality and Performance</h4>
+          <p>Kineo is committed to delivering modern, reliable text-to-cartoon and text-to-voice tools designed for a smooth creator experience.</p>
+
+          <h4>7. Enforcement, Suspension, and Legal Cooperation</h4>
+          <p>We may suspend or terminate accounts, restrict access, or remove content without prior notice for violations of these terms, and we cooperate with legal and regulatory authorities when required by law.</p>
+
+          <h4>8. Content Responsibility and Limitation of Liability</h4>
+          <p>You are solely responsible for all content you create, upload, publish, or share through Kineo. Kineo assumes no liability for user-generated content, and you agree to indemnify and hold Kineo harmless from claims, disputes, or damages arising from it.</p>
+
+          <h4>9. Governing Law and Jurisdiction</h4>
+          <p>These terms are governed by the laws of India, with exclusive jurisdiction in the courts of Uttar Pradesh, India.</p>
+
+          <h4>10. Contact and Refund Requests</h4>
+          <p>If you need to contact Kineo for assistance or to apply for a 7-day refund request, please email support@kineo.live.</p>
+
+          <h4>11. Privacy & Data Collection</h4>
+          <p>We collect only your email address and password to create and secure your account and to provide support. We do not use any cookies, analytics, or tracking tools on our website.</p>
+
+          <h4>12. Refund & Cancellation Policy</h4>
+          <p>You may request a refund within 7 days of purchase by emailing support@kineo.live. Refunds are granted strictly for accidental/mistaken purchases only, and are not applicable if the account has already been used to generate content. Once approved, refunds are processed within 5 to 7 working days to the original payment method.</p>
+
+          <h4>13. Digital Delivery & Shipping</h4>
+          <p>Kineo is a 100% digital service; there is no physical shipping or delivery. Upon successful payment confirmation, lifetime digital access is activated immediately on your account.</p>
+
+          <h4>14. Pricing & Currency</h4>
+          <p>Kineo charges a one-time fee for lifetime access. The price is ₹100 (INR) for users in India and $10 USD (or equivalent local currency based on your region) for international users.</p>
+
+          <h4>15. Business Identity & Contact Information</h4>
+          <p>Kineo is operated from Uttar Pradesh, India. For support, queries, or legal matters, contact us at support@kineo.live or +91 8467894654.</p>
+        </div>
+
+        <label class="kineo-terms-check" for="signupTermsCheckbox">
+          <input id="signupTermsCheckbox" type="checkbox" onchange="updateSignupAcceptBtnState()" />
+          <span>I accept all terms and conditions</span>
+        </label>
+
+        <button id="signupAcceptTermsBtn" type="button" class="kineo-terms-accept-btn" onclick="acceptSignupTermsGate()">
+          I accept all terms and conditions
+        </button>
+
+        <div id="signupTermsGateError" class="kineo-terms-error"></div>
+      </div>
+
       <div id="authStatusMsg" class="auth-status-msg"></div>
     </div>
   </section>
@@ -1622,55 +1688,6 @@
 
     <!-- ==================== PROFILE TAB ==================== -->
     <section id="tabProfile" class="tab-container" role="tabpanel">
-      <div id="kineoTermsGate" class="kineo-terms-gate" style="display:none;">
-        <h2 class="kineo-terms-title">Terms & Conditions</h2>
-
-        <div id="profileTermsGateScroll" class="kineo-terms-box" tabindex="0">
-          <p>Welcome to Kineo (Kineo.live), an AI platform for generating text-to-cartoon videos and text-to-voice audio. By accessing or using Kineo, you agree to these Terms and Conditions.</p>
-
-          <h4>1. Eligibility & Age Requirement</h4>
-          <p>You must be at least 13 years old to use Kineo. Users aged 13–17 require parent or legal guardian consent and supervision.</p>
-
-          <h4>2. Account Access & Authentication</h4>
-          <p>Kineo is a 100% paid platform; aside from email and password login, no extra personal data is collected. You are responsible for keeping your credentials secure. Report any unauthorized access to support@kineo.live.</p>
-
-          <h4>3. Services and Lifetime Access</h4>
-          <p>Kineo provides AI tools for text-to-cartoon video generation and text-to-voice audio synthesis. There is no credit system or recurring usage cap; a single lifetime subscription grants unlimited access to Kineo's included services at the price displayed at checkout.</p>
-
-          <h4>4. Acceptable Use</h4>
-          <p>Use Kineo lawfully and responsibly. You must not generate, upload, or distribute content that is unlawful, abusive, defamatory, or infringes on the rights of others.</p>
-
-          <h4>5. Ownership and Commercial Use Rights</h4>
-          <p>You retain 100% ownership of your inputs and all cartoon videos and voice audio you generate on Kineo, with full commercial rights to publish, distribute, and monetize them without restriction from Kineo.</p>
-
-          <h4>6. Quality and Performance</h4>
-          <p>Kineo is committed to delivering modern, reliable text-to-cartoon and text-to-voice tools designed for a smooth creator experience.</p>
-
-          <h4>7. Enforcement, Suspension, and Legal Cooperation</h4>
-          <p>We may suspend or terminate accounts, restrict access, or remove content without prior notice for violations of these terms, and we cooperate with legal and regulatory authorities when required by law.</p>
-
-          <h4>8. Content Responsibility and Limitation of Liability</h4>
-          <p>You are solely responsible for all content you create, upload, publish, or share through Kineo. Kineo assumes no liability for user-generated content, and you agree to indemnify and hold Kineo harmless from claims, disputes, or damages arising from it.</p>
-
-          <h4>9. Governing Law and Jurisdiction</h4>
-          <p>These terms are governed by the laws of India, with exclusive jurisdiction in the courts of Uttar Pradesh, India.</p>
-
-          <h4>10. Contact and Refund Requests</h4>
-          <p>If you need to contact Kineo for assistance or to apply for a 7-day refund request, please email support@kineo.live.</p>
-        </div>
-
-        <label class="kineo-terms-check" for="profileTermsCheckbox">
-          <input id="profileTermsCheckbox" type="checkbox" onchange="updateProfileAcceptBtnState()" />
-          <span>I accept all terms and conditions</span>
-        </label>
-
-        <button id="profileAcceptTermsBtn" type="button" class="kineo-terms-accept-btn" onclick="acceptProfileTermsGate()">
-          I accept all terms and conditions
-        </button>
-
-        <div id="profileTermsGateError" class="kineo-terms-error"></div>
-      </div>
-
       <div id="profileOverviewView">
         <h2 class="profile-page-title">Profile</h2>
         <p class="profile-page-sub">Manage your account</p>
@@ -1953,6 +1970,7 @@
     };
 
     let currentUser = null;
+    let pendingSignupUser = null;
     let authMode = "signup";
     let turnstileToken = "";
     let studioMode = "video";
@@ -2063,59 +2081,61 @@
     }
     renderBenefitsLists();
 
-    // ==================== FIRESTORE & STORAGE SYNC ====================
-    function hasAcceptedProfileTerms() {
-      if (!currentUser || !currentUser.uid) return false;
-      return safeStorageGet(userScopedKey("profile_terms_accepted")) === "true";
+    // ==================== FIRST-TIME SIGN-UP TERMS GATE ====================
+    function showSignupTermsGate(user) {
+      pendingSignupUser = user;
+      emailAuthForm.style.display = "none";
+      welcomeAuthTriggerBtn.style.display = "none";
+      loginScreenEl.classList.add("auth-form-active");
+      document.getElementById("authMainHeading").textContent = "Accept Terms & Conditions";
+      document.getElementById("authMainSubtitle").textContent = "Please accept our Terms & Conditions to complete your sign up.";
+      setAuthMessage("");
+
+      const gateEl = document.getElementById("signupTermsGate");
+      const checkboxEl = document.getElementById("signupTermsCheckbox");
+      const errEl = document.getElementById("signupTermsGateError");
+      const scrollEl = document.getElementById("signupTermsGateScroll");
+
+      if (checkboxEl) checkboxEl.checked = false;
+      if (errEl) errEl.textContent = "";
+      if (scrollEl) scrollEl.scrollTop = 0;
+      if (gateEl) gateEl.style.display = "flex";
     }
 
-    function syncProfileGateView() {
-      const gateEl = document.getElementById("kineoTermsGate");
-      const overviewEl = document.getElementById("profileOverviewView");
-      const editEl = document.getElementById("editProfileView");
-      const checkboxEl = document.getElementById("profileTermsCheckbox");
-      const errEl = document.getElementById("profileTermsGateError");
-      const scrollEl = document.getElementById("profileTermsGateScroll");
-
-      if (!hasAcceptedProfileTerms()) {
-        if (editEl) editEl.classList.remove("active");
-        if (overviewEl) overviewEl.style.display = "none";
-        if (checkboxEl) checkboxEl.checked = false;
-        if (errEl) errEl.textContent = "";
-        if (scrollEl) scrollEl.scrollTop = 0;
-        if (gateEl) gateEl.style.display = "flex";
-      } else {
-        if (gateEl) gateEl.style.display = "none";
-        if (overviewEl && (!editEl || !editEl.classList.contains("active"))) {
-          overviewEl.style.display = "block";
-        }
-      }
-    }
-
-    function updateProfileAcceptBtnState() {
-      const checkboxEl = document.getElementById("profileTermsCheckbox");
-      const errEl = document.getElementById("profileTermsGateError");
+    function updateSignupAcceptBtnState() {
+      const checkboxEl = document.getElementById("signupTermsCheckbox");
+      const errEl = document.getElementById("signupTermsGateError");
       if (checkboxEl && checkboxEl.checked && errEl) errEl.textContent = "";
     }
 
-    function acceptProfileTermsGate() {
-      const checkboxEl = document.getElementById("profileTermsCheckbox");
-      const errEl = document.getElementById("profileTermsGateError");
+    async function acceptSignupTermsGate() {
+      const checkboxEl = document.getElementById("signupTermsCheckbox");
+      const errEl = document.getElementById("signupTermsGateError");
       if (!checkboxEl || !checkboxEl.checked) {
         if (errEl) errEl.textContent = "Please tick the checkbox first to accept all terms and conditions.";
         return;
       }
-      if (currentUser && currentUser.uid) {
-        safeStorageSet(userScopedKey("profile_terms_accepted"), "true");
-        db.collection("users").doc(currentUser.uid).set({
-          email: currentUser.email || "",
+
+      const user = pendingSignupUser || auth.currentUser;
+      if (!user || !user.uid) {
+        if (errEl) errEl.textContent = "Session expired. Please sign up again.";
+        return;
+      }
+
+      safeStorageSet(`kineo_v1_${user.uid}_profile_terms_accepted`, "true");
+      try {
+        await db.collection("users").doc(user.uid).set({
+          uid: user.uid,
+          email: user.email || "",
           termsAccepted: true,
           termsAcceptedAt: firebase.firestore.FieldValue.serverTimestamp()
-        }, { merge: true }).catch(() => {});
-      }
+        }, { merge: true });
+      } catch (e) {}
+
       if (errEl) errEl.textContent = "";
-      syncProfileGateView();
-      renderProfileData();
+      document.getElementById("signupTermsGate").style.display = "none";
+      pendingSignupUser = null;
+      await enterAuthenticatedApp(user);
     }
 
     function isSubscribed() {
@@ -2215,9 +2235,6 @@
 
       if (data.termsAccepted === true) {
         safeStorageSet(`kineo_v1_${user.uid}_profile_terms_accepted`, "true");
-        if (document.getElementById("tabProfile").classList.contains("active")) {
-          syncProfileGateView();
-        }
       }
 
       const activeFromCloud = data.proActive === true || (data.subscription && data.subscription.isActive === true);
@@ -2364,6 +2381,8 @@
     }
 
     function openAuthFormInterface(mode = "signup") {
+      pendingSignupUser = null;
+      document.getElementById("signupTermsGate").style.display = "none";
       welcomeAuthTriggerBtn.style.display = "none";
       emailAuthForm.style.display = "flex";
       loginScreenEl.classList.add("auth-form-active");
@@ -2372,6 +2391,8 @@
     }
 
     function backToWelcomeOverview() {
+      pendingSignupUser = null;
+      document.getElementById("signupTermsGate").style.display = "none";
       setAuthMessage("");
       emailAuthForm.style.display = "none";
       loginScreenEl.classList.remove("auth-form-active");
@@ -2438,11 +2459,15 @@
       emailAuthSubmitBtn.textContent = authMode === "signup" ? "Creating account..." : "Logging in...";
 
       try {
-        const cred = authMode === "signup"
-          ? await auth.createUserWithEmailAndPassword(email, password)
-          : await auth.signInWithEmailAndPassword(email, password);
-
-        if (cred && cred.user) await enterAuthenticatedApp(cred.user);
+        if (authMode === "signup") {
+          const cred = await auth.createUserWithEmailAndPassword(email, password);
+          if (cred && cred.user) {
+            showSignupTermsGate(cred.user);
+          }
+        } else {
+          const cred = await auth.signInWithEmailAndPassword(email, password);
+          if (cred && cred.user) await enterAuthenticatedApp(cred.user);
+        }
       } catch (err) {
         if (authMode === "signup") resetTurnstileWidget();
         const code = err && err.code ? err.code : "";
@@ -2506,6 +2531,10 @@
 
     auth.onAuthStateChanged(async (user) => {
       if (user) {
+        if (pendingSignupUser && pendingSignupUser.uid === user.uid) {
+          showSignupTermsGate(user);
+          return;
+        }
         await enterAuthenticatedApp(user);
       } else {
         cleanupRunningTasks();
@@ -2516,6 +2545,7 @@
         document.documentElement.style.overflow = "";
         document.body.style.overflow = "";
         currentUser = null;
+        pendingSignupUser = null;
         cloudSubActive = false;
         cloudSubActivatedAtMs = null;
         userCycleAnchorMs = getUserTimerAnchorMs(null);
@@ -2537,6 +2567,7 @@
         }
         document.documentElement.style.overflow = "";
         document.body.style.overflow = "";
+        pendingSignupUser = null;
         await auth.signOut();
       } catch (e) {}
     }
@@ -2565,7 +2596,6 @@
 
       if (tabName === "profile") {
         closeEditProfileView();
-        syncProfileGateView();
         renderProfileData();
       } else if (tabName === "help") {
         initHelpChat();
@@ -3337,7 +3367,7 @@
 
     function closeEditProfileView() {
       document.getElementById("editProfileView").classList.remove("active");
-      if (hasAcceptedProfileTerms()) document.getElementById("profileOverviewView").style.display = "block";
+      document.getElementById("profileOverviewView").style.display = "block";
     }
 
     function selectGenderPill(genderVal) {
