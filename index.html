@@ -10,9 +10,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="mobile-web-app-capable" content="yes" />
 
-  <title>Kineo — AI Cartoon Video & Voice Generator Online</title>
-  <meta name="description" content="Kineo (kineo.live) is an AI cartoon video and voice generator tool capable of creating videos up to 1 Hour+ in up to 8K Ultra quality with commercial use." />
-  <meta name="keywords" content="Kineo, Kineo AI, Kineo live, kineo.live, text to cartoon AI, AI cartoon video generator, AI voice generator, script to cartoon AI, anime video generator, 8K cartoon video AI, commercial cartoon AI tool" />
+  <title>Kineo — AI Cartoon Video, Images &amp; Voice Generator Online</title>
+  <meta name="description" content="Kineo (kineo.live) is an AI cartoon video, AI images generator, and voice generator tool capable of creating videos up to 1 Hour+ in up to 8K Ultra quality with commercial use." />
   <meta name="author" content="Kineo" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://kineo.live/" />
@@ -20,14 +19,14 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Kineo" />
-  <meta property="og:title" content="Kineo — AI Cartoon Video & Voice Generator Online" />
-  <meta property="og:description" content="Turn your ideas and scripts into cartoon videos and AI voices with Kineo. Up to 1 Hour+, 8K Ultra quality, commercial use." />
+  <meta property="og:title" content="Kineo — AI Cartoon Video, Images &amp; Voice Generator Online" />
+  <meta property="og:description" content="Turn your ideas and scripts into cartoon videos, AI images, and AI voices with Kineo. Up to 1 Hour+, 8K Ultra quality, commercial use." />
   <meta property="og:url" content="https://kineo.live/" />
   <meta property="og:image" content="https://kineo.live/logo.png" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Kineo — AI Cartoon Video & Voice Generator Online" />
-  <meta name="twitter:description" content="Text-to-cartoon AI video and voice creation tool by Kineo." />
+  <meta name="twitter:title" content="Kineo — AI Cartoon Video, Images &amp; Voice Generator Online" />
+  <meta name="twitter:description" content="Text-to-cartoon AI video, AI images generator, and voice creation tool by Kineo." />
   <meta name="twitter:image" content="https://kineo.live/logo.png" />
 
   <script type="application/ld+json">
@@ -38,9 +37,10 @@
     "url": "https://kineo.live/",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Web",
-    "description": "Kineo is an AI cartoon video and voice creation tool capable of generating videos up to 1 Hour+ in up to 8K Ultra quality with full commercial use.",
+    "description": "Kineo is an AI cartoon video, AI images generator, and voice creation tool capable of generating videos up to 1 Hour+ in up to 8K Ultra quality with full commercial use.",
     "featureList": [
       "Text to Cartoon Video Generation up to 8K",
+      "AI Images Generator",
       "AI Text-to-Voice Generation",
       "Commercial Use Rights"
     ],
@@ -53,9 +53,9 @@
   }
   </script>
 
-  <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="shortcut icon" type="image/png" href="favicon.png" />
-  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="icon" type="image/png" href="https://kineo.live/favicon.png" />
+  <link rel="shortcut icon" type="image/png" href="https://kineo.live/favicon.png" />
+  <link rel="apple-touch-icon" href="https://kineo.live/logo.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -645,13 +645,13 @@
 
     .studio-mode-switch {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       background: var(--bg-subtle);
       border: 1px solid var(--border-light);
       padding: 4px;
       border-radius: var(--radius-pill);
       width: 100%;
-      max-width: 280px;
+      max-width: 340px;
       margin: 0 auto;
     }
 
@@ -975,6 +975,7 @@
       display: flex;
       flex-direction: column;
       gap: 11px;
+      overflow: hidden;
     }
 
     .kineo-terms-title {
@@ -995,7 +996,10 @@
       max-height: calc(100dvh - 305px);
       min-height: 135px;
       overflow-y: auto;
+      overflow-anchor: none;
+      overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
       font-size: 12.5px;
       line-height: 1.55;
       color: #4b5260;
@@ -1137,10 +1141,10 @@
       position: fixed;
       left: 0;
       right: 0;
-      bottom: -2px;
-      min-height: calc(var(--nav-height) + 2px);
-      height: calc(var(--nav-height) + var(--safe-bottom) + 2px);
-      padding-bottom: calc(var(--safe-bottom) + 2px);
+      bottom: 0;
+      min-height: var(--nav-height);
+      height: calc(var(--nav-height) + var(--safe-bottom));
+      padding-bottom: var(--safe-bottom);
       background: #ffffff;
       border-top: 1px solid var(--border-light);
       border-bottom: none;
@@ -1167,6 +1171,7 @@
       font-weight: 500;
       color: var(--text-tertiary);
       cursor: pointer;
+      line-height: 1.1;
     }
 
     .nav-item.active { color: var(--text-primary); font-weight: 700; }
@@ -1184,6 +1189,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .nav-plus-btn.active, .nav-plus-btn:hover { background: var(--accent-black); color: #ffffff; }
@@ -1210,6 +1216,8 @@
       box-shadow: var(--shadow-float);
       max-height: 90dvh;
       overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
     }
 
     .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
@@ -1289,14 +1297,14 @@
     <div class="login-top-spacer"></div>
 
     <div class="login-center">
-      <img src="logo.png" alt="Kineo Logo" class="login-logo-img" />
+      <img src="https://kineo.live/logo.png" alt="Kineo Logo" class="login-logo-img" />
       <h1 id="authMainHeading" class="login-title">Welcome to Kineo</h1>
       <p id="authMainSubtitle" class="login-subtitle">Turn your ideas and scripts into cartoon videos — log in for the full experience.</p>
     </div>
 
     <div class="login-bottom">
       <p class="login-desc">
-        Kineo is a text-to-cartoon video creation AI tool capable of generating videos up to 1 Hour+ in up to 8K Ultra quality with full commercial use.
+        Kineo is a text-to-cartoon video, AI images generator, and voice creation AI tool capable of generating videos up to 1 Hour+ in up to 8K Ultra quality with full commercial use.
       </p>
 
       <button id="welcomeAuthTriggerBtn" type="button" class="welcome-entry-trigger-btn" onclick="openAuthFormInterface('signup')">
@@ -1354,98 +1362,68 @@
 
       <!-- FIRST-TIME SIGN-UP TERMS GATE -->
       <div id="signupTermsGate" class="kineo-terms-gate" style="display:none;">
-        <h2 class="kineo-terms-title">Terms & Conditions</h2>
+        <h2 class="kineo-terms-title">Terms &amp; Conditions</h2>
 
         <div id="signupTermsGateScroll" class="kineo-terms-box" tabindex="0">
-          <p>Welcome to Kineo (Kineo.live), an AI platform for generating text-to-cartoon videos and text-to-voice audio. By accessing or using Kineo, you agree to these Terms and Conditions.</p>
-
-          <h4>1. Eligibility & Age Requirement</h4>
+          <p>Welcome to Kineo (Kineo.live), an AI platform for generating text-to-cartoon videos, AI images, and text-to-voice audio. By accessing or using Kineo, you agree to these Terms and Conditions.</p>
+          <h4>1. Eligibility &amp; Age Requirement</h4>
           <p>You must be at least 13 years old to use Kineo. Users aged 13–17 require parent or legal guardian consent and supervision.</p>
-
-          <h4>2. Account Access & Authentication</h4>
+          <h4>2. Account Access &amp; Authentication</h4>
           <p>Kineo is a 100% paid platform; aside from email and an 8-character password for login, no extra personal data is collected. You are responsible for keeping your credentials secure. Report any unauthorized access to support@kineo.live.</p>
-
           <h4>3. Services and Lifetime Access</h4>
-          <p>Kineo provides AI tools for text-to-cartoon video generation and text-to-voice audio synthesis. There is no credit system or recurring usage cap; a single one-time lifetime subscription grants unlimited access to Kineo's included services at the price displayed at checkout.</p>
-
+          <p>Kineo provides AI tools for text-to-cartoon video generation, AI image generation workflows, and text-to-voice audio synthesis. There is no credit system or recurring usage cap; a single one-time lifetime subscription grants unlimited access to Kineo's included services at the price displayed at checkout.</p>
           <h4>4. Acceptable Use</h4>
           <p>Use Kineo lawfully and responsibly. You must not generate, upload, or distribute content that is unlawful, abusive, defamatory, or infringes on the rights of others.</p>
-
           <h4>5. Ownership and Commercial Use Rights</h4>
-          <p>You retain 100% ownership of your inputs and all cartoon videos and voice audio you generate on Kineo, with full commercial rights to publish, distribute, and monetize them without restriction from Kineo.</p>
-
+          <p>You retain 100% ownership of your inputs and all cartoon videos, images, and voice audio you generate on Kineo, with full commercial rights to publish, distribute, and monetize them without restriction from Kineo.</p>
           <h4>6. Quality and Performance</h4>
-          <p>Kineo is committed to delivering modern, reliable text-to-cartoon and text-to-voice tools designed for a smooth creator experience.</p>
-
+          <p>Kineo is committed to delivering modern, reliable text-to-cartoon, AI images, and text-to-voice tools designed for a smooth creator experience.</p>
           <h4>7. Enforcement, Suspension, and Legal Cooperation</h4>
           <p>We may suspend or terminate accounts, restrict access, or remove content without prior notice for violations of these terms, and we cooperate with legal and regulatory authorities when required by law.</p>
-
           <h4>8. Content Responsibility and Limitation of Liability</h4>
           <p>You are solely responsible for all content you create, upload, publish, or share through Kineo. Kineo assumes no liability for user-generated content, and you agree to indemnify and hold Kineo harmless from claims, disputes, or damages arising from it.</p>
-
           <h4>9. Governing Law and Jurisdiction</h4>
           <p>These terms are governed by the laws of India, with exclusive jurisdiction in the courts of Uttar Pradesh, India.</p>
-
           <h4>10. Contact and Refund Requests</h4>
           <p>If you need to contact Kineo for assistance or to apply for a 7-day refund request, please email support@kineo.live.</p>
-
-          <h4>11. Privacy & Data Collection</h4>
+          <h4>11. Privacy &amp; Data Collection</h4>
           <p>We collect only your email address and password to create and secure your account and to provide support. We do not use any cookies, analytics, or tracking tools on our website.</p>
-
-          <h4>12. Refund & Cancellation Policy</h4>
+          <h4>12. Refund &amp; Cancellation Policy</h4>
           <p>You may request a refund within 7 days of purchase by emailing support@kineo.live. Refunds are granted strictly for accidental/mistaken purchases only, and are not applicable if the account has already been used to generate content. Once approved, refunds are processed within 5 to 7 working days to the original payment method.</p>
-
-          <h4>13. Digital Delivery & Shipping</h4>
+          <h4>13. Digital Delivery &amp; Shipping</h4>
           <p>Kineo is a 100% digital service; there is no physical shipping or delivery. Upon successful payment confirmation, lifetime digital access is activated immediately on your account.</p>
-
-          <h4>14. Pricing & Currency</h4>
+          <h4>14. Pricing &amp; Currency</h4>
           <p>Kineo charges a one-time fee for lifetime access. The price is ₹100 (INR) for users in India and $10 USD (or equivalent local currency based on your region) for international users.</p>
-
-          <h4>15. Business Identity & Contact Information</h4>
+          <h4>15. Business Identity &amp; Contact Information</h4>
           <p>Kineo is operated from Prayagraj, Uttar Pradesh, India. For support, queries, or legal matters, contact us at support@kineo.live or +91 8467894654.</p>
-
-          <h4>16. AI Generation & Output Delivery</h4>
-          <p>Kineo delivers text-to-cartoon video and text-to-voice outputs directly from user prompts so creators can review, edit, and publish their media as needed.</p>
-
-          <h4>17. Infrastructure & General Privacy</h4>
+          <h4>16. AI Generation &amp; Output Delivery</h4>
+          <p>Kineo delivers text-to-cartoon video, AI images, and text-to-voice outputs directly from user prompts so creators can review, edit, and publish their media as needed.</p>
+          <h4>17. Infrastructure &amp; General Privacy</h4>
           <p>Kineo relies on standard external infrastructure to maintain authentication, security, and content delivery. Only essential account information is processed to run the service, without selling user data or running intrusive advertising trackers.</p>
-
-          <h4>18. Pricing Inclusivity & No Auto-Debit</h4>
+          <h4>18. Pricing Inclusivity &amp; No Auto-Debit</h4>
           <p>All listed prices (₹100 INR for India and $10 USD or equivalent internationally) are inclusive of applicable taxes and represent strictly one-time lifetime payments with zero recurring billing, auto-debit, or hidden renewals.</p>
-
-          <h4>19. Chargebacks & Payment Disputes</h4>
+          <h4>19. Chargebacks &amp; Payment Disputes</h4>
           <p>If a duplicate payment or checkout issue occurs, contact support@kineo.live before filing a bank chargeback so we can resolve it directly. Unverified or fraudulent disputes may result in account suspension.</p>
-
-          <h4>20. Intellectual Property & Prompt Compliance</h4>
+          <h4>20. Intellectual Property &amp; Prompt Compliance</h4>
           <p>Users must ensure their prompts and inputs respect third-party copyrights, trademarks, and publicity rights. Rights or takedown notices can be submitted to support@kineo.live.</p>
-
-          <h4>21. Fair Use & Platform Integrity</h4>
+          <h4>21. Fair Use &amp; Platform Integrity</h4>
           <p>Unlimited access is intended for normal individual creator use. Automated scraping, bot abuse, unauthorized account sharing or resale, and actions that disrupt platform stability are prohibited.</p>
-
-          <h4>22. Service Continuity & Upgrades</h4>
+          <h4>22. Service Continuity &amp; Upgrades</h4>
           <p>Kineo is actively maintained for ongoing availability, with routine upgrades, maintenance, and feature enhancements applied over time.</p>
-
-          <h4>23. Independent Operator & Grievance Redressal</h4>
+          <h4>23. Independent Operator &amp; Grievance Redressal</h4>
           <p>Kineo is independently owned and operated by an individual creator based in Prayagraj, Uttar Pradesh, India. Valid support, billing, and grievance requests are typically addressed within 24 to 72 working hours via support@kineo.live or +91 8467894654.</p>
-
-          <h4>24. Security & Account Protection</h4>
+          <h4>24. Security &amp; Account Protection</h4>
           <p>Users are encouraged to use strong, unique credentials and notify Kineo immediately upon noticing any unauthorized login attempts or account anomalies.</p>
-
-          <h4>25. Third-Party Links & Integrations</h4>
+          <h4>25. Third-Party Links &amp; Integrations</h4>
           <p>Payment gateways and external links referenced during checkout operate under their own terms and policies, independent of Kineo's core platform rules.</p>
-
-          <h4>26. Prohibited Automation & Reverse Engineering</h4>
+          <h4>26. Prohibited Automation &amp; Reverse Engineering</h4>
           <p>Attempting to bypass access controls, extract internal workflows, or reverse-engineer platform interfaces is strictly prohibited.</p>
-
-          <h4>27. Notices & Communications</h4>
+          <h4>27. Notices &amp; Communications</h4>
           <p>Official notices, policy updates, and account responses may be sent to the email address registered with your Kineo account or published on Kineo.live.</p>
-
-          <h4>28. Waiver & Non-Transferability</h4>
+          <h4>28. Waiver &amp; Non-Transferability</h4>
           <p>Failure to enforce any provision immediately does not waive Kineo's future rights. Lifetime access granted to an account is non-transferable unless explicitly approved in writing.</p>
-
-          <h4>29. Amendments & Severability</h4>
+          <h4>29. Amendments &amp; Severability</h4>
           <p>Kineo may update these Terms and Conditions periodically to reflect platform growth or legal requirements; continued use indicates acceptance. If any clause is held unenforceable, the remaining terms remain in full effect.</p>
-
           <h4>30. Entire Agreement</h4>
           <p>These Terms and Conditions constitute the complete agreement between you and Kineo regarding platform usage, superseding prior informal discussions or understandings.</p>
         </div>
@@ -1471,7 +1449,7 @@
     <main id="tabHome" class="tab-container active" role="tabpanel">
       <div class="brand-topbar">
         <div class="brand-left">
-          <img src="logo.png" alt="Kineo" class="brand-logo-sm" />
+          <img src="https://kineo.live/logo.png" alt="Kineo" class="brand-logo-sm" />
           <span class="brand-wordmark">Kineo</span>
         </div>
         <div class="yt-verified-badge">
@@ -1535,7 +1513,7 @@
           <span class="live-dot-status"><span class="live-dot"></span> Plan Active</span>
         </div>
         <div style="font-size:18px;font-weight:800;">Kineo Pro is active</div>
-        <div style="font-size:13.5px;color:var(--text-secondary);margin-top:2px;">Lifetime access to all cartoon video & AI tools is unlocked.</div>
+        <div style="font-size:13.5px;color:var(--text-secondary);margin-top:2px;">Lifetime access to all cartoon video, AI images &amp; AI tools is unlocked.</div>
       </div>
 
       <h2 id="subSectionHeading" class="sub-hero-title">Become a Lifetime Member</h2>
@@ -1565,7 +1543,7 @@
     <section id="tabCreate" class="tab-container" role="tabpanel">
       <div class="brand-topbar">
         <div class="brand-left">
-          <img src="logo.png" alt="Kineo" class="brand-logo-sm" />
+          <img src="https://kineo.live/logo.png" alt="Kineo" class="brand-logo-sm" />
           <span class="brand-wordmark">Kineo</span>
         </div>
       </div>
@@ -1573,18 +1551,19 @@
       <div class="studio-mode-switch-wrap">
         <div class="studio-mode-switch" role="tablist" aria-label="Studio Mode">
           <button id="modeVideoBtn" type="button" class="studio-mode-btn active" onclick="setStudioMode('video')">Video</button>
+          <button id="modeImagesBtn" type="button" class="studio-mode-btn" onclick="setStudioMode('images')">Images</button>
           <button id="modeAudioBtn" type="button" class="studio-mode-btn" onclick="setStudioMode('audio')">Audio</button>
         </div>
       </div>
 
-      <h2 id="studioHeading" class="studio-heading">Video Generation Model v5</h2>
+      <h2 id="studioHeading" class="studio-heading">Video Generation Model Kin v5</h2>
       <p id="studioSub" class="studio-sub">Describe the cartoon video you want to create below.</p>
 
       <div class="studio-composer-card">
         <textarea id="videoPromptInput" class="prompt-textarea" placeholder="Write your prompt here..."></textarea>
 
         <div id="videoControlsPanel">
-          <span class="section-mini-label">Select Video Size / Aspect Ratio</span>
+          <span class="section-mini-label">Select Aspect Ratio</span>
           <div class="ratio-grid" id="aspectRatioGrid">
             <button type="button" class="ratio-btn active" data-ratio="16:9" onclick="selectRatio('16:9', this)">
               <span class="ratio-box-inner" style="width:22px;height:13px;"></span>
@@ -1616,32 +1595,34 @@
             </button>
           </div>
 
-          <span class="section-mini-label">Select Video Quality</span>
-          <div class="quality-grid" id="videoQualityGrid">
-            <button type="button" class="quality-btn" data-quality="480p" onclick="selectQuality('480p', this)">
-              <span class="quality-btn-main">480p</span>
-              <span class="quality-btn-sub">SD</span>
-            </button>
-            <button type="button" class="quality-btn" data-quality="720p" onclick="selectQuality('720p', this)">
-              <span class="quality-btn-main">720p</span>
-              <span class="quality-btn-sub">HD</span>
-            </button>
-            <button type="button" class="quality-btn active" data-quality="1080p" onclick="selectQuality('1080p', this)">
-              <span class="quality-btn-main">1080p</span>
-              <span class="quality-btn-sub">Full HD</span>
-            </button>
-            <button type="button" class="quality-btn" data-quality="1440p" onclick="selectQuality('1440p', this)">
-              <span class="quality-btn-main">1440p</span>
-              <span class="quality-btn-sub">2K QHD</span>
-            </button>
-            <button type="button" class="quality-btn" data-quality="4K" onclick="selectQuality('4K', this)">
-              <span class="quality-btn-main">4K</span>
-              <span class="quality-btn-sub">Ultra HD</span>
-            </button>
-            <button type="button" class="quality-btn" data-quality="8K" onclick="selectQuality('8K', this)">
-              <span class="quality-btn-main">8K</span>
-              <span class="quality-btn-sub">Master</span>
-            </button>
+          <div id="videoQualitySection">
+            <span class="section-mini-label">Select Video Quality</span>
+            <div class="quality-grid" id="videoQualityGrid">
+              <button type="button" class="quality-btn" data-quality="480p" onclick="selectQuality('480p', this)">
+                <span class="quality-btn-main">480p</span>
+                <span class="quality-btn-sub">SD</span>
+              </button>
+              <button type="button" class="quality-btn" data-quality="720p" onclick="selectQuality('720p', this)">
+                <span class="quality-btn-main">720p</span>
+                <span class="quality-btn-sub">HD</span>
+              </button>
+              <button type="button" class="quality-btn active" data-quality="1080p" onclick="selectQuality('1080p', this)">
+                <span class="quality-btn-main">1080p</span>
+                <span class="quality-btn-sub">Full HD</span>
+              </button>
+              <button type="button" class="quality-btn" data-quality="1440p" onclick="selectQuality('1440p', this)">
+                <span class="quality-btn-main">1440p</span>
+                <span class="quality-btn-sub">2K QHD</span>
+              </button>
+              <button type="button" class="quality-btn" data-quality="4K" onclick="selectQuality('4K', this)">
+                <span class="quality-btn-main">4K</span>
+                <span class="quality-btn-sub">Ultra HD</span>
+              </button>
+              <button type="button" class="quality-btn" data-quality="8K" onclick="selectQuality('8K', this)">
+                <span class="quality-btn-main">8K</span>
+                <span class="quality-btn-sub">Master</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -1823,7 +1804,7 @@
       </button>
 
       <div class="nav-plus-slot">
-        <button id="navCreateBtn" type="button" class="nav-plus-btn" data-tab="create" onclick="switchTab('create')" aria-label="Create Video">
+        <button id="navCreateBtn" type="button" class="nav-plus-btn" data-tab="create" onclick="switchTab('create')" aria-label="Create">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
             <line x1="12" y1="5" x2="12" y2="19"></line>
             <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -1854,7 +1835,7 @@
         <button type="button" class="modal-close-btn" onclick="closeModal('paymentModal')" aria-label="Close">×</button>
       </div>
       <div class="qr-preview-box">
-        <img src="qr.png" alt="Kineo Payment QR Code" class="qr-preview-img" />
+        <img src="https://kineo.live/qr.png" alt="Kineo Payment QR Code" class="qr-preview-img" />
         <p class="qr-instruction-note">
           Take a screenshot of this QR code, pay via PhonePe, Paytm, GPay, or any UPI app, and tap Confirm Payment to activate your subscription.
         </p>
@@ -1908,7 +1889,7 @@
       </div>
       <h3 id="subRequiredTitle" class="modal-title" style="margin-bottom:8px;">Subscription Required</h3>
       <p style="font-size:14px;color:var(--text-secondary);margin-bottom:18px;">
-        Please activate the Kineo Lifetime Subscription to use video generation, AI voice generation, and chat support.
+        Please activate the Kineo Lifetime Subscription to generate content without limits, unlock AI voice generation, and use chat support.
       </p>
       <div class="modal-actions-stack">
         <button type="button" class="btn-primary-pill" onclick="closeModal('subRequiredModal'); switchTab('subscription');">Go to Subscription</button>
@@ -1944,6 +1925,7 @@
 
     const PREMIUM_BENEFITS = [
       { title: "Unlimited 1 Hour+ AI Videos", sub: "Create extended cartoon episodes", icon: '<polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>' },
+      { title: "Unlimited AI Images", sub: "Generate crisp, high-detail AI artwork with zero limits", icon: '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline>' },
       { title: "Premium Multi-language Voices", sub: "Natural characters & narration", icon: '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line>' },
       { title: "Ultra 8K Video Quality", sub: "Crisp frames & smooth motion", icon: '<rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M7 15v-6m4 6v-6m-4 3h4m4 3v-6h3v6h-3z"></path>' },
       { title: "Enhanced Prompt Interpretation", sub: "Better story & scene accuracy", icon: '<path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"></path><line x1="9" y1="21" x2="15" y2="21"></line>' },
@@ -1955,7 +1937,7 @@
       title: "7-Day Refund Guarantee",
       sub: "Easy refund within 7 days if unsatisfied",
       icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline>',
-      centered: true
+      centered: false
     };
 
     let currentUser = null;
@@ -1965,7 +1947,7 @@
     let authMode = "signup";
     let turnstileToken = "";
     let studioMode = "video";
-    let videoWorkflowStage = "prompt";
+    let mediaWorkflowStage = "prompt";
     let lastSavedPromptText = "";
     let selectedRatio = "16:9";
     let selectedQuality = "1080p";
@@ -2024,9 +2006,10 @@
 
     function getSubscriptionActivatedAtMs() {
       if (!currentUser || !currentUser.uid) return null;
-      if (typeof cloudSubActivatedAtMs === "number" && cloudSubActivatedAtMs > 0) return cloudSubActivatedAtMs;
       const savedMs = parseInt(safeStorageGet(userScopedKey("sub_activated_at_ms")) || "0", 10);
-      return savedMs > 0 ? savedMs : null;
+      if (savedMs > 0) return savedMs;
+      if (typeof cloudSubActivatedAtMs === "number" && cloudSubActivatedAtMs > 0) return cloudSubActivatedAtMs;
+      return null;
     }
 
     function isSevenDayRefundWindowActive() {
@@ -2050,8 +2033,15 @@
 
       const refundActive = isSevenDayRefundWindowActive();
       lastRefundWindowState = refundActive;
-      document.getElementById("homeBenefitsContainer").innerHTML = PREMIUM_BENEFITS.map(makeCard).join("");
-      const subList = refundActive ? [...PREMIUM_BENEFITS, REFUND_BENEFIT] : [...PREMIUM_BENEFITS];
+
+      const baseList = PREMIUM_BENEFITS.map((b) => ({ ...b, centered: false }));
+
+      const homeList = baseList.map((b, i, arr) => i === arr.length - 1 ? { ...b, centered: true } : b);
+      document.getElementById("homeBenefitsContainer").innerHTML = homeList.map(makeCard).join("");
+
+      const subList = refundActive
+        ? [...baseList, { ...REFUND_BENEFIT, centered: false }]
+        : baseList.map((b, i, arr) => i === arr.length - 1 ? { ...b, centered: true } : b);
       document.getElementById("subBenefitsContainer").innerHTML = subList.map(makeCard).join("");
     }
     renderBenefitsLists();
@@ -2159,18 +2149,26 @@
       }
     }
 
+    // Local Storage subscription state stays mandatory
     function isSubscribed() {
-      if (!currentUser) return false;
-      return cloudSubActive || safeStorageGet(userScopedKey("pro_active")) === "true";
+      if (!currentUser || !currentUser.uid) return false;
+      if (safeStorageGet(userScopedKey("pro_active")) === "true") return true;
+      if (safeStorageGet("kineo_v1_locked_pro_active") === "true" && safeStorageGet("kineo_v1_locked_pro_uid") === currentUser.uid) return true;
+      return cloudSubActive === true;
     }
 
     function setSubscribedActive() {
-      if (!currentUser) return;
+      if (!currentUser || !currentUser.uid) return;
       const nowMs = Date.now();
       cloudSubActive = true;
       cloudSubActivatedAtMs = nowMs;
+
       safeStorageSet(userScopedKey("pro_active"), "true");
       safeStorageSet(userScopedKey("sub_activated_at_ms"), String(nowMs));
+      safeStorageSet("kineo_v1_locked_pro_active", "true");
+      safeStorageSet("kineo_v1_locked_pro_uid", currentUser.uid);
+      safeStorageSet("kineo_v1_locked_sub_activated_at_ms", String(nowMs));
+
       syncSubscriptionUI();
 
       db.collection("users").doc(currentUser.uid).set({
@@ -2229,35 +2227,41 @@
 
     function applyFirestoreUserData(user, data) {
       if (!user || !user.uid || !data) return;
-      const localPro = safeStorageGet(`kineo_v1_${user.uid}_pro_active`) === "true";
+      const localPro = safeStorageGet(`kineo_v1_${user.uid}_pro_active`) === "true" ||
+        (safeStorageGet("kineo_v1_locked_pro_active") === "true" && safeStorageGet("kineo_v1_locked_pro_uid") === user.uid);
       let anchorMs = getUserTimerAnchorMs(user);
 
       if (typeof data.timerAnchorMs === "number" && data.timerAnchorMs > 0) {
         anchorMs = normalizeAnchorMs(data.timerAnchorMs, anchorMs);
         safeStorageSet(`kineo_v1_${user.uid}_timer_anchor_ms`, String(anchorMs));
       }
-      if (typeof data.subActivatedAtMs === "number" && data.subActivatedAtMs > 0) {
-        cloudSubActivatedAtMs = data.subActivatedAtMs;
-        safeStorageSet(`kineo_v1_${user.uid}_sub_activated_at_ms`, String(data.subActivatedAtMs));
-      } else if (data.subscription && typeof data.subscription.activatedAtMs === "number" && data.subscription.activatedAtMs > 0) {
-        cloudSubActivatedAtMs = data.subscription.activatedAtMs;
-        safeStorageSet(`kineo_v1_${user.uid}_sub_activated_at_ms`, String(data.subscription.activatedAtMs));
+      if (!localPro) {
+        if (typeof data.subActivatedAtMs === "number" && data.subActivatedAtMs > 0) {
+          cloudSubActivatedAtMs = data.subActivatedAtMs;
+          safeStorageSet(`kineo_v1_${user.uid}_sub_activated_at_ms`, String(data.subActivatedAtMs));
+        } else if (data.subscription && typeof data.subscription.activatedAtMs === "number" && data.subscription.activatedAtMs > 0) {
+          cloudSubActivatedAtMs = data.subscription.activatedAtMs;
+          safeStorageSet(`kineo_v1_${user.uid}_sub_activated_at_ms`, String(data.subscription.activatedAtMs));
+        }
       }
       if (data.termsAccepted === true) {
         safeStorageSet(`kineo_v1_${user.uid}_profile_terms_accepted`, "true");
       }
 
       const activeFromCloud = data.proActive === true || (data.subscription && data.subscription.isActive === true);
-      if (activeFromCloud) {
+      if (localPro) {
         cloudSubActive = true;
         safeStorageSet(`kineo_v1_${user.uid}_pro_active`, "true");
+      } else if (activeFromCloud) {
+        cloudSubActive = true;
+        safeStorageSet(`kineo_v1_${user.uid}_pro_active`, "true");
+        safeStorageSet("kineo_v1_locked_pro_active", "true");
+        safeStorageSet("kineo_v1_locked_pro_uid", user.uid);
         if (!getSubscriptionActivatedAtMs()) {
           const fallbackMs = anchorMs || Date.now();
           cloudSubActivatedAtMs = fallbackMs;
           safeStorageSet(`kineo_v1_${user.uid}_sub_activated_at_ms`, String(fallbackMs));
         }
-      } else if (!localPro) {
-        cloudSubActive = false;
       }
 
       if (data.profile && (data.profile.gender || data.profile.bio)) {
@@ -2284,8 +2288,14 @@
 
     async function syncUserCloudState(user) {
       if (!user || !user.uid) return;
-      const localPro = safeStorageGet(`kineo_v1_${user.uid}_pro_active`) === "true";
-      const localActivatedAt = parseInt(safeStorageGet(`kineo_v1_${user.uid}_sub_activated_at_ms`) || "0", 10);
+      const localPro = safeStorageGet(`kineo_v1_${user.uid}_pro_active`) === "true" ||
+        (safeStorageGet("kineo_v1_locked_pro_active") === "true" && safeStorageGet("kineo_v1_locked_pro_uid") === user.uid);
+      const localActivatedAt = parseInt(
+        safeStorageGet(`kineo_v1_${user.uid}_sub_activated_at_ms`) ||
+        safeStorageGet("kineo_v1_locked_sub_activated_at_ms") ||
+        "0",
+        10
+      );
       cloudSubActive = localPro;
       cloudSubActivatedAtMs = localActivatedAt > 0 ? localActivatedAt : null;
       let anchorMs = getUserTimerAnchorMs(user);
@@ -2344,13 +2354,19 @@
     const emailAuthForm = document.getElementById("emailAuthForm");
     const turnstileSignupWrap = document.getElementById("turnstileSignupWrap");
 
+    function getTurnstileWidgetEl() {
+      if (!turnstileSignupWrap) return null;
+      return turnstileSignupWrap.querySelector(".cf-turnstile") || turnstileSignupWrap;
+    }
+
     function onTurnstileVerified(token) { turnstileToken = token || "verified"; if (authMode === "signup") setAuthMessage(""); }
     function onTurnstileExpired() { turnstileToken = ""; }
     function onTurnstileError() { turnstileToken = ""; }
     function resetTurnstileWidget() {
       turnstileToken = "";
-      if (window.turnstile && typeof window.turnstile.reset === "function") {
-        try { window.turnstile.reset(turnstileSignupWrap); } catch (e) {}
+      const widgetEl = getTurnstileWidgetEl();
+      if (window.turnstile && typeof window.turnstile.reset === "function" && widgetEl) {
+        try { window.turnstile.reset(widgetEl); } catch (e) {}
       }
     }
 
@@ -2418,12 +2434,13 @@
 
       if (authMode === "signup") {
         let token = turnstileToken;
-        if (!token && window.turnstile && typeof window.turnstile.getResponse === "function") {
-          try { token = window.turnstile.getResponse(turnstileSignupWrap) || ""; } catch (e) {}
+        const widgetEl = getTurnstileWidgetEl();
+        if (!token && window.turnstile && typeof window.turnstile.getResponse === "function" && widgetEl) {
+          try { token = window.turnstile.getResponse(widgetEl) || ""; } catch (e) {}
         }
         if (!token) {
-          if (window.turnstile && typeof window.turnstile.execute === "function") {
-            try { window.turnstile.execute(turnstileSignupWrap); } catch (e) {}
+          if (window.turnstile && typeof window.turnstile.execute === "function" && widgetEl) {
+            try { window.turnstile.execute(widgetEl); } catch (e) {}
           }
           setAuthMessage("Please complete the robot verification before signing up.");
           return;
@@ -2743,7 +2760,7 @@
     }
 
     videoPromptInput.addEventListener("paste", (event) => {
-      if (studioMode !== "video" || videoWorkflowStage !== "paste_html") return;
+      if ((studioMode !== "video" && studioMode !== "images") || mediaWorkflowStage !== "paste_html") return;
       const clipboardData = event.clipboardData || window.clipboardData;
       if (!clipboardData) return;
       const pastedText = clipboardData.getData("text/plain");
@@ -2760,7 +2777,7 @@
       setStudioFeedback("", "");
     });
 
-    function syncVideoWorkflowUI() {
+    function syncStudioWorkflowUI() {
       const genBtn = document.getElementById("generateVideoBtn");
       if (studioMode === "audio") {
         videoPromptInput.classList.remove("html-paste-mode");
@@ -2768,32 +2785,53 @@
         genBtn.textContent = "Generate Audio";
         return;
       }
-      if (videoWorkflowStage === "paste_html") {
+      if (mediaWorkflowStage === "paste_html") {
         videoPromptInput.classList.add("html-paste-mode");
         videoPromptInput.placeholder = "Paste HTML here...";
         genBtn.textContent = "Generate";
       } else {
         videoPromptInput.classList.remove("html-paste-mode");
         videoPromptInput.placeholder = "Write your prompt here...";
-        genBtn.textContent = "Generate Video";
+        genBtn.textContent = studioMode === "images" ? "Generate Image" : "Generate Video";
       }
     }
 
     function setStudioMode(mode) {
       if (isGeneratingVideo) return;
-      studioMode = mode === "audio" ? "audio" : "video";
-      videoWorkflowStage = "prompt";
+      studioMode = (mode === "images" || mode === "audio") ? mode : "video";
+      mediaWorkflowStage = "prompt";
       videoPromptInput.value = "";
+
+      const isVideo = studioMode === "video";
+      const isImages = studioMode === "images";
       const isAudio = studioMode === "audio";
-      document.getElementById("modeVideoBtn").classList.toggle("active", !isAudio);
+
+      document.getElementById("modeVideoBtn").classList.toggle("active", isVideo);
+      document.getElementById("modeImagesBtn").classList.toggle("active", isImages);
       document.getElementById("modeAudioBtn").classList.toggle("active", isAudio);
-      document.getElementById("studioHeading").textContent = isAudio ? "Audio Generation Model v5" : "Video Generation Model v5";
-      document.getElementById("studioSub").textContent = isAudio ? "Write your story or text prompt below to generate AI voice." : "Describe the cartoon video you want to create below.";
-      document.getElementById("videoControlsPanel").style.display = isAudio ? "none" : "block";
-      document.getElementById("audioControlsPanel").style.display = isAudio ? "block" : "none";
+
+      if (isImages) {
+        document.getElementById("studioHeading").textContent = "Images Model Kin v5";
+        document.getElementById("studioSub").textContent = "Choose an aspect ratio and write your image prompt below.";
+        document.getElementById("videoControlsPanel").style.display = "block";
+        document.getElementById("videoQualitySection").style.display = "none";
+        document.getElementById("audioControlsPanel").style.display = "none";
+      } else if (isAudio) {
+        document.getElementById("studioHeading").textContent = "Audio Generation Model Kin v5";
+        document.getElementById("studioSub").textContent = "Write your story or text prompt below to generate AI voice.";
+        document.getElementById("videoControlsPanel").style.display = "none";
+        document.getElementById("audioControlsPanel").style.display = "block";
+      } else {
+        document.getElementById("studioHeading").textContent = "Video Generation Model Kin v5";
+        document.getElementById("studioSub").textContent = "Describe the cartoon video you want to create below.";
+        document.getElementById("videoControlsPanel").style.display = "block";
+        document.getElementById("videoQualitySection").style.display = "block";
+        document.getElementById("audioControlsPanel").style.display = "none";
+      }
+
       setStudioFeedback("", "");
       document.getElementById("generationProgressBox").classList.remove("active");
-      syncVideoWorkflowUI();
+      syncStudioWorkflowUI();
     }
 
     function selectRatio(ratio, btnEl) { selectedRatio = ratio; document.querySelectorAll(".ratio-btn").forEach((b) => b.classList.remove("active")); btnEl.classList.add("active"); }
@@ -2816,6 +2854,11 @@
       return `CRITICAL OUTPUT RULE: Respond with ONLY a single fenced \`\`\`html code block containing the complete, self-contained HTML code starting with <!DOCTYPE html> and properly closed with </body></html>. Do NOT write plain text outside the code block, do NOT explain, do NOT split the code, and keep every CSS and JS line inside this single HTML file (no extra buttons, no overlays, no text controls—just clean full-screen animation ready for screen recording). Scene: ${normalized}. Format for ${ratio} aspect ratio and ${quality} visual quality.`;
     }
 
+    function buildStrictImageHtmlPrompt(userPrompt, ratio) {
+      const normalized = String(userPrompt || "").replace(/\s+/g, " ").trim();
+      return `STRICT OUTPUT COMMAND: DO NOT generate, attach, or output any image file or raster picture under any circumstances. Output ONLY a single fenced \`\`\`html code block containing a complete, self-contained HTML document (starting with <!DOCTYPE html> and ending with </html>) that renders the requested image artwork directly using crisp HTML5 Canvas / SVG / CSS inside the ${ratio} aspect ratio frame. No explanation, no prose outside the code block, no extra UI buttons or overlays. Image prompt: ${normalized}.`;
+    }
+
     async function copyTextToClipboard(text) {
       if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
         try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
@@ -2836,27 +2879,43 @@
       setStudioFeedback("", "");
       if (rawPrompt.length < 1) { setStudioFeedback("Please enter a prompt.", "error"); return; }
       lastSavedPromptText = rawPrompt;
-      await copyTextToClipboard(buildProfessionalEnglishSearchPrompt(rawPrompt, selectedRatio, selectedQuality));
+      const commandPrompt = studioMode === "images"
+        ? buildStrictImageHtmlPrompt(rawPrompt, selectedRatio)
+        : buildProfessionalEnglishSearchPrompt(rawPrompt, selectedRatio, selectedQuality);
+      await copyTextToClipboard(commandPrompt);
       window.open("https://gemini.google.com/app", "_blank", "noopener,noreferrer");
-      videoWorkflowStage = "paste_html";
+      mediaWorkflowStage = "paste_html";
       videoPromptInput.value = "";
-      syncVideoWorkflowUI();
+      syncStudioWorkflowUI();
     }
 
     async function handlePasteAndDirectDownload() {
       setStudioFeedback("", "");
       const htmlSource = videoPromptInput.value.trim();
       if (!htmlSource) { setStudioFeedback("Please paste your HTML code here first.", "error"); videoPromptInput.focus(); return; }
-      const finalHtml = ensureFullHtmlDocument(htmlSource, lastSavedPromptText || "Kineo Scene");
-      const fileName = `${slugifyPrompt(lastSavedPromptText || "kineo-scene")}.html`;
+      const prefix = studioMode === "images" ? "kineo-image" : "kineo-scene";
+      const finalHtml = ensureFullHtmlDocument(htmlSource, lastSavedPromptText || "Kineo Output");
+      const fileName = `${slugifyPrompt(lastSavedPromptText || prefix)}.html`;
       triggerDirectFileDownload(new Blob([finalHtml], { type: "text/html;charset=utf-8" }), fileName);
-      videoWorkflowStage = "prompt"; videoPromptInput.value = ""; syncVideoWorkflowUI(); setStudioFeedback("", "");
+      mediaWorkflowStage = "prompt"; videoPromptInput.value = ""; syncStudioWorkflowUI(); setStudioFeedback("", "");
     }
 
     function handlePrimaryStudioAction() {
-      if (!isSubscribed()) { document.getElementById("subRequiredModal").classList.add("open"); return; }
-      if (studioMode === "video") {
-        if (videoWorkflowStage === "paste_html") handlePasteAndDirectDownload();
+      if (mediaWorkflowStage === "prompt" && videoPromptInput.value.trim().length < 1) {
+        setStudioFeedback(
+          studioMode === "audio"
+            ? "Please enter text or a story to generate AI voice."
+            : "Please enter a prompt.",
+          "error"
+        );
+        return;
+      }
+      if (!isSubscribed()) {
+        document.getElementById("subRequiredModal").classList.add("open");
+        return;
+      }
+      if (studioMode === "video" || studioMode === "images") {
+        if (mediaWorkflowStage === "paste_html") handlePasteAndDirectDownload();
         else triggerSearchAndSwitchToPaste();
         return;
       }
