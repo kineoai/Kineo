@@ -773,7 +773,7 @@
     .audio-options-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
+      gap: 10px;
     }
 
     .audio-option-btn {
@@ -920,7 +920,7 @@
 
     .profile-page-title { font-size: clamp(24px, 4vw, 30px); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 2px; }
     .profile-page-sub { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 20px; }
-    .profile-avatar-block { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 22px; }
+    .profile-avatar-block { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 20px; }
 
     .letter-avatar-circle {
       width: 84px;
@@ -969,7 +969,7 @@
     .detail-value { font-size: 15px; font-weight: 700; color: var(--text-primary); word-break: break-word; }
 
     .logout-action-btn {
-      margin: 16px auto 22px;
+      margin: 18px auto 20px;
       background: none;
       border: none;
       font-family: inherit;
@@ -1015,7 +1015,7 @@
       border-radius: 14px;
       padding: 12px 14px;
       height: 215px;
-      max-height: calc(100dvh - 305px);
+      max-height: calc(100dvh - 280px);
       min-height: 135px;
       overflow-y: auto;
       overflow-anchor: none;
@@ -1094,7 +1094,7 @@
 
       .kineo-terms-box {
         height: 185px;
-        max-height: calc(100dvh - 285px);
+        max-height: calc(100dvh - 265px);
       }
 
       .kineo-terms-accept-btn { height: 44px; }
@@ -1262,17 +1262,17 @@
       border-radius: 16px;
       padding: 18px 14px 14px;
       text-align: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .qr-preview-img { width: 220px; max-width: 100%; border-radius: 12px; display: block; margin: 0 auto; }
     .qr-instruction-note { margin-top: 12px; font-size: 12.5px; color: var(--text-secondary); }
-    .modal-actions-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .modal-actions-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
 
     .activation-desc {
       font-size: 13.5px;
       color: var(--text-secondary);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       line-height: 1.45;
     }
 
@@ -1285,7 +1285,7 @@
       font-family: inherit;
       font-size: 15px;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .key-input:focus,
@@ -1305,8 +1305,8 @@
       font-size: 13px;
       font-weight: 600;
       color: var(--danger-red);
-      min-height: 18px;
-      margin-bottom: 4px;
+      min-height: 14px;
+      margin-bottom: 2px;
     }
 
     .activation-success-panel {
@@ -1314,7 +1314,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 18px 10px 8px;
+      padding: 14px 10px 14px;
     }
 
     .activation-success-panel.active { display: flex; }
@@ -1676,7 +1676,7 @@
           </div>
         </div>
 
-        <button id="generateVideoBtn" type="button" class="btn-primary-pill" style="margin-top:14px;">Generate Video</button>
+        <button id="generateVideoBtn" type="button" class="btn-primary-pill" style="margin-top:16px;">Generate Video</button>
 
         <div id="studioFeedback" class="studio-feedback" aria-live="polite"></div>
 
@@ -2031,7 +2031,6 @@
       }).toUpperCase();
     }
 
-    // ==================== ACCESSIBILITY: MODAL FOCUS TRAP & ESCAPE ====================
     let activeModalEl = null;
     let lastFocusedElement = null;
 
@@ -2184,7 +2183,6 @@
     }
     renderBenefitsLists();
 
-    // ==================== FIRST-TIME SIGN-UP TERMS GATE ====================
     function hasAcceptedTermsLocally(uid) {
       if (!uid) return false;
       return safeStorageGet(`kineo_v1_${uid}_profile_terms_accepted`) === "true";
@@ -2490,7 +2488,6 @@
       syncSubscriptionUI();
     }
 
-    // ==================== AUTHENTICATION & TURNSTILE ====================
     const loginScreenEl = document.getElementById("loginScreen");
     const authStatusMsg = document.getElementById("authStatusMsg");
     const emailAuthSubmitBtn = document.getElementById("emailAuthSubmitBtn");
@@ -2747,7 +2744,6 @@
       } catch (e) {}
     }
 
-    // ==================== TAB NAVIGATION ====================
     function switchTab(tabName) {
       const prevTab = activeHelpTab;
       const nextTab = ["home", "subscription", "create", "help", "profile"].includes(tabName) ? tabName : "home";
@@ -2779,7 +2775,6 @@
       iframe.classList.add("active");
     }
 
-    // ==================== SUBSCRIPTION & ACTIVATION ====================
     function syncSubscriptionUI() {
       const active = isSubscribed();
       renderBenefitsLists();
@@ -2893,7 +2888,6 @@
       setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 2000);
     }
 
-    // ==================== CREATE / STUDIO ====================
     const videoPromptInput = document.getElementById("videoPromptInput");
 
     function extractPureHtmlFromResponse(rawText) {
@@ -3241,7 +3235,6 @@
       }, 110);
     }
 
-    // ==================== HELP CHAT ====================
     const helpInputEl = document.getElementById("helpMessageInput");
     const helpSendBtn = document.getElementById("helpSendBtn");
     helpInputEl.addEventListener("input", () => helpSendBtn.classList.toggle("ready", helpInputEl.value.trim().length > 0));
@@ -3326,7 +3319,6 @@
       }, 5000);
     }
 
-    // ==================== PROFILE TAB ====================
     function getFirstCapitalLetterFromEmail(email) {
       if (!email || typeof email !== "string") return "K";
       const match = email.trim().match(/[A-Za-z]/);
@@ -3378,7 +3370,6 @@
       renderProfileData(); closeEditProfileView();
     }
 
-    // ==================== EVENT LISTENERS ====================
     document.getElementById("welcomeAuthTriggerBtn").addEventListener("click", () => openAuthFormInterface("signup"));
     document.getElementById("authBackBtn").addEventListener("click", backToWelcomeOverview);
     document.getElementById("modeSignUpTab").addEventListener("click", () => setAuthMode("signup"));
