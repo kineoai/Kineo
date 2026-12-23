@@ -1506,7 +1506,7 @@
           <circle cx="12" cy="12" r="9"></circle>
           <polyline points="12 7 12 12 15.5 14"></polyline>
         </svg>
-        <span>Offer ends in <span id="offerTimerDigits" class="timer-digits">23:59:59</span> (IST)</span>
+        <span>Offer ends in <span id="offerTimerDigits" class="timer-digits">23:59:59</span></span>
       </div>
 
       <div id="activePlanBanner" class="active-plan-banner">
@@ -1923,7 +1923,6 @@
     const AUDIO_PROXY_WORKER_URL = "https://autumn-mountain-0cd3.kineoofficial.workers.dev/";
     const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
     const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
-    const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000; // UTC+05:30
 
     const PREMIUM_BENEFITS = [
       { title: "Unlimited 1 Hour+ AI Videos", sub: "Create extended cartoon episodes", icon: '<polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>' },
@@ -1971,7 +1970,6 @@
     let globalTickerTimeout = null;
     let lastRefundWindowState = null;
 
-    // IST Clock Drift Protection (monotonic performance.now() anchor)
     const BOOT_PERF_NOW = typeof performance !== "undefined" ? performance.now() : 0;
     let serverSyncedUtcMs = Date.now();
 
@@ -2522,6 +2520,7 @@
         ? "Create your Kineo account with your email and a password to start making cartoon videos."
         : "Log in with your registered email and password to continue.";
       if (authPasswordLabel) authPasswordLabel.textContent = isSignUp ? "Create password" : "Enter your password";
+      authPasswordInput.placeholder = isSignUp ? "Create a password (min 8 chars)" : "Enter your password";
       emailAuthSubmitBtn.textContent = isSignUp ? "Sign up" : "Log in";
       authPasswordInput.setAttribute("autocomplete", isSignUp ? "new-password" : "current-password");
       document.getElementById("forgotPasswordRow").style.display = isSignUp ? "none" : "flex";
@@ -2538,7 +2537,7 @@
 
     async function handleEmailAuthSubmit(event) {
       event.preventDefault();
-      if (isProcessingAuth) return; // Strict Auth Lock (#4)
+      if (isProcessingAuth) return;
       setAuthMessage("");
 
       const email = authEmailInput.value.trim();
@@ -2756,11 +2755,11 @@
     function updateOfferCountdownDisplay() {
       const timerEl = document.getElementById("offerTimerDigits");
       if (!timerEl) return;
-      const nowIstMs = getNormalizedNowMs() + IST_OFFSET_MS;
+      const nowMs = getNormalizedNowMs();
       const anchor = normalizeAnchorMs(userCycleAnchorMs, getUserTimerAnchorMs(currentUser));
       userCycleAnchorMs = anchor;
-      const elapsedMs = Math.max(0, (nowIstMs - IST_OFFSET_MS) - anchor);
-      const totalCycleMs = 24 * 3600 * 1000;
+      const elapsedMs = Math.max(0, nowMs - anchor);
+      const totalCycleMs = TWENTY_FOUR_HOURS_MS;
       const remainingMs = totalCycleMs - (elapsedMs % totalCycleMs);
       const remainingSec = Math.max(0, Math.ceil(remainingMs / 1000) - 1);
       const hrs = String(Math.floor(remainingSec / 3600)).padStart(2, "0");
