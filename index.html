@@ -798,6 +798,28 @@
     }
     .studio-feedback.error { display: block; color: var(--danger-red); }
 
+    .audio-unavailable-notice {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #f59e0b;
+      background: #fffbeb;
+      color: #92400e;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .audio-unavailable-notice.visible { display: flex; }
+    .audio-unavailable-notice svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+    }
+
     .generation-progress-box {
       display: none;
       margin-top: 14px;
@@ -1678,6 +1700,13 @@
 
         <button id="generateVideoBtn" type="button" class="btn-primary-pill" style="margin-top:16px;">Generate Video</button>
 
+        <div id="audioErrorBox" class="audio-unavailable-notice" role="alert" aria-live="polite">
+          <svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+            <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+          </svg>
+          <span>Service temporarily unavailable. Please try again later.</span>
+        </div>
+
         <div id="studioFeedback" class="studio-feedback" aria-live="polite"></div>
 
         <div id="generationProgressBox" class="generation-progress-box">
@@ -1963,6 +1992,9 @@
     const ACTIVATION_KEY_SECRET = "2D0H0A8N";
     const TELEGRAM_CONFIRM_URL = "https://t.me/thekineo?text=I%20have%20purchased%20the%20subscription.%20Please%20activate%20my%20subscription.";
     const AUDIO_PROXY_WORKER_URL = "https://autumn-mountain-0cd3.kineoofficial.workers.dev/";
+    const AUDIO_ALLOWED_ORIGINS = ["https://kineo.live", "https://www.kineo.live", "https://keno.live", "https://www.keno.live"];
+    const AUDIO_REQUEST_TIMEOUT_MS = 12000;
+    const AUDIO_MAX_RETRIES = 1;
     const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
     const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -2105,11 +2137,6 @@
       btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
     });
 
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.getVoices();
-      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-    }
-
     function clearPendingHelpReplyTimer() {
       if (helpReplyTimer) { clearTimeout(helpReplyTimer); helpReplyTimer = null; }
       setHelpTypingState(false);
@@ -2120,9 +2147,6 @@
       if (generationInterval) { clearInterval(generationInterval); generationInterval = null; }
       isGeneratingVideo = false;
       clearPendingHelpReplyTimer();
-      if ("speechSynthesis" in window) {
-        try { window.speechSynthesis.cancel(); } catch (e) {}
-      }
     }
 
     function safeStorageGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
@@ -3000,6 +3024,7 @@
         document.getElementById("audioControlsPanel").style.display = "none";
       }
 
+      clearAudioUnavailableError();
       setStudioFeedback("", "");
       document.getElementById("generationProgressBox").classList.remove("active");
       syncStudioWorkflowUI();
@@ -3027,6 +3052,35 @@
       const el = document.getElementById("studioFeedback");
       if (type === "error" && msg) { el.textContent = msg; el.className = "studio-feedback error"; }
       else { el.textContent = ""; el.className = "studio-feedback"; }
+    }
+
+    function clearAudioUnavailableError() {
+      const errBox = document.getElementById("audioErrorBox");
+      if (errBox) errBox.classList.remove("visible");
+    }
+
+    function showAudioUnavailableError() {
+      const errBox = document.getElementById("audioErrorBox");
+      const progressBox = document.getElementById("generationProgressBox");
+      const progressFill = document.getElementById("progressFillBar");
+      const progressPctText = document.getElementById("progressPercentText");
+      const progressStatusLabel = document.getElementById("progressStatusLabel");
+      const progressSubNote = document.getElementById("progressSubNote");
+      if (generationInterval) { clearInterval(generationInterval); generationInterval = null; }
+      if (progressFill) progressFill.style.width = "0%";
+      if (progressPctText) progressPctText.textContent = "0%";
+      if (progressStatusLabel) progressStatusLabel.textContent = "";
+      if (progressSubNote) progressSubNote.textContent = "";
+      if (progressBox) progressBox.classList.remove("active");
+      setStudioFeedback("", "");
+      if (errBox) errBox.classList.add("visible");
+    }
+
+    function getAudioClientOrigin() {
+      if (AUDIO_ALLOWED_ORIGINS.includes(window.location.origin)) {
+        return window.location.origin;
+      }
+      return "https://kineo.live";
     }
 
     function slugifyPrompt(prompt) {
@@ -3131,41 +3185,35 @@
       return chunks;
     }
 
-    function speakWithBrowserVoice(text, gender, detected) {
-      if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return false;
-      try {
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = detected.code || "en-IN";
-        utterance.pitch = gender === "Female" ? 1.18 : 0.9;
-        utterance.rate = 1.0;
-        const voices = window.speechSynthesis.getVoices() || [];
-        const langPrefix = (detected.code || "en").split("-")[0].toLowerCase();
-        const matchingLang = voices.filter((v) => (v.lang || "").toLowerCase().startsWith(langPrefix));
-        const pool = matchingLang.length > 0 ? matchingLang : voices;
-        const hints = gender === "Female" ? ["female", "zira", "samantha", "priya", "lekha", "heera", "aditi", "google हिन्दी"] : ["male", "david", "rishi", "prabhat", "matthew", "alex"];
-        const chosen = pool.find((v) => hints.some((h) => (v.name || "").toLowerCase().includes(h))) || pool[0];
-        if (chosen) utterance.voice = chosen;
-        window.speechSynthesis.speak(utterance);
-        return true;
-      } catch (e) { return false; }
-    }
-
     async function fetchAudioChunksMerged(chunks, urlBuilder) {
       const blobs = [];
+      const clientOrigin = getAudioClientOrigin();
       for (const chunk of chunks) {
         const proxyUrl = AUDIO_PROXY_WORKER_URL + "?url=" + encodeURIComponent(urlBuilder(chunk));
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 12000);
-        try {
-          const res = await fetch(proxyUrl, { signal: controller.signal });
-          clearTimeout(timer);
-          if (!res.ok) return null;
-          const blob = await res.blob();
-          if (!blob || blob.size <= 512) return null;
-          if (!((blob.type || "").startsWith("audio") || blob.type === "application/octet-stream" || !blob.type)) return null;
-          blobs.push(blob);
-        } catch (e) { clearTimeout(timer); return null; }
+        let chunkBlob = null;
+        for (let attempt = 0; attempt <= AUDIO_MAX_RETRIES; attempt++) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), AUDIO_REQUEST_TIMEOUT_MS);
+          try {
+            const res = await fetch(proxyUrl, {
+              headers: { "X-Client-Origin": clientOrigin },
+              mode: "cors",
+              cache: "no-store",
+              signal: controller.signal
+            });
+            clearTimeout(timer);
+            if (!res.ok) continue;
+            const blob = await res.blob();
+            if (!blob || blob.size <= 512) continue;
+            if (!((blob.type || "").startsWith("audio") || blob.type === "application/octet-stream" || !blob.type)) continue;
+            chunkBlob = blob;
+            break;
+          } catch (e) {
+            clearTimeout(timer);
+          }
+        }
+        if (!chunkBlob) return null;
+        blobs.push(chunkBlob);
       }
       return blobs.length > 0 ? new Blob(blobs, { type: "audio/mpeg" }) : null;
     }
@@ -3189,6 +3237,7 @@
     function startAudioGeneration() {
       if (isGeneratingVideo) return;
       const promptText = videoPromptInput.value.trim();
+      clearAudioUnavailableError();
       setStudioFeedback("", "");
       if (promptText.length < 1) { setStudioFeedback("Please enter text or a story to generate AI voice.", "error"); return; }
       isGeneratingVideo = true;
@@ -3202,11 +3251,19 @@
       const progressSubNote = document.getElementById("progressSubNote");
 
       genBtn.disabled = true; genBtn.textContent = "Generating..."; progressBox.classList.add("active");
-      let percent = 0, isBackendReady = false, resolvedAudioBlob = null, audioFetchError = "";
+      let percent = 0, isBackendReady = false, resolvedAudioBlob = null, audioFailed = false;
 
       fetchRealSpeechAudioBlob(promptText, selectedAudioGender, detectedLang)
-        .then((blob) => { resolvedAudioBlob = blob; isBackendReady = true; })
-        .catch((err) => { audioFetchError = (err && err.message) ? err.message : "Could not download audio file."; speakWithBrowserVoice(promptText, selectedAudioGender, detectedLang); isBackendReady = true; });
+        .then((blob) => {
+          if (runId !== generationRunId) return;
+          resolvedAudioBlob = blob;
+          isBackendReady = true;
+        })
+        .catch(() => {
+          if (runId !== generationRunId) return;
+          audioFailed = true;
+          isBackendReady = true;
+        });
 
       generationInterval = setInterval(() => {
         if (runId !== generationRunId) { clearInterval(generationInterval); generationInterval = null; return; }
@@ -3220,16 +3277,15 @@
         if (percent >= 100 && isBackendReady) {
           clearInterval(generationInterval); generationInterval = null;
           isGeneratingVideo = false; genBtn.disabled = false; genBtn.textContent = "Generate Audio";
-          if (resolvedAudioBlob) {
+          if (resolvedAudioBlob && !audioFailed) {
             const audioFile = `kineo-voice-${selectedAudioGender.toLowerCase()}.mp3`;
             progressStatusLabel.textContent = `100% Complete (${selectedAudioGender})`;
             progressSubNote.textContent = `Downloading ${audioFile}`;
             triggerDirectFileDownload(resolvedAudioBlob, audioFile);
+            clearAudioUnavailableError();
             setStudioFeedback("", "");
           } else {
-            progressStatusLabel.textContent = `Spoken via Browser Voice (${selectedAudioGender})`;
-            progressSubNote.textContent = "Worker audio unavailable; browser speech played instead.";
-            setStudioFeedback(audioFetchError || "Could not download MP3 file from proxy worker.", "error");
+            showAudioUnavailableError();
           }
         }
       }, 110);
