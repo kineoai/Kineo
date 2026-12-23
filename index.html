@@ -105,6 +105,11 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    :focus-visible {
+      outline: 2px solid var(--accent-indigo);
+      outline-offset: 2px;
+    }
+
     .login-screen {
       width: 100%;
       min-height: 100dvh;
@@ -205,7 +210,7 @@
       justify-content: center;
       gap: 10px;
       box-shadow: var(--shadow-card);
-      transition: all 0.15s ease;
+      transition: background-color 0.15s ease;
     }
 
     .welcome-entry-trigger-btn:hover { background: var(--bg-subtle); }
@@ -280,10 +285,9 @@
       font-size: 15px;
       font-weight: 500;
       color: var(--text-primary);
-      outline: none;
     }
 
-    .auth-input:focus { background: #ffffff; }
+    .auth-input:focus { background: #ffffff; border-color: var(--accent-indigo); outline: none; }
 
     .auth-password-wrap { position: relative; display: flex; align-items: center; }
     .auth-password-wrap .auth-input { padding-right: 54px; }
@@ -695,15 +699,12 @@
       padding: 14px 16px;
       font-family: inherit;
       font-size: 15px;
-      outline: none;
     }
 
     .prompt-textarea::-webkit-resizer { display: none; }
 
     .prompt-textarea.html-paste-mode {
       min-height: 210px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-light);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
       font-size: 13px;
       line-height: 1.5;
@@ -712,7 +713,7 @@
       tab-size: 2;
     }
 
-    .prompt-textarea:focus { background: #ffffff; border-color: var(--border-light); }
+    .prompt-textarea:focus { background: #ffffff; border-color: var(--accent-indigo); outline: none; }
     .section-mini-label { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); margin: 14px 0 8px; display: block; }
 
     .ratio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
@@ -731,7 +732,11 @@
       text-align: left;
     }
 
-    .ratio-btn.active, .quality-btn.active { background: #f2f4f7; }
+    .ratio-btn.active, .quality-btn.active, .audio-option-btn.active {
+      background: #f2f4f7;
+      border-color: var(--accent-black);
+    }
+
     .ratio-box-inner { border: 1.5px solid var(--text-primary); border-radius: 3px; display: block; }
     .ratio-text-main { font-size: 13px; font-weight: 700; }
     .ratio-text-sub { font-size: 11px; color: var(--text-secondary); }
@@ -759,7 +764,6 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 9px;
-      margin-bottom: 0;
     }
 
     .audio-option-btn {
@@ -774,8 +778,6 @@
       cursor: pointer;
       text-align: center;
     }
-
-    .audio-option-btn.active { background: #f2f4f7; }
 
     .studio-feedback {
       display: none;
@@ -834,7 +836,6 @@
 
     .help-title-row { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 800; line-height: 1.25; }
     .help-status-row { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--success-green); line-height: 1.25; }
-    .help-status-row.typing { color: var(--success-green); }
 
     .chat-messages-area {
       flex: 1 1 auto;
@@ -882,8 +883,9 @@
       padding: 0 18px;
       font-family: inherit;
       font-size: 14.5px;
-      outline: none;
     }
+
+    .help-input-field:focus { background: #ffffff; border-color: var(--accent-indigo); outline: none; }
 
     .help-send-btn {
       width: 44px;
@@ -933,18 +935,23 @@
     .edit-card { padding: 18px; }
 
     .profile-detail-row {
+      width: 100%;
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--border-light);
       padding: 15px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      border-bottom: 1px solid var(--border-light);
+      text-align: left;
+      font-family: inherit;
       cursor: pointer;
     }
 
     .profile-detail-row:last-child { border-bottom: none; }
     .detail-label { font-size: 12.5px; color: var(--text-secondary); margin-bottom: 3px; }
-    .detail-value { font-size: 15px; font-weight: 700; word-break: break-word; }
+    .detail-value { font-size: 15px; font-weight: 700; color: var(--text-primary); word-break: break-word; }
 
     .logout-action-btn {
       margin: 18px auto 26px;
@@ -1132,9 +1139,9 @@
       font-family: inherit;
       font-size: 14.5px;
       resize: none;
-      outline: none;
     }
 
+    .bio-textarea:focus { border-color: var(--accent-indigo); outline: none; }
     .bio-textarea::-webkit-resizer { display: none; }
 
     .bottom-nav {
@@ -1142,13 +1149,10 @@
       left: 0;
       right: 0;
       bottom: 0;
-      min-height: var(--nav-height);
       height: calc(var(--nav-height) + var(--safe-bottom));
       padding-bottom: var(--safe-bottom);
       background: #ffffff;
       border-top: 1px solid var(--border-light);
-      border-bottom: none;
-      outline: none;
       display: flex;
       align-items: center;
       justify-content: space-around;
@@ -1160,7 +1164,6 @@
       height: var(--nav-height);
       background: none;
       border: none;
-      outline: none;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1184,7 +1187,6 @@
       background: var(--bg-muted);
       color: var(--text-primary);
       border: none;
-      outline: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1256,9 +1258,9 @@
       font-size: 15px;
       font-weight: 600;
       margin-bottom: 10px;
-      outline: none;
     }
 
+    .key-input:focus { border-color: var(--accent-indigo); outline: none; }
     .key-input.shake { border-color: var(--danger-red); animation: keyShake 0.28s ease; }
 
     @keyframes keyShake {
@@ -1307,7 +1309,7 @@
         Kineo is a text-to-cartoon video, AI image generator, and voice creation tool capable of generating videos up to 1 Hour+ in up to 8K Ultra quality with full commercial use.
       </p>
 
-      <button id="welcomeAuthTriggerBtn" type="button" class="welcome-entry-trigger-btn" onclick="openAuthFormInterface('signup')">
+      <button id="welcomeAuthTriggerBtn" type="button" class="welcome-entry-trigger-btn">
         <span>Tap here to Sign Up or Log In</span>
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -1315,8 +1317,8 @@
         </svg>
       </button>
 
-      <form id="emailAuthForm" class="auth-form-card" style="display:none;" onsubmit="handleEmailAuthSubmit(event)">
-        <button type="button" class="auth-back-link" onclick="backToWelcomeOverview()">
+      <form id="emailAuthForm" class="auth-form-card" style="display:none;">
+        <button id="authBackBtn" type="button" class="auth-back-link">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="19" y1="12" x2="5" y2="12"></line>
             <polyline points="12 19 5 12 12 5"></polyline>
@@ -1325,25 +1327,25 @@
         </button>
 
         <div class="auth-mode-tabs" role="tablist">
-          <button id="modeSignUpTab" type="button" class="auth-mode-tab active" onclick="setAuthMode('signup')">Sign up</button>
-          <button id="modeSignInTab" type="button" class="auth-mode-tab" onclick="setAuthMode('signin')">Log in</button>
+          <button id="modeSignUpTab" type="button" class="auth-mode-tab active" role="tab" aria-selected="true">Sign up</button>
+          <button id="modeSignInTab" type="button" class="auth-mode-tab" role="tab" aria-selected="false">Log in</button>
         </div>
 
         <div class="auth-field-group">
           <label for="authEmailInput" class="auth-field-label">Email Address</label>
-          <input id="authEmailInput" type="email" class="auth-input" placeholder="Enter address" autocomplete="email" required />
+          <input id="authEmailInput" type="email" class="auth-input" placeholder="Enter your email address" autocomplete="email" required />
         </div>
 
         <div class="auth-field-group">
           <label for="authPasswordInput" id="authPasswordLabel" class="auth-field-label">Create password</label>
           <div class="auth-password-wrap">
-            <input id="authPasswordInput" type="password" class="auth-input" placeholder="Create password" minlength="8" autocomplete="new-password" required />
-            <button type="button" class="toggle-pw-btn" onclick="togglePasswordVisibility()">Show</button>
+            <input id="authPasswordInput" type="password" class="auth-input" placeholder="Create a password (min 8 chars)" minlength="8" autocomplete="new-password" required />
+            <button id="togglePwBtn" type="button" class="toggle-pw-btn" aria-label="Show password">Show</button>
           </div>
         </div>
 
         <div id="forgotPasswordRow" class="auth-forgot-row" style="display:none;">
-          <button type="button" class="auth-forgot-btn" onclick="handlePasswordReset()">Forgot password?</button>
+          <button id="forgotPasswordBtn" type="button" class="auth-forgot-btn">Forgot password?</button>
         </div>
 
         <div id="turnstileSignupWrap" class="turnstile-signup-wrap">
@@ -1429,18 +1431,18 @@
         </div>
 
         <label class="kineo-terms-check" for="signupTermsCheckbox">
-          <input id="signupTermsCheckbox" type="checkbox" onchange="updateSignupAcceptBtnState()" />
-          <span>I accept all terms and conditions</span>
+          <input id="signupTermsCheckbox" type="checkbox" />
+          <span>I accept all Terms and Conditions</span>
         </label>
 
-        <button id="signupAcceptTermsBtn" type="button" class="kineo-terms-accept-btn" onclick="acceptSignupTermsGate()">
-          I accept all terms and conditions
+        <button id="signupAcceptTermsBtn" type="button" class="kineo-terms-accept-btn">
+          Accept &amp; Continue
         </button>
 
-        <div id="signupTermsGateError" class="kineo-terms-error"></div>
+        <div id="signupTermsGateError" class="kineo-terms-error" aria-live="polite"></div>
       </div>
 
-      <div id="authStatusMsg" class="auth-status-msg"></div>
+      <div id="authStatusMsg" class="auth-status-msg" aria-live="polite"></div>
     </div>
   </section>
 
@@ -1464,14 +1466,14 @@
       <h2 class="home-intro-heading">New to Kineo? Watch the tutorial video below to get started.</h2>
 
       <div class="video-showcase-card" id="homeVideoCard">
-        <div class="video-poster-layer" id="videoPosterLayer" onclick="playTutorialVideo()">
+        <div class="video-poster-layer" id="videoPosterLayer">
           <img
+            id="videoPosterImg"
             src="https://img.youtube.com/vi/IU2V7rVs0ig/maxresdefault.jpg"
-            onerror="this.onerror=null; this.src='https://img.youtube.com/vi/IU2V7rVs0ig/hqdefault.jpg';"
             alt="Kineo Tutorial Video Thumbnail"
             class="video-poster-img"
           />
-          <button type="button" class="yt-center-play-btn" aria-label="Play YouTube Tutorial Video">
+          <button id="ytCenterPlayBtn" type="button" class="yt-center-play-btn" aria-label="Play YouTube Tutorial Video">
             <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true">
               <path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" fill="#FF0000"/>
               <path d="M 45,24 27,14 27,34" fill="#FFFFFF"/>
@@ -1494,7 +1496,7 @@
       <div id="homeBenefitsContainer" class="benefits-list"></div>
 
       <div id="homeUpgradeBtnWrap" class="upgrade-pro-wrap">
-        <button type="button" class="btn-primary-pill" onclick="switchTab('subscription')">Upgrade to Pro</button>
+        <button id="homeUpgradeBtn" type="button" class="btn-primary-pill">Upgrade to Pro</button>
       </div>
     </main>
 
@@ -1504,7 +1506,7 @@
           <circle cx="12" cy="12" r="9"></circle>
           <polyline points="12 7 12 12 15.5 14"></polyline>
         </svg>
-        <span>Offer ends in <span id="offerTimerDigits" class="timer-digits">23:59:59</span></span>
+        <span>Offer ends in <span id="offerTimerDigits" class="timer-digits">23:59:59</span> (IST)</span>
       </div>
 
       <div id="activePlanBanner" class="active-plan-banner">
@@ -1513,11 +1515,11 @@
           <span class="live-dot-status"><span class="live-dot"></span> Plan Active</span>
         </div>
         <div style="font-size:18px;font-weight:800;">Kineo Pro is active</div>
-        <div style="font-size:13.5px;color:var(--text-secondary);margin-top:2px;">Lifetime access to all cartoon video, AI image &amp; AI tools is unlocked.</div>
+        <div style="font-size:13.5px;color:var(--text-secondary);margin-top:2px;">Lifetime access to all cartoon video, AI image, and voice tools is unlocked.</div>
       </div>
 
       <h2 id="subSectionHeading" class="sub-hero-title">Become a Lifetime Member</h2>
-      <p id="subSectionSubheading" class="sub-hero-sub">Everything included in Kineo Lifetime Subscription:</p>
+      <p id="subSectionSubheading" class="sub-hero-sub">Everything included in the Kineo Lifetime Subscription:</p>
 
       <div id="subBenefitsContainer" class="benefits-list"></div>
 
@@ -1527,9 +1529,9 @@
           <span class="price-strike">₹10,000</span>
           <span class="price-current">₹100</span>
         </div>
-        <button type="button" class="btn-primary-pill" onclick="openPaymentModal()">Get Lifetime Access</button>
+        <button id="openPaymentModalBtn" type="button" class="btn-primary-pill">Get Lifetime Access</button>
         <div>
-          <button type="button" class="activation-link-btn" onclick="openActivationModal()">
+          <button id="openActivationModalBtn" type="button" class="activation-link-btn">
             <span>Have an Activation Key?</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -1550,9 +1552,9 @@
 
       <div class="studio-mode-switch-wrap">
         <div class="studio-mode-switch" role="tablist" aria-label="Studio Mode">
-          <button id="modeVideoBtn" type="button" class="studio-mode-btn active" onclick="setStudioMode('video')">Video</button>
-          <button id="modeImagesBtn" type="button" class="studio-mode-btn" onclick="setStudioMode('images')">Image</button>
-          <button id="modeAudioBtn" type="button" class="studio-mode-btn" onclick="setStudioMode('audio')">Audio</button>
+          <button id="modeVideoBtn" type="button" class="studio-mode-btn active" role="tab" aria-selected="true" data-mode="video">Video</button>
+          <button id="modeImagesBtn" type="button" class="studio-mode-btn" role="tab" aria-selected="false" data-mode="images">Image</button>
+          <button id="modeAudioBtn" type="button" class="studio-mode-btn" role="tab" aria-selected="false" data-mode="audio">Audio</button>
         </div>
       </div>
 
@@ -1560,33 +1562,33 @@
       <p id="studioSub" class="studio-sub">Describe the cartoon video you want to create below.</p>
 
       <div class="studio-composer-card">
-        <textarea id="videoPromptInput" class="prompt-textarea" placeholder="Write your prompt here..."></textarea>
+        <textarea id="videoPromptInput" class="prompt-textarea" placeholder="Write your prompt here..." aria-label="Studio Prompt"></textarea>
 
         <div id="videoControlsPanel">
           <span class="section-mini-label">Select Aspect Ratio</span>
           <div class="ratio-grid" id="aspectRatioGrid">
-            <button type="button" class="ratio-btn active" data-ratio="16:9" onclick="selectRatio('16:9', this)">
+            <button type="button" class="ratio-btn active" data-ratio="16:9">
               <span class="ratio-box-inner" style="width:22px;height:13px;"></span>
               <span>
                 <div class="ratio-text-main">16:9</div>
                 <div class="ratio-text-sub">Landscape</div>
               </span>
             </button>
-            <button type="button" class="ratio-btn" data-ratio="9:16" onclick="selectRatio('9:16', this)">
+            <button type="button" class="ratio-btn" data-ratio="9:16">
               <span class="ratio-box-inner" style="width:13px;height:22px;"></span>
               <span>
                 <div class="ratio-text-main">9:16</div>
                 <div class="ratio-text-sub">Reels / Shorts</div>
               </span>
             </button>
-            <button type="button" class="ratio-btn" data-ratio="1:1" onclick="selectRatio('1:1', this)">
+            <button type="button" class="ratio-btn" data-ratio="1:1">
               <span class="ratio-box-inner" style="width:17px;height:17px;"></span>
               <span>
                 <div class="ratio-text-main">1:1</div>
                 <div class="ratio-text-sub">Square</div>
               </span>
             </button>
-            <button type="button" class="ratio-btn" data-ratio="4:5" onclick="selectRatio('4:5', this)">
+            <button type="button" class="ratio-btn" data-ratio="4:5">
               <span class="ratio-box-inner" style="width:15px;height:19px;"></span>
               <span>
                 <div class="ratio-text-main">4:5</div>
@@ -1598,27 +1600,27 @@
           <div id="videoQualitySection">
             <span class="section-mini-label">Select Video Quality</span>
             <div class="quality-grid" id="videoQualityGrid">
-              <button type="button" class="quality-btn" data-quality="480p" onclick="selectQuality('480p', this)">
+              <button type="button" class="quality-btn" data-quality="480p">
                 <span class="quality-btn-main">480p</span>
                 <span class="quality-btn-sub">SD</span>
               </button>
-              <button type="button" class="quality-btn" data-quality="720p" onclick="selectQuality('720p', this)">
+              <button type="button" class="quality-btn" data-quality="720p">
                 <span class="quality-btn-main">720p</span>
                 <span class="quality-btn-sub">HD</span>
               </button>
-              <button type="button" class="quality-btn active" data-quality="1080p" onclick="selectQuality('1080p', this)">
+              <button type="button" class="quality-btn active" data-quality="1080p">
                 <span class="quality-btn-main">1080p</span>
                 <span class="quality-btn-sub">Full HD</span>
               </button>
-              <button type="button" class="quality-btn" data-quality="1440p" onclick="selectQuality('1440p', this)">
+              <button type="button" class="quality-btn" data-quality="1440p">
                 <span class="quality-btn-main">1440p</span>
                 <span class="quality-btn-sub">2K QHD</span>
               </button>
-              <button type="button" class="quality-btn" data-quality="4K" onclick="selectQuality('4K', this)">
+              <button type="button" class="quality-btn" data-quality="4K">
                 <span class="quality-btn-main">4K</span>
                 <span class="quality-btn-sub">Ultra HD</span>
               </button>
-              <button type="button" class="quality-btn" data-quality="8K" onclick="selectQuality('8K', this)">
+              <button type="button" class="quality-btn" data-quality="8K">
                 <span class="quality-btn-main">8K</span>
                 <span class="quality-btn-sub">Master</span>
               </button>
@@ -1629,14 +1631,14 @@
         <div id="audioControlsPanel" style="display:none;">
           <span class="section-mini-label">Select Voice Gender</span>
           <div class="audio-options-grid" id="audioGenderGrid">
-            <button type="button" class="audio-option-btn active" data-gender="Male" onclick="selectAudioGender('Male', this)">Male</button>
-            <button type="button" class="audio-option-btn" data-gender="Female" onclick="selectAudioGender('Female', this)">Female</button>
+            <button type="button" class="audio-option-btn active" data-gender="Male">Male</button>
+            <button type="button" class="audio-option-btn" data-gender="Female">Female</button>
           </div>
         </div>
 
-        <button id="generateVideoBtn" type="button" class="btn-primary-pill" style="margin-top:14px;" onclick="handlePrimaryStudioAction()">Generate Video</button>
+        <button id="generateVideoBtn" type="button" class="btn-primary-pill" style="margin-top:14px;">Generate Video</button>
 
-        <div id="studioFeedback" class="studio-feedback"></div>
+        <div id="studioFeedback" class="studio-feedback" aria-live="polite"></div>
 
         <div id="generationProgressBox" class="generation-progress-box">
           <div class="progress-top-row">
@@ -1681,12 +1683,12 @@
         </div>
       </div>
 
-      <div id="chatMessagesArea" class="chat-messages-area"></div>
+      <div id="chatMessagesArea" class="chat-messages-area" aria-live="polite"></div>
 
-      <form id="helpChatForm" class="help-input-bar" onsubmit="handleHelpMessageSubmit(event)">
-        <input id="helpMessageInput" type="text" class="help-input-field" placeholder="Type a message..." autocomplete="off" />
+      <form id="helpChatForm" class="help-input-bar">
+        <input id="helpMessageInput" type="text" class="help-input-field" placeholder="Type a message..." autocomplete="off" aria-label="Chat message" />
         <button id="helpSendBtn" type="submit" class="help-send-btn" aria-label="Send message">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
           </svg>
         </button>
@@ -1704,41 +1706,41 @@
         </div>
 
         <div class="profile-details-card">
-          <div class="profile-detail-row" onclick="openEditProfileView()">
+          <button type="button" class="profile-detail-row" data-action="edit-profile">
             <div>
               <div class="detail-label">Email</div>
               <div id="profileCardEmail" class="detail-value">user@gmail.com</div>
             </div>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
 
-          <div class="profile-detail-row" onclick="openEditProfileView()">
+          <button type="button" class="profile-detail-row" data-action="edit-profile">
             <div>
               <div class="detail-label">Gender</div>
               <div id="profileCardGender" class="detail-value">Prefer not to say</div>
             </div>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
 
-          <div class="profile-detail-row" onclick="openEditProfileView()">
+          <button type="button" class="profile-detail-row" data-action="edit-profile">
             <div>
               <div class="detail-label">Bio</div>
               <div id="profileCardBio" class="detail-value">Welcome to Kineo</div>
             </div>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
         </div>
 
-        <button type="button" class="btn-primary-pill" onclick="openEditProfileView()">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+        <button id="openEditProfileBtn" type="button" class="btn-primary-pill">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
             <path d="M12 20h9"></path>
             <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
           </svg>
           <span>Edit Profile</span>
         </button>
 
-        <button type="button" class="logout-action-btn" onclick="logoutCurrentUser()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <button id="logoutBtn" type="button" class="logout-action-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
             <polyline points="16 17 21 12 16 7"></polyline>
             <line x1="21" y1="12" x2="9" y2="12"></line>
@@ -1749,8 +1751,8 @@
 
       <div id="editProfileView" class="edit-profile-view">
         <div class="edit-top-bar">
-          <button type="button" class="back-circle-btn" onclick="closeEditProfileView()" aria-label="Back">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <button id="closeEditProfileBackBtn" type="button" class="back-circle-btn" aria-label="Back to Profile">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <line x1="19" y1="12" x2="5" y2="12"></line>
               <polyline points="12 19 5 12 12 5"></polyline>
             </svg>
@@ -1765,7 +1767,7 @@
           <span class="section-mini-label" style="margin-top:0;">Email</span>
           <div class="locked-email-box">
             <span id="editLockedEmail">user@gmail.com</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
               <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
             </svg>
@@ -1773,52 +1775,52 @@
 
           <span class="section-mini-label" style="margin-top:0;">Gender</span>
           <div class="gender-pills-row" id="genderPillsContainer">
-            <button type="button" class="gender-pill" data-gender="Male" onclick="selectGenderPill('Male')">Male</button>
-            <button type="button" class="gender-pill" data-gender="Female" onclick="selectGenderPill('Female')">Female</button>
-            <button type="button" class="gender-pill selected" data-gender="Prefer not to say" onclick="selectGenderPill('Prefer not to say')">Prefer not to say</button>
+            <button type="button" class="gender-pill" data-gender="Male">Male</button>
+            <button type="button" class="gender-pill" data-gender="Female">Female</button>
+            <button type="button" class="gender-pill selected" data-gender="Prefer not to say">Prefer not to say</button>
           </div>
 
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
             <span class="section-mini-label" style="margin:0;">Bio</span>
             <span id="bioCharCounter" style="font-size:12.5px;color:var(--text-tertiary);">16 / 300</span>
           </div>
-          <textarea id="editBioTextarea" class="bio-textarea" maxlength="300" oninput="updateBioCounter()">Welcome to Kineo</textarea>
+          <textarea id="editBioTextarea" class="bio-textarea" maxlength="300" aria-label="Bio">Welcome to Kineo</textarea>
         </div>
 
         <div class="modal-actions-stack">
-          <button type="button" class="btn-primary-pill" onclick="saveProfileEdits()">Save Changes</button>
-          <button type="button" class="btn-secondary-pill" onclick="closeEditProfileView()">Cancel</button>
+          <button id="saveProfileBtn" type="button" class="btn-primary-pill">Save Changes</button>
+          <button id="cancelEditProfileBtn" type="button" class="btn-secondary-pill">Cancel</button>
         </div>
       </div>
     </section>
 
     <nav class="bottom-nav" aria-label="Primary Navigation">
-      <button type="button" class="nav-item active" data-tab="home" onclick="switchTab('home')">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6h-4v6H6v-9H3l9-8z"/></svg>
+      <button type="button" class="nav-item active" data-tab="home">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l9 8h-3v9h-4v-6h-4v6H6v-9H3l9-8z"/></svg>
         <span>Home</span>
       </button>
 
-      <button type="button" class="nav-item" data-tab="subscription" onclick="switchTab('subscription')">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+      <button type="button" class="nav-item" data-tab="subscription">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
         <span>Subscription</span>
       </button>
 
       <div class="nav-plus-slot">
-        <button id="navCreateBtn" type="button" class="nav-plus-btn" data-tab="create" onclick="switchTab('create')" aria-label="Create">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <button id="navCreateBtn" type="button" class="nav-plus-btn" data-tab="create" aria-label="Create">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
             <line x1="12" y1="5" x2="12" y2="19"></line>
             <line x1="5" y1="12" x2="19" y2="12"></line>
           </svg>
         </button>
       </div>
 
-      <button type="button" class="nav-item" data-tab="help" onclick="switchTab('help')">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+      <button type="button" class="nav-item" data-tab="help">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
         <span>Help</span>
       </button>
 
-      <button type="button" class="nav-item" data-tab="profile" onclick="switchTab('profile')">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <button type="button" class="nav-item" data-tab="profile">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
           <circle cx="12" cy="7" r="4"></circle>
         </svg>
@@ -1827,21 +1829,21 @@
     </nav>
   </div>
 
-  <!-- MODALS -->
+  <!-- ==================== MODALS ==================== -->
   <div id="paymentModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
     <div class="modal-card">
       <div class="modal-header">
         <h3 id="paymentModalTitle" class="modal-title">Lifetime Plan — ₹100</h3>
-        <button type="button" class="modal-close-btn" onclick="closeModal('paymentModal')" aria-label="Close">×</button>
+        <button type="button" class="modal-close-btn" data-close-modal="paymentModal" aria-label="Close">×</button>
       </div>
       <div class="qr-preview-box">
         <img src="https://kineo.live/qr.png" alt="Kineo Payment QR Code" class="qr-preview-img" />
         <p class="qr-instruction-note">
-          Take a screenshot of this QR code, pay via PhonePe, Paytm, GPay, or any UPI app, and tap Confirm Payment to activate your subscription.
+          Scan this QR code using PhonePe, Paytm, GPay, or any UPI app (or take a screenshot to upload), then tap <strong>Confirm Payment</strong> to activate your subscription.
         </p>
       </div>
       <div class="modal-actions-stack">
-        <button type="button" class="btn-primary-pill" onclick="confirmPaymentAndRedirectTelegram()">Confirm Payment</button>
+        <button id="confirmPaymentBtn" type="button" class="btn-primary-pill">Confirm Payment</button>
       </div>
     </div>
   </div>
@@ -1850,7 +1852,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <h3 id="activationModalTitle" class="modal-title">Enter Activation Key</h3>
-        <button type="button" class="modal-close-btn" onclick="closeModal('activationModal')" aria-label="Close">×</button>
+        <button type="button" class="modal-close-btn" data-close-modal="activationModal" aria-label="Close">×</button>
       </div>
       <div id="activationFormState">
         <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:12px;">
@@ -1862,19 +1864,18 @@
           class="key-input"
           placeholder="Enter activation key"
           autocomplete="off"
-          oninput="clearActivationErrorState()"
-          onkeydown="if (event.key === 'Enter') { event.preventDefault(); submitActivationKey(); }"
+          aria-label="Activation Key"
         />
-        <div id="activationErrorMsg" style="font-size:13px;font-weight:600;color:var(--danger-red);min-height:18px;margin-bottom:8px;"></div>
-        <button id="activateKeySubmitBtn" type="button" class="btn-primary-pill" onclick="submitActivationKey()">Activate Subscription</button>
+        <div id="activationErrorMsg" style="font-size:13px;font-weight:600;color:var(--danger-red);min-height:18px;margin-bottom:8px;" aria-live="polite"></div>
+        <button id="activateKeySubmitBtn" type="button" class="btn-primary-pill">Activate Subscription</button>
       </div>
       <div id="activationSuccessPanel" class="activation-success-panel">
         <div class="success-check-circle">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="20 6 9 17 4 12"></polyline>
           </svg>
         </div>
-        <div style="font-size:18px;font-weight:800;margin-bottom:4px;">Payment Done</div>
+        <div style="font-size:18px;font-weight:800;margin-bottom:4px;">Payment Verified</div>
         <div style="font-size:13.5px;font-weight:600;color:var(--success-green);">
           Kineo Pro lifetime access is now active.
         </div>
@@ -1885,15 +1886,15 @@
   <div id="subRequiredModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="subRequiredTitle">
     <div class="modal-card" style="text-align:center;">
       <div class="modal-header" style="justify-content:flex-end;margin-bottom:4px;">
-        <button type="button" class="modal-close-btn" onclick="closeModal('subRequiredModal')" aria-label="Close">×</button>
+        <button type="button" class="modal-close-btn" data-close-modal="subRequiredModal" aria-label="Close">×</button>
       </div>
       <h3 id="subRequiredTitle" class="modal-title" style="margin-bottom:8px;">Subscription Required</h3>
       <p style="font-size:14px;color:var(--text-secondary);margin-bottom:18px;">
-        Please activate the Kineo Lifetime Subscription to generate content without limits, unlock AI voice generation, and use chat support.
+        Please activate the Kineo Lifetime Subscription to generate content without limits, unlock AI voice generation, and use live chat support.
       </p>
       <div class="modal-actions-stack">
-        <button type="button" class="btn-primary-pill" onclick="closeModal('subRequiredModal'); switchTab('subscription');">Go to Subscription</button>
-        <button type="button" class="btn-secondary-pill" onclick="closeModal('subRequiredModal')">Later</button>
+        <button id="goToSubBtn" type="button" class="btn-primary-pill">Go to Subscription</button>
+        <button type="button" class="btn-secondary-pill" data-close-modal="subRequiredModal">Maybe Later</button>
       </div>
     </div>
   </div>
@@ -1922,6 +1923,7 @@
     const AUDIO_PROXY_WORKER_URL = "https://autumn-mountain-0cd3.kineoofficial.workers.dev/";
     const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
     const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+    const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000; // UTC+05:30
 
     const PREMIUM_BENEFITS = [
       { title: "Unlimited 1 Hour+ AI Videos", sub: "Create extended cartoon episodes", icon: '<polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>' },
@@ -1943,6 +1945,7 @@
     let currentUser = null;
     let pendingSignupUser = null;
     let pendingSignupUid = null;
+    let isProcessingAuth = false;
     let isAcceptingTerms = false;
     let authMode = "signup";
     let turnstileToken = "";
@@ -1965,10 +1968,99 @@
     let globalTickerTimeout = null;
     let lastRefundWindowState = null;
 
+    // IST Clock Drift Protection (monotonic performance.now() anchor)
+    const BOOT_PERF_NOW = typeof performance !== "undefined" ? performance.now() : 0;
+    let serverSyncedUtcMs = Date.now();
+
+    function getNormalizedNowMs() {
+      if (typeof performance !== "undefined") {
+        return serverSyncedUtcMs + (performance.now() - BOOT_PERF_NOW);
+      }
+      return Date.now();
+    }
+
+    function getFormattedIndianTime(dateObj = new Date(getNormalizedNowMs())) {
+      return dateObj.toLocaleTimeString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+      }).toUpperCase();
+    }
+
+    // ==================== ACCESSIBILITY: MODAL FOCUS TRAP & ESCAPE ====================
+    let activeModalEl = null;
+    let lastFocusedElement = null;
+
+    function getFocusableElements(container) {
+      return Array.from(
+        container.querySelectorAll(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => el.offsetParent !== null);
+    }
+
+    function openModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (!el) return;
+      lastFocusedElement = document.activeElement;
+      activeModalEl = el;
+      el.classList.add("open");
+      const focusables = getFocusableElements(el);
+      if (focusables.length > 0) {
+        setTimeout(() => focusables[0].focus(), 30);
+      }
+    }
+
+    function closeModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (el) el.classList.remove("open");
+      if (modalId === "activationModal") {
+        isActivatingKey = false;
+        const inputEl = document.getElementById("activationKeyInput");
+        const btnEl = document.getElementById("activateKeySubmitBtn");
+        if (inputEl) inputEl.disabled = false;
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = "Activate Subscription"; }
+      }
+      if (activeModalEl === el) {
+        activeModalEl = null;
+        if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+          lastFocusedElement.focus();
+          lastFocusedElement = null;
+        }
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (!activeModalEl || !activeModalEl.classList.contains("open")) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeModal(activeModalEl.id);
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusables = getFocusableElements(activeModalEl);
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
     document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
       backdrop.addEventListener("click", (e) => {
         if (e.target === backdrop) closeModal(backdrop.id);
       });
+    });
+
+    document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
     });
 
     if ("speechSynthesis" in window) {
@@ -1996,9 +2088,9 @@
       return `kineo_v1_${uid}_${base}`;
     }
 
-    function normalizeAnchorMs(rawMs, fallbackMs = Date.now()) {
+    function normalizeAnchorMs(rawMs, fallbackMs = getNormalizedNowMs()) {
       const parsed = Number(rawMs);
-      const now = Date.now();
+      const now = getNormalizedNowMs();
       if (!Number.isFinite(parsed) || parsed <= 0) return fallbackMs;
       if (parsed > now + 60000) return now;
       return parsed;
@@ -2016,7 +2108,7 @@
       if (!isSubscribed()) return true;
       const activatedAtMs = getSubscriptionActivatedAtMs();
       if (!activatedAtMs) return true;
-      return (Date.now() - activatedAtMs) < SEVEN_DAYS_MS;
+      return (getNormalizedNowMs() - activatedAtMs) < SEVEN_DAYS_MS;
     }
 
     function renderBenefitsLists() {
@@ -2035,7 +2127,6 @@
       lastRefundWindowState = refundActive;
 
       const baseList = PREMIUM_BENEFITS.map((b) => ({ ...b, centered: false }));
-
       const homeList = baseList.map((b, i, arr) => i === arr.length - 1 ? { ...b, centered: true } : b);
       document.getElementById("homeBenefitsContainer").innerHTML = homeList.map(makeCard).join("");
 
@@ -2081,7 +2172,7 @@
       welcomeAuthTriggerBtn.style.display = "none";
       loginScreenEl.classList.add("auth-form-active");
       document.getElementById("authMainHeading").textContent = "Accept Terms & Conditions";
-      document.getElementById("authMainSubtitle").textContent = "Please accept our Terms & Conditions to complete your sign up.";
+      document.getElementById("authMainSubtitle").textContent = "Please accept our Terms & Conditions to complete your sign-up.";
       setAuthMessage("");
 
       const gateEl = document.getElementById("signupTermsGate");
@@ -2110,7 +2201,7 @@
       const errEl = document.getElementById("signupTermsGateError");
 
       if (!checkboxEl || !checkboxEl.checked) {
-        if (errEl) errEl.textContent = "Please tick the checkbox first to accept all terms and conditions.";
+        if (errEl) errEl.textContent = "Please tick the checkbox first to accept all Terms and Conditions.";
         return;
       }
 
@@ -2149,7 +2240,6 @@
       }
     }
 
-    // Local Storage subscription state stays mandatory
     function isSubscribed() {
       if (!currentUser || !currentUser.uid) return false;
       if (safeStorageGet(userScopedKey("pro_active")) === "true") return true;
@@ -2159,7 +2249,7 @@
 
     function setSubscribedActive() {
       if (!currentUser || !currentUser.uid) return;
-      const nowMs = Date.now();
+      const nowMs = getNormalizedNowMs();
       cloudSubActive = true;
       cloudSubActivatedAtMs = nowMs;
 
@@ -2186,23 +2276,23 @@
         const guestKey = "kineo_v1_guest_timer_anchor_ms";
         const existingGuest = parseInt(safeStorageGet(guestKey) || "0", 10);
         if (existingGuest > 0) {
-          const normGuest = normalizeAnchorMs(existingGuest, Date.now());
+          const normGuest = normalizeAnchorMs(existingGuest, getNormalizedNowMs());
           safeStorageSet(guestKey, String(normGuest));
           return normGuest;
         }
-        const nowGuest = Date.now();
+        const nowGuest = getNormalizedNowMs();
         safeStorageSet(guestKey, String(nowGuest));
         return nowGuest;
       }
       const key = `kineo_v1_${user.uid}_timer_anchor_ms`;
       const existing = parseInt(safeStorageGet(key) || "0", 10);
       if (existing > 0) {
-        const norm = normalizeAnchorMs(existing, Date.now());
+        const norm = normalizeAnchorMs(existing, getNormalizedNowMs());
         safeStorageSet(key, String(norm));
         return norm;
       }
       const authCreatedMs = user.metadata && user.metadata.creationTime ? Date.parse(user.metadata.creationTime) : 0;
-      const anchor = normalizeAnchorMs(authCreatedMs, Date.now());
+      const anchor = normalizeAnchorMs(authCreatedMs, getNormalizedNowMs());
       safeStorageSet(key, String(anchor));
       return anchor;
     }
@@ -2215,12 +2305,12 @@
       const anchorKey = userScopedKey("timer_anchor_ms");
       const existing = parseInt(safeStorageGet(anchorKey) || "0", 10);
       if (!existing || existing <= 0) {
-        const nowMs = Date.now();
+        const nowMs = getNormalizedNowMs();
         safeStorageSet(anchorKey, String(nowMs));
         userCycleAnchorMs = nowMs;
         db.collection("users").doc(currentUser.uid).set({ email: currentUser.email || "", timerAnchorMs: nowMs }, { merge: true }).catch(() => {});
       } else {
-        userCycleAnchorMs = normalizeAnchorMs(existing, Date.now());
+        userCycleAnchorMs = normalizeAnchorMs(existing, getNormalizedNowMs());
         safeStorageSet(anchorKey, String(userCycleAnchorMs));
       }
     }
@@ -2258,7 +2348,7 @@
         safeStorageSet("kineo_v1_locked_pro_active", "true");
         safeStorageSet("kineo_v1_locked_pro_uid", user.uid);
         if (!getSubscriptionActivatedAtMs()) {
-          const fallbackMs = anchorMs || Date.now();
+          const fallbackMs = anchorMs || getNormalizedNowMs();
           cloudSubActivatedAtMs = fallbackMs;
           safeStorageSet(`kineo_v1_${user.uid}_sub_activated_at_ms`, String(fallbackMs));
         }
@@ -2274,8 +2364,8 @@
       }
 
       if (data.chat && Array.isArray(data.chat.messages)) {
-        const createdAt = data.chat.createdAt || Date.now();
-        if (Date.now() - createdAt < TWENTY_FOUR_HOURS_MS) {
+        const createdAt = data.chat.createdAt || getNormalizedNowMs();
+        if (getNormalizedNowMs() - createdAt < TWENTY_FOUR_HOURS_MS) {
           safeStorageSet(`kineo_v1_${user.uid}_help_user_messages`, JSON.stringify({ createdAt, messages: data.chat.messages }));
           if (document.getElementById("tabHelp").classList.contains("active")) initHelpChat();
         }
@@ -2339,10 +2429,6 @@
       syncSubscriptionUI();
     }
 
-    function getFormattedIndianTime(dateObj = new Date()) {
-      return dateObj.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: true }).toUpperCase();
-    }
-
     // ==================== AUTHENTICATION & TURNSTILE ====================
     const loginScreenEl = document.getElementById("loginScreen");
     const authStatusMsg = document.getElementById("authStatusMsg");
@@ -2359,9 +2445,10 @@
       return turnstileSignupWrap.querySelector(".cf-turnstile") || turnstileSignupWrap;
     }
 
-    function onTurnstileVerified(token) { turnstileToken = token || "verified"; if (authMode === "signup") setAuthMessage(""); }
-    function onTurnstileExpired() { turnstileToken = ""; }
-    function onTurnstileError() { turnstileToken = ""; }
+    window.onTurnstileVerified = function (token) { turnstileToken = token || "verified"; if (authMode === "signup") setAuthMessage(""); };
+    window.onTurnstileExpired = function () { turnstileToken = ""; };
+    window.onTurnstileError = function () { turnstileToken = ""; };
+
     function resetTurnstileWidget() {
       turnstileToken = "";
       const widgetEl = getTurnstileWidgetEl();
@@ -2402,8 +2489,13 @@
       authMode = mode;
       setAuthMessage("");
       const isSignUp = mode === "signup";
-      document.getElementById("modeSignUpTab").classList.toggle("active", isSignUp);
-      document.getElementById("modeSignInTab").classList.toggle("active", !isSignUp);
+      const signUpTab = document.getElementById("modeSignUpTab");
+      const signInTab = document.getElementById("modeSignInTab");
+      signUpTab.classList.toggle("active", isSignUp);
+      signUpTab.setAttribute("aria-selected", String(isSignUp));
+      signInTab.classList.toggle("active", !isSignUp);
+      signInTab.setAttribute("aria-selected", String(!isSignUp));
+
       document.getElementById("authMainHeading").textContent = isSignUp ? "Create your account" : "Log in to Kineo";
       document.getElementById("authMainSubtitle").textContent = isSignUp
         ? "Create your Kineo account with your email and a password to start making cartoon videos."
@@ -2416,14 +2508,16 @@
     }
 
     function togglePasswordVisibility() {
-      const btn = document.querySelector(".toggle-pw-btn");
+      const btn = document.getElementById("togglePwBtn");
       const show = authPasswordInput.type === "password";
       authPasswordInput.type = show ? "text" : "password";
       btn.textContent = show ? "Hide" : "Show";
+      btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
     }
 
     async function handleEmailAuthSubmit(event) {
       event.preventDefault();
+      if (isProcessingAuth) return; // Strict Auth Lock (#4)
       setAuthMessage("");
 
       const email = authEmailInput.value.trim();
@@ -2442,11 +2536,12 @@
           if (window.turnstile && typeof window.turnstile.execute === "function" && widgetEl) {
             try { window.turnstile.execute(widgetEl); } catch (e) {}
           }
-          setAuthMessage("Please complete the robot verification before signing up.");
+          setAuthMessage("Please complete the human verification before signing up.");
           return;
         }
       }
 
+      isProcessingAuth = true;
       emailAuthSubmitBtn.disabled = true;
       emailAuthSubmitBtn.textContent = authMode === "signup" ? "Creating account..." : "Logging in...";
 
@@ -2472,9 +2567,13 @@
         if (code === "auth/email-already-in-use") setAuthMessage("This email is already registered. Please switch to Log in.");
         else if (code === "auth/invalid-email") setAuthMessage("Please enter a valid email address.");
         else if (code === "auth/weak-password") setAuthMessage("Password should be at least 8 characters.");
-        else if (code === "auth/user-not-found" || code === "auth/wrong-password" || code === "auth/invalid-credential") setAuthMessage("Account not found or incorrect password. Please check and try again.");
-        else setAuthMessage((err && err.message) ? err.message : "Authentication failed. Please try again.");
+        else if (code === "auth/user-not-found" || code === "auth/wrong-password" || code === "auth/invalid-credential") {
+          setAuthMessage("Account not found or incorrect password. Please check and try again.");
+        } else {
+          setAuthMessage((err && err.message) ? err.message : "Authentication failed. Please try again.");
+        }
       } finally {
+        isProcessingAuth = false;
         emailAuthSubmitBtn.disabled = false;
         emailAuthSubmitBtn.textContent = authMode === "signup" ? "Sign up" : "Log in";
       }
@@ -2482,11 +2581,11 @@
 
     async function handlePasswordReset() {
       const email = authEmailInput.value.trim();
-      if (!email) { setAuthMessage("Enter your registered email address above first."); return; }
+      if (!email) { setAuthMessage("Please enter your registered email address first."); return; }
       setAuthMessage("Sending password reset link...");
       try {
         await auth.sendPasswordResetEmail(email);
-        setAuthMessage("Password reset link sent! Check your email inbox or spam folder.", true);
+        setAuthMessage("Password reset link sent! Please check your inbox or spam folder.", true);
       } catch (err) {
         const code = err && err.code ? err.code : "";
         if (code === "auth/user-not-found") setAuthMessage("No account found with this email address.");
@@ -2520,8 +2619,8 @@
     }
 
     auth.onAuthStateChanged(async (user) => {
+      if (isProcessingAuth || isAcceptingTerms) return;
       if (user) {
-        if (isAcceptingTerms) return;
         if (pendingSignupUid === user.uid) {
           showSignupTermsGate(user);
           return;
@@ -2609,15 +2708,16 @@
       document.getElementById("subSectionHeading").textContent = active ? "Your Premium Benefits" : "Become a Lifetime Member";
       document.getElementById("subSectionSubheading").textContent = active
         ? "Active benefits unlocked with your Kineo Lifetime Plan:"
-        : "Everything included in Kineo Lifetime Subscription:";
+        : "Everything included in the Kineo Lifetime Subscription:";
     }
 
     function updateOfferCountdownDisplay() {
       const timerEl = document.getElementById("offerTimerDigits");
       if (!timerEl) return;
+      const nowIstMs = getNormalizedNowMs() + IST_OFFSET_MS;
       const anchor = normalizeAnchorMs(userCycleAnchorMs, getUserTimerAnchorMs(currentUser));
       userCycleAnchorMs = anchor;
-      const elapsedMs = Math.max(0, Date.now() - anchor);
+      const elapsedMs = Math.max(0, (nowIstMs - IST_OFFSET_MS) - anchor);
       const totalCycleMs = 24 * 3600 * 1000;
       const remainingMs = totalCycleMs - (elapsedMs % totalCycleMs);
       const remainingSec = Math.max(0, Math.ceil(remainingMs / 1000) - 1);
@@ -2630,7 +2730,7 @@
 
     function scheduleNextAlignedTick() {
       if (globalTickerTimeout) { clearTimeout(globalTickerTimeout); globalTickerTimeout = null; }
-      const msToNextSecond = 1000 - (Date.now() % 1000);
+      const msToNextSecond = 1000 - (getNormalizedNowMs() % 1000);
       globalTickerTimeout = setTimeout(() => {
         updateOfferCountdownDisplay();
         if (currentUser && isSubscribed()) {
@@ -2661,7 +2761,7 @@
       });
     });
 
-    function openPaymentModal() { document.getElementById("paymentModal").classList.add("open"); }
+    function openPaymentModal() { openModal("paymentModal"); }
     function confirmPaymentAndRedirectTelegram() { closeModal("paymentModal"); window.open(TELEGRAM_CONFIRM_URL, "_blank", "noopener,noreferrer"); }
 
     function openActivationModal() {
@@ -2673,25 +2773,12 @@
       document.getElementById("activationErrorMsg").textContent = "";
       document.getElementById("activationFormState").style.display = "block";
       document.getElementById("activationSuccessPanel").classList.remove("active");
-      document.getElementById("activationModal").classList.add("open");
-      setTimeout(() => inputEl.focus(), 60);
+      openModal("activationModal");
     }
 
     function clearActivationErrorState() {
       document.getElementById("activationKeyInput").classList.remove("shake");
       document.getElementById("activationErrorMsg").textContent = "";
-    }
-
-    function closeModal(modalId) {
-      const el = document.getElementById(modalId);
-      if (el) el.classList.remove("open");
-      if (modalId === "activationModal") {
-        isActivatingKey = false;
-        const inputEl = document.getElementById("activationKeyInput");
-        const btnEl = document.getElementById("activateKeySubmitBtn");
-        if (inputEl) inputEl.disabled = false;
-        if (btnEl) { btnEl.disabled = false; btnEl.textContent = "Activate Subscription"; }
-      }
     }
 
     function submitActivationKey() {
@@ -2707,9 +2794,7 @@
         setTimeout(() => {
           document.getElementById("activationFormState").style.display = "none";
           document.getElementById("activationSuccessPanel").classList.add("active");
-          setTimeout(() => {
-            closeModal("activationModal");
-          }, 1100);
+          setTimeout(() => closeModal("activationModal"), 1100);
         }, 250);
       } else {
         errEl.textContent = "Invalid activation key. Please check and try again.";
@@ -2806,9 +2891,12 @@
       const isImages = studioMode === "images";
       const isAudio = studioMode === "audio";
 
-      document.getElementById("modeVideoBtn").classList.toggle("active", isVideo);
-      document.getElementById("modeImagesBtn").classList.toggle("active", isImages);
-      document.getElementById("modeAudioBtn").classList.toggle("active", isAudio);
+      const vBtn = document.getElementById("modeVideoBtn");
+      const iBtn = document.getElementById("modeImagesBtn");
+      const aBtn = document.getElementById("modeAudioBtn");
+      vBtn.classList.toggle("active", isVideo); vBtn.setAttribute("aria-selected", String(isVideo));
+      iBtn.classList.toggle("active", isImages); iBtn.setAttribute("aria-selected", String(isImages));
+      aBtn.classList.toggle("active", isAudio); aBtn.setAttribute("aria-selected", String(isAudio));
 
       if (isImages) {
         document.getElementById("studioHeading").textContent = "Image Generation Model Kin v5";
@@ -2834,9 +2922,23 @@
       syncStudioWorkflowUI();
     }
 
-    function selectRatio(ratio, btnEl) { selectedRatio = ratio; document.querySelectorAll(".ratio-btn").forEach((b) => b.classList.remove("active")); btnEl.classList.add("active"); }
-    function selectQuality(quality, btnEl) { selectedQuality = quality; document.querySelectorAll(".quality-btn").forEach((b) => b.classList.remove("active")); btnEl.classList.add("active"); }
-    function selectAudioGender(gender, btnEl) { selectedAudioGender = gender; document.querySelectorAll("#audioGenderGrid .audio-option-btn").forEach((b) => b.classList.remove("active")); btnEl.classList.add("active"); }
+    function selectRatio(ratio, btnEl) {
+      selectedRatio = ratio;
+      document.querySelectorAll(".ratio-btn").forEach((b) => b.classList.remove("active"));
+      btnEl.classList.add("active");
+    }
+
+    function selectQuality(quality, btnEl) {
+      selectedQuality = quality;
+      document.querySelectorAll(".quality-btn").forEach((b) => b.classList.remove("active"));
+      btnEl.classList.add("active");
+    }
+
+    function selectAudioGender(gender, btnEl) {
+      selectedAudioGender = gender;
+      document.querySelectorAll("#audioGenderGrid .audio-option-btn").forEach((b) => b.classList.remove("active"));
+      btnEl.classList.add("active");
+    }
 
     function setStudioFeedback(msg, type) {
       const el = document.getElementById("studioFeedback");
@@ -2911,7 +3013,7 @@
         return;
       }
       if (!isSubscribed()) {
-        document.getElementById("subRequiredModal").classList.add("open");
+        openModal("subRequiredModal");
         return;
       }
       if (studioMode === "video" || studioMode === "images") {
@@ -2998,7 +3100,7 @@
       if (percent < 25) return { title: `Analyzing script (${detectedLabel})...`, note: "Auto-detecting language and voice profile." };
       if (percent < 85) return { title: `Synthesizing ${gender} voice...`, note: `Generating ${gender} AI voice via Kineo server.` };
       if (percent < 100) return { title: "Finalizing voice output...", note: "Preparing MP3 download." };
-      return { title: `Completed (${gender})`, note: "100% progress reached." };
+      return { title: `Completed (${gender})`, note: "100% complete." };
     }
 
     function startAudioGeneration() {
@@ -3060,7 +3162,7 @@
       let savedWelcome = null;
       try { savedWelcome = JSON.parse(safeStorageGet(welcomeKey) || "null"); } catch (e) {}
       if (!savedWelcome || !savedWelcome.text) {
-        savedWelcome = { sender: "ai", text: "How may I assist you today?", time: getFormattedIndianTime(new Date()) };
+        savedWelcome = { sender: "ai", text: "How may I assist you today?", time: getFormattedIndianTime() };
         safeStorageSet(welcomeKey, JSON.stringify(savedWelcome));
       }
       return savedWelcome;
@@ -3071,16 +3173,16 @@
       let data = null;
       try { data = JSON.parse(safeStorageGet(historyKey) || "null"); } catch (e) {}
       if (!data) return [];
-      if (Date.now() - (data.createdAt || 0) >= TWENTY_FOUR_HOURS_MS) { safeStorageRemove(historyKey); return []; }
+      if (getNormalizedNowMs() - (data.createdAt || 0) >= TWENTY_FOUR_HOURS_MS) { safeStorageRemove(historyKey); return []; }
       return Array.isArray(data.messages) ? data.messages : [];
     }
 
     function saveUserChatHistory(messages) {
       const historyKey = userScopedKey("help_user_messages");
-      let createdAt = Date.now();
+      let createdAt = getNormalizedNowMs();
       try {
         const existing = JSON.parse(safeStorageGet(historyKey) || "null");
-        if (existing && existing.createdAt && (Date.now() - existing.createdAt < TWENTY_FOUR_HOURS_MS)) createdAt = existing.createdAt;
+        if (existing && existing.createdAt && (getNormalizedNowMs() - existing.createdAt < TWENTY_FOUR_HOURS_MS)) createdAt = existing.createdAt;
       } catch (e) {}
       const payload = { createdAt, messages };
       safeStorageSet(historyKey, JSON.stringify(payload));
@@ -3110,10 +3212,10 @@
 
     function handleHelpMessageSubmit(event) {
       event.preventDefault();
-      if (!isSubscribed()) { document.getElementById("subRequiredModal").classList.add("open"); return; }
+      if (!isSubscribed()) { openModal("subRequiredModal"); return; }
       const text = helpInputEl.value.trim();
       if (!text) return;
-      const userMsg = { sender: "user", text, time: getFormattedIndianTime(new Date()) };
+      const userMsg = { sender: "user", text, time: getFormattedIndianTime() };
       const history = getUserChatHistory(); history.push(userMsg); saveUserChatHistory(history);
       const area = document.getElementById("chatMessagesArea");
       appendMessageNode(area, userMsg); area.scrollTop = area.scrollHeight;
@@ -3121,7 +3223,7 @@
       if (helpReplyTimer) clearTimeout(helpReplyTimer);
       helpReplyTimer = setTimeout(() => {
         if (!currentUser) { setHelpTypingState(false); helpReplyTimer = null; return; }
-        const replyMsg = { sender: "ai", text: "Live chat support is currently unavailable. We apologize for the inconvenience—please try again later.", time: getFormattedIndianTime(new Date()) };
+        const replyMsg = { sender: "ai", text: "Live chat support is currently unavailable. We apologize for the inconvenience—please try again later.", time: getFormattedIndianTime() };
         const updated = getUserChatHistory(); updated.push(replyMsg); saveUserChatHistory(updated);
         appendMessageNode(area, replyMsg); area.scrollTop = area.scrollHeight;
         setHelpTypingState(false); helpReplyTimer = null;
@@ -3179,6 +3281,67 @@
       if (currentUser && currentUser.uid) db.collection("users").doc(currentUser.uid).set({ email: currentUser.email || "", profile: profilePayload }, { merge: true }).catch(() => {});
       renderProfileData(); closeEditProfileView();
     }
+
+    // ==================== EVENT LISTENERS (NO INLINE JS #7) ====================
+    document.getElementById("welcomeAuthTriggerBtn").addEventListener("click", () => openAuthFormInterface("signup"));
+    document.getElementById("authBackBtn").addEventListener("click", backToWelcomeOverview);
+    document.getElementById("modeSignUpTab").addEventListener("click", () => setAuthMode("signup"));
+    document.getElementById("modeSignInTab").addEventListener("click", () => setAuthMode("signin"));
+    document.getElementById("togglePwBtn").addEventListener("click", togglePasswordVisibility);
+    document.getElementById("forgotPasswordBtn").addEventListener("click", handlePasswordReset);
+    document.getElementById("emailAuthForm").addEventListener("submit", handleEmailAuthSubmit);
+    document.getElementById("signupTermsCheckbox").addEventListener("change", updateSignupAcceptBtnState);
+    document.getElementById("signupAcceptTermsBtn").addEventListener("click", acceptSignupTermsGate);
+
+    document.getElementById("videoPosterImg").addEventListener("error", function () {
+      this.src = "https://img.youtube.com/vi/IU2V7rVs0ig/hqdefault.jpg";
+    }, { once: true });
+    document.getElementById("videoPosterLayer").addEventListener("click", playTutorialVideo);
+    document.getElementById("homeUpgradeBtn").addEventListener("click", () => switchTab("subscription"));
+    document.getElementById("openPaymentModalBtn").addEventListener("click", openPaymentModal);
+    document.getElementById("openActivationModalBtn").addEventListener("click", openActivationModal);
+    document.getElementById("confirmPaymentBtn").addEventListener("click", confirmPaymentAndRedirectTelegram);
+    document.getElementById("activateKeySubmitBtn").addEventListener("click", submitActivationKey);
+    document.getElementById("activationKeyInput").addEventListener("input", clearActivationErrorState);
+    document.getElementById("activationKeyInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); submitActivationKey(); }
+    });
+    document.getElementById("goToSubBtn").addEventListener("click", () => {
+      closeModal("subRequiredModal");
+      switchTab("subscription");
+    });
+
+    document.querySelectorAll(".studio-mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setStudioMode(btn.dataset.mode));
+    });
+    document.querySelectorAll(".ratio-btn").forEach((btn) => {
+      btn.addEventListener("click", () => selectRatio(btn.dataset.ratio, btn));
+    });
+    document.querySelectorAll(".quality-btn").forEach((btn) => {
+      btn.addEventListener("click", () => selectQuality(btn.dataset.quality, btn));
+    });
+    document.querySelectorAll("#audioGenderGrid .audio-option-btn").forEach((btn) => {
+      btn.addEventListener("click", () => selectAudioGender(btn.dataset.gender, btn));
+    });
+    document.getElementById("generateVideoBtn").addEventListener("click", handlePrimaryStudioAction);
+    document.getElementById("helpChatForm").addEventListener("submit", handleHelpMessageSubmit);
+
+    document.querySelectorAll('[data-action="edit-profile"]').forEach((el) => {
+      el.addEventListener("click", openEditProfileView);
+    });
+    document.getElementById("openEditProfileBtn").addEventListener("click", openEditProfileView);
+    document.getElementById("logoutBtn").addEventListener("click", logoutCurrentUser);
+    document.getElementById("closeEditProfileBackBtn").addEventListener("click", closeEditProfileView);
+    document.getElementById("cancelEditProfileBtn").addEventListener("click", closeEditProfileView);
+    document.getElementById("saveProfileBtn").addEventListener("click", saveProfileEdits);
+    document.getElementById("editBioTextarea").addEventListener("input", updateBioCounter);
+    document.querySelectorAll("#genderPillsContainer .gender-pill").forEach((btn) => {
+      btn.addEventListener("click", () => selectGenderPill(btn.dataset.gender));
+    });
+
+    document.querySelectorAll(".nav-item, #navCreateBtn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
   </script>
 </body>
 </html>
