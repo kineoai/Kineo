@@ -106,8 +106,7 @@
     }
 
     :focus-visible {
-      outline: 2px solid var(--accent-indigo);
-      outline-offset: 2px;
+      outline: none;
     }
 
     .login-screen {
@@ -287,7 +286,12 @@
       color: var(--text-primary);
     }
 
-    .auth-input:focus { background: #ffffff; border-color: var(--accent-indigo); outline: none; }
+    .auth-input:focus,
+    .auth-input:focus-visible {
+      background: #ffffff;
+      border-color: var(--border-medium);
+      outline: none;
+    }
 
     .auth-password-wrap { position: relative; display: flex; align-items: center; }
     .auth-password-wrap .auth-input { padding-right: 54px; }
@@ -304,7 +308,7 @@
       cursor: pointer;
     }
 
-    .auth-forgot-row { display: flex; justify-content: flex-end; margin-top: -4px; }
+    .auth-forgot-row { display: flex; justify-content: flex-end; margin-top: -2px; }
 
     .auth-forgot-btn {
       background: none;
@@ -462,7 +466,7 @@
       background: #111317;
       border: 1px solid var(--border-light);
       box-shadow: var(--shadow-card);
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
     .video-poster-layer {
@@ -554,7 +558,7 @@
       gap: 8px;
       font-size: 13px;
       font-weight: 600;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .timer-digits { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--accent-indigo); }
@@ -563,10 +567,10 @@
       font-size: clamp(24px, 4vw, 32px);
       font-weight: 800;
       letter-spacing: -0.03em;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
-    .sub-hero-sub { font-size: 15px; color: var(--text-secondary); margin-bottom: 20px; }
+    .sub-hero-sub { font-size: 15px; color: var(--text-secondary); margin-bottom: 18px; }
 
     .active-plan-banner {
       display: none;
@@ -574,7 +578,7 @@
       border: 1px solid #dfe5ff;
       border-radius: var(--radius-card);
       padding: 18px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .active-plan-banner.visible { display: block; }
@@ -606,7 +610,7 @@
       border: 1px solid var(--border-light);
       border-radius: 22px;
       padding: 22px 20px;
-      margin-top: 22px;
+      margin-top: 20px;
       box-shadow: var(--shadow-card);
       text-align: center;
     }
@@ -678,7 +682,7 @@
     }
 
     .studio-heading { font-size: clamp(22px, 3.6vw, 28px); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 4px; }
-    .studio-sub { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 18px; }
+    .studio-sub { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 16px; }
 
     .studio-composer-card {
       background: #ffffff;
@@ -891,7 +895,12 @@
       font-size: 14.5px;
     }
 
-    .help-input-field:focus { background: #ffffff; border-color: var(--accent-indigo); outline: none; }
+    .help-input-field:focus,
+    .help-input-field:focus-visible {
+      background: #ffffff;
+      border-color: var(--border-medium);
+      outline: none;
+    }
 
     .help-send-btn {
       width: 44px;
@@ -910,8 +919,8 @@
     .help-send-btn.ready { background: var(--accent-black); color: #ffffff; }
 
     .profile-page-title { font-size: clamp(24px, 4vw, 30px); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 2px; }
-    .profile-page-sub { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 24px; }
-    .profile-avatar-block { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 24px; }
+    .profile-page-sub { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 20px; }
+    .profile-avatar-block { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 22px; }
 
     .letter-avatar-circle {
       width: 84px;
@@ -934,7 +943,7 @@
       border: 1px solid var(--border-light);
       border-radius: 18px;
       overflow: hidden;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       box-shadow: var(--shadow-card);
     }
 
@@ -960,7 +969,7 @@
     .detail-value { font-size: 15px; font-weight: 700; color: var(--text-primary); word-break: break-word; }
 
     .logout-action-btn {
-      margin: 18px auto 26px;
+      margin: 16px auto 22px;
       background: none;
       border: none;
       font-family: inherit;
@@ -983,11 +992,11 @@
       background: #ffffff;
       border: 1px solid #e7e9ee;
       border-radius: 22px;
-      padding: 16px 16px 12px;
+      padding: 16px;
       box-shadow: 0 4px 18px rgba(15, 17, 21, 0.05);
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
       overflow: hidden;
     }
 
@@ -1038,7 +1047,7 @@
       color: #0f1115;
       cursor: pointer;
       user-select: none;
-      margin: 0;
+      margin: 2px 0;
     }
 
     .kineo-terms-check input[type="checkbox"] {
@@ -1073,12 +1082,12 @@
       font-weight: 600;
       color: #dc2626;
       text-align: center;
-      margin-top: -3px;
+      margin-top: -2px;
     }
 
     @media (max-width: 600px) {
       .kineo-terms-gate {
-        padding: 13px 13px 10px;
+        padding: 13px;
         gap: 9px;
         margin-bottom: 4px;
       }
@@ -1093,7 +1102,7 @@
 
     .edit-profile-view { display: none; }
     .edit-profile-view.active { display: block; }
-    .edit-top-bar { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+    .edit-top-bar { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
 
     .back-circle-btn {
       width: 42px;
@@ -1117,10 +1126,10 @@
       justify-content: space-between;
       font-size: 14.5px;
       color: var(--text-secondary);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    .gender-pills-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 18px; }
+    .gender-pills-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 16px; }
 
     .gender-pill {
       height: 40px;
@@ -1147,7 +1156,11 @@
       resize: none;
     }
 
-    .bio-textarea:focus { border-color: var(--accent-indigo); outline: none; }
+    .bio-textarea:focus,
+    .bio-textarea:focus-visible {
+      border-color: var(--border-medium);
+      outline: none;
+    }
     .bio-textarea::-webkit-resizer { display: none; }
 
     .bottom-nav {
@@ -1220,15 +1233,17 @@
       max-width: 420px;
       background: #ffffff;
       border-radius: 22px;
-      padding: 22px 20px;
+      padding: 20px;
       box-shadow: var(--shadow-float);
       max-height: 90dvh;
       overflow-y: auto;
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
     }
 
-    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .modal-title { font-size: 18px; font-weight: 800; }
 
     .modal-close-btn {
@@ -1252,7 +1267,14 @@
 
     .qr-preview-img { width: 220px; max-width: 100%; border-radius: 12px; display: block; margin: 0 auto; }
     .qr-instruction-note { margin-top: 12px; font-size: 12.5px; color: var(--text-secondary); }
-    .modal-actions-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .modal-actions-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+
+    .activation-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
 
     .key-input {
       width: 100%;
@@ -1263,10 +1285,14 @@
       font-family: inherit;
       font-size: 15px;
       font-weight: 600;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
 
-    .key-input:focus { border-color: var(--accent-indigo); outline: none; }
+    .key-input:focus,
+    .key-input:focus-visible {
+      border-color: var(--border-medium);
+      outline: none;
+    }
     .key-input.shake { border-color: var(--danger-red); animation: keyShake 0.28s ease; }
 
     @keyframes keyShake {
@@ -1275,12 +1301,20 @@
       75% { transform: translateX(5px); }
     }
 
+    .activation-error-msg {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--danger-red);
+      min-height: 18px;
+      margin-bottom: 4px;
+    }
+
     .activation-success-panel {
       display: none;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 20px 10px 10px;
+      padding: 18px 10px 8px;
     }
 
     .activation-success-panel.active { display: flex; }
@@ -1845,7 +1879,7 @@
       <div class="qr-preview-box">
         <img src="https://kineo.live/qr.png" alt="Kineo Payment QR Code" class="qr-preview-img" />
         <p class="qr-instruction-note">
-          Scan this QR code using PhonePe, Paytm, GPay, or any UPI app (or take a screenshot to upload), then tap <strong>Confirm Payment</strong> to activate your subscription.
+          Scan this QR code using PhonePe, Paytm, GPay, or any UPI app (or take a screenshot to upload), then tap <strong>Confirm Payment</strong> to activate your access.
         </p>
       </div>
       <div class="modal-actions-stack">
@@ -1861,8 +1895,8 @@
         <button type="button" class="modal-close-btn" data-close-modal="activationModal" aria-label="Close">×</button>
       </div>
       <div id="activationFormState">
-        <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:12px;">
-          Enter your subscription activation key to unlock Kineo Pro lifetime access.
+        <p class="activation-desc">
+          Enter your activation key to unlock Kineo Pro lifetime access.
         </p>
         <input
           id="activationKeyInput"
@@ -1872,8 +1906,10 @@
           autocomplete="off"
           aria-label="Activation Key"
         />
-        <div id="activationErrorMsg" style="font-size:13px;font-weight:600;color:var(--danger-red);min-height:18px;margin-bottom:8px;" aria-live="polite"></div>
-        <button id="activateKeySubmitBtn" type="button" class="btn-primary-pill">Activate Subscription</button>
+        <div id="activationErrorMsg" class="activation-error-msg" aria-live="polite"></div>
+        <div class="modal-actions-stack">
+          <button id="activateKeySubmitBtn" type="button" class="btn-primary-pill">Activate Access</button>
+        </div>
       </div>
       <div id="activationSuccessPanel" class="activation-success-panel">
         <div class="success-check-circle">
@@ -1895,7 +1931,7 @@
         <button type="button" class="modal-close-btn" data-close-modal="subRequiredModal" aria-label="Close">×</button>
       </div>
       <h3 id="subRequiredTitle" class="modal-title" style="margin-bottom:8px;">Subscription Required</h3>
-      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:18px;">
+      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px;">
         Please activate the Kineo Lifetime Subscription to generate content without limits, unlock AI voice generation, and use live chat support.
       </p>
       <div class="modal-actions-stack">
@@ -2027,7 +2063,7 @@
         const inputEl = document.getElementById("activationKeyInput");
         const btnEl = document.getElementById("activateKeySubmitBtn");
         if (inputEl) inputEl.disabled = false;
-        if (btnEl) { btnEl.disabled = false; btnEl.textContent = "Activate Subscription"; }
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = "Activate Access"; }
       }
       if (activeModalEl === el) {
         activeModalEl = null;
@@ -2816,7 +2852,7 @@
       const inputEl = document.getElementById("activationKeyInput");
       const btnEl = document.getElementById("activateKeySubmitBtn");
       inputEl.value = ""; inputEl.disabled = false; inputEl.classList.remove("shake");
-      btnEl.disabled = false; btnEl.textContent = "Activate Subscription";
+      btnEl.disabled = false; btnEl.textContent = "Activate Access";
       document.getElementById("activationErrorMsg").textContent = "";
       document.getElementById("activationFormState").style.display = "block";
       document.getElementById("activationSuccessPanel").classList.remove("active");
@@ -3342,7 +3378,7 @@
       renderProfileData(); closeEditProfileView();
     }
 
-    // ==================== EVENT LISTENERS (NO INLINE JS #7) ====================
+    // ==================== EVENT LISTENERS ====================
     document.getElementById("welcomeAuthTriggerBtn").addEventListener("click", () => openAuthFormInterface("signup"));
     document.getElementById("authBackBtn").addEventListener("click", backToWelcomeOverview);
     document.getElementById("modeSignUpTab").addEventListener("click", () => setAuthMode("signup"));
