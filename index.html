@@ -713,7 +713,13 @@
       tab-size: 2;
     }
 
-    .prompt-textarea:focus { background: #ffffff; border-color: var(--accent-indigo); outline: none; }
+    .prompt-textarea:focus,
+    .prompt-textarea:focus-visible {
+      background: #ffffff;
+      border-color: var(--border-light);
+      outline: none;
+      outline-offset: 0;
+    }
     .section-mini-label { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); margin: 14px 0 8px; display: block; }
 
     .ratio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
