@@ -1307,7 +1307,7 @@
       font-family: inherit;
       font-size: 15px;
       font-weight: 600;
-      margin-bottom: 4px;
+      margin-bottom: 0;
     }
 
     .key-input:focus,
@@ -1327,8 +1327,8 @@
       font-size: 13px;
       font-weight: 600;
       color: var(--danger-red);
-      min-height: 14px;
-      margin-bottom: 2px;
+      min-height: 0;
+      margin-bottom: 0;
     }
 
     .activation-success-panel {
@@ -1989,7 +1989,7 @@
     const db = firebase.firestore();
     auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
 
-    const ACTIVATION_KEY_SECRET = "2D0H0A8N";
+    const ACTIVATION_KEY_SECRET = "D2H0A2N7";
     const TELEGRAM_CONFIRM_URL = "https://t.me/thekineo?text=I%20have%20purchased%20the%20subscription.%20Please%20activate%20my%20subscription.";
     const AUDIO_PROXY_WORKER_URL = "https://autumn-mountain-0cd3.kineoofficial.workers.dev/";
     const AUDIO_ALLOWED_ORIGINS = ["https://kineo.live", "https://www.kineo.live", "https://keno.live", "https://www.keno.live"];
