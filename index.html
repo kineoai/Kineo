@@ -1562,7 +1562,7 @@
       <p id="studioSub" class="studio-sub">Describe the cartoon video you want to create below.</p>
 
       <div class="studio-composer-card">
-        <textarea id="videoPromptInput" class="prompt-textarea" placeholder="Write your prompt here..." aria-label="Studio Prompt"></textarea>
+        <textarea id="videoPromptInput" class="prompt-textarea" placeholder="Write your prompt here..." aria-label="Video generation prompt"></textarea>
 
         <div id="videoControlsPanel">
           <span class="section-mini-label">Select Aspect Ratio</span>
@@ -1947,6 +1947,8 @@
     let pendingSignupUid = null;
     let isProcessingAuth = false;
     let isAcceptingTerms = false;
+    let isHydratingUserState = false;
+    let authEpoch = 0;
     let authMode = "signup";
     let turnstileToken = "";
     let studioMode = "video";
@@ -1959,6 +1961,7 @@
     let generationInterval = null;
     let generationRunId = 0;
     let helpReplyTimer = null;
+    let activeHelpTab = "home";
     let selectedEditGender = "Prefer not to say";
     let cloudSubActive = false;
     let cloudSubActivatedAtMs = null;
@@ -2068,12 +2071,16 @@
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
 
+    function clearPendingHelpReplyTimer() {
+      if (helpReplyTimer) { clearTimeout(helpReplyTimer); helpReplyTimer = null; }
+      setHelpTypingState(false);
+    }
+
     function cleanupRunningTasks() {
       generationRunId += 1;
       if (generationInterval) { clearInterval(generationInterval); generationInterval = null; }
       isGeneratingVideo = false;
-      if (helpReplyTimer) { clearTimeout(helpReplyTimer); helpReplyTimer = null; }
-      setHelpTypingState(false);
+      clearPendingHelpReplyTimer();
       if ("speechSynthesis" in window) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
       }
@@ -2143,13 +2150,14 @@
       return safeStorageGet(`kineo_v1_${uid}_profile_terms_accepted`) === "true";
     }
 
-    async function hasAcceptedTermsInFirestore(uid) {
+    async function hasAcceptedTermsInFirestore(uid, expectedEpoch = authEpoch) {
       if (!uid) return false;
       try {
         const snap = await Promise.race([
           db.collection("users").doc(uid).get(),
           new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 3000))
         ]);
+        if (expectedEpoch !== authEpoch) return false;
         if (snap && snap.exists) {
           const data = snap.data() || {};
           if (data.termsAccepted === true) {
@@ -2211,6 +2219,7 @@
         return;
       }
 
+      const epoch = ++authEpoch;
       isAcceptingTerms = true;
       pendingSignupUser = null;
       pendingSignupUid = null;
@@ -2232,11 +2241,14 @@
       } catch (e) {}
 
       try {
+        if (epoch !== authEpoch) return;
         document.getElementById("signupTermsGate").style.display = "none";
-        await enterAuthenticatedApp(user);
+        await enterAuthenticatedApp(user, epoch);
       } finally {
-        isAcceptingTerms = false;
-        if (btnEl) btnEl.disabled = false;
+        if (epoch === authEpoch) {
+          isAcceptingTerms = false;
+          if (btnEl) btnEl.disabled = false;
+        }
       }
     }
 
@@ -2315,8 +2327,10 @@
       }
     }
 
-    function applyFirestoreUserData(user, data) {
-      if (!user || !user.uid || !data) return;
+    function applyFirestoreUserData(user, data, expectedEpoch = authEpoch) {
+      if (expectedEpoch !== authEpoch || !user || !user.uid || !data) return;
+      if (!currentUser || currentUser.uid !== user.uid) return;
+
       const localPro = safeStorageGet(`kineo_v1_${user.uid}_pro_active`) === "true" ||
         (safeStorageGet("kineo_v1_locked_pro_active") === "true" && safeStorageGet("kineo_v1_locked_pro_uid") === user.uid);
       let anchorMs = getUserTimerAnchorMs(user);
@@ -2367,7 +2381,7 @@
         const createdAt = data.chat.createdAt || getNormalizedNowMs();
         if (getNormalizedNowMs() - createdAt < TWENTY_FOUR_HOURS_MS) {
           safeStorageSet(`kineo_v1_${user.uid}_help_user_messages`, JSON.stringify({ createdAt, messages: data.chat.messages }));
-          if (document.getElementById("tabHelp").classList.contains("active")) initHelpChat();
+          if (activeHelpTab === "help" && document.getElementById("tabHelp").classList.contains("active")) initHelpChat();
         }
       }
 
@@ -2376,8 +2390,10 @@
       syncSubscriptionUI();
     }
 
-    async function syncUserCloudState(user) {
-      if (!user || !user.uid) return;
+    async function syncUserCloudState(user, expectedEpoch = authEpoch) {
+      if (!user || !user.uid || expectedEpoch !== authEpoch) return;
+      if (typeof unsubscribeUserDoc === "function") { unsubscribeUserDoc(); unsubscribeUserDoc = null; }
+
       const localPro = safeStorageGet(`kineo_v1_${user.uid}_pro_active`) === "true" ||
         (safeStorageGet("kineo_v1_locked_pro_active") === "true" && safeStorageGet("kineo_v1_locked_pro_uid") === user.uid);
       const localActivatedAt = parseInt(
@@ -2393,9 +2409,11 @@
 
       try {
         const snap = await docRef.get();
+        if (expectedEpoch !== authEpoch || !currentUser || currentUser.uid !== user.uid) return;
+
         if (snap.exists) {
           const data = snap.data() || {};
-          applyFirestoreUserData(user, data);
+          applyFirestoreUserData(user, data, expectedEpoch);
           if (!(typeof data.timerAnchorMs === "number" && data.timerAnchorMs > 0)) {
             docRef.set({ timerAnchorMs: anchorMs, email: user.email || "" }, { merge: true }).catch(() => {});
           }
@@ -2418,12 +2436,15 @@
           }, { merge: true });
         }
 
-        if (typeof unsubscribeUserDoc === "function") unsubscribeUserDoc();
+        if (expectedEpoch !== authEpoch || !currentUser || currentUser.uid !== user.uid) return;
         unsubscribeUserDoc = docRef.onSnapshot((liveSnap) => {
-          if (liveSnap.exists && currentUser && currentUser.uid === user.uid) applyFirestoreUserData(user, liveSnap.data() || {});
+          if (expectedEpoch === authEpoch && liveSnap.exists && currentUser && currentUser.uid === user.uid) {
+            applyFirestoreUserData(user, liveSnap.data() || {}, expectedEpoch);
+          }
         }, () => {});
       } catch (e) {}
 
+      if (expectedEpoch !== authEpoch) return;
       userCycleAnchorMs = anchorMs;
       updateOfferCountdownDisplay();
       syncSubscriptionUI();
@@ -2541,6 +2562,7 @@
         }
       }
 
+      const epoch = ++authEpoch;
       isProcessingAuth = true;
       emailAuthSubmitBtn.disabled = true;
       emailAuthSubmitBtn.textContent = authMode === "signup" ? "Creating account..." : "Logging in...";
@@ -2548,6 +2570,7 @@
       try {
         if (authMode === "signup") {
           const cred = await auth.createUserWithEmailAndPassword(email, password);
+          if (epoch !== authEpoch) return;
           if (cred && cred.user) {
             pendingSignupUser = cred.user;
             pendingSignupUid = cred.user.uid;
@@ -2555,10 +2578,11 @@
           }
         } else {
           const cred = await auth.signInWithEmailAndPassword(email, password);
+          if (epoch !== authEpoch) return;
           if (cred && cred.user) {
             pendingSignupUser = null;
             pendingSignupUid = null;
-            await enterAuthenticatedApp(cred.user);
+            await enterAuthenticatedApp(cred.user, epoch);
           }
         }
       } catch (err) {
@@ -2594,7 +2618,9 @@
       }
     }
 
-    async function enterAuthenticatedApp(user) {
+    async function enterAuthenticatedApp(user, expectedEpoch = authEpoch) {
+      if (!user || !user.uid || expectedEpoch !== authEpoch) return;
+      isHydratingUserState = true;
       currentUser = user;
       pendingSignupUser = null;
       pendingSignupUid = null;
@@ -2615,23 +2641,29 @@
       renderProfileData();
       initHelpChat();
       switchTab("home");
-      await syncUserCloudState(user);
+      try {
+        await syncUserCloudState(user, expectedEpoch);
+      } finally {
+        if (expectedEpoch === authEpoch) isHydratingUserState = false;
+      }
     }
 
     auth.onAuthStateChanged(async (user) => {
-      if (isProcessingAuth || isAcceptingTerms) return;
+      if (isProcessingAuth || isAcceptingTerms || isHydratingUserState) return;
+      const epoch = ++authEpoch;
       if (user) {
         if (pendingSignupUid === user.uid) {
           showSignupTermsGate(user);
           return;
         }
         if (hasAcceptedTermsLocally(user.uid)) {
-          await enterAuthenticatedApp(user);
+          await enterAuthenticatedApp(user, epoch);
           return;
         }
-        const acceptedInCloud = await hasAcceptedTermsInFirestore(user.uid);
+        const acceptedInCloud = await hasAcceptedTermsInFirestore(user.uid, epoch);
+        if (epoch !== authEpoch) return;
         if (acceptedInCloud) {
-          await enterAuthenticatedApp(user);
+          await enterAuthenticatedApp(user, epoch);
         } else {
           showSignupTermsGate(user);
         }
@@ -2644,6 +2676,8 @@
         pendingSignupUser = null;
         pendingSignupUid = null;
         isAcceptingTerms = false;
+        isHydratingUserState = false;
+        activeHelpTab = "home";
         cloudSubActive = false;
         cloudSubActivatedAtMs = null;
         userCycleAnchorMs = getUserTimerAnchorMs(null);
@@ -2658,6 +2692,7 @@
 
     async function logoutCurrentUser() {
       try {
+        authEpoch += 1;
         cleanupRunningTasks();
         if (typeof unsubscribeUserDoc === "function") { unsubscribeUserDoc(); unsubscribeUserDoc = null; }
         document.documentElement.style.overflow = "";
@@ -2665,26 +2700,33 @@
         pendingSignupUser = null;
         pendingSignupUid = null;
         isAcceptingTerms = false;
+        isHydratingUserState = false;
+        activeHelpTab = "home";
         await auth.signOut();
       } catch (e) {}
     }
 
     // ==================== TAB NAVIGATION ====================
     function switchTab(tabName) {
+      const prevTab = activeHelpTab;
+      const nextTab = ["home", "subscription", "create", "help", "profile"].includes(tabName) ? tabName : "home";
+      if (prevTab === "help" && nextTab !== "help") clearPendingHelpReplyTimer();
+      activeHelpTab = nextTab;
+
       const tabMap = { home: "tabHome", subscription: "tabSubscription", create: "tabCreate", help: "tabHelp", profile: "tabProfile" };
-      const isHelpTab = tabName === "help";
+      const isHelpTab = nextTab === "help";
       document.documentElement.style.overflow = isHelpTab ? "hidden" : "";
       document.body.style.overflow = isHelpTab ? "hidden" : "";
 
       Object.values(tabMap).forEach((id) => document.getElementById(id).classList.remove("active"));
-      document.getElementById(tabMap[tabName] || "tabHome").classList.add("active");
+      document.getElementById(tabMap[nextTab]).classList.add("active");
 
-      document.querySelectorAll(".nav-item").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabName));
-      document.getElementById("navCreateBtn").classList.toggle("active", tabName === "create");
+      document.querySelectorAll(".nav-item").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === nextTab));
+      document.getElementById("navCreateBtn").classList.toggle("active", nextTab === "create");
 
-      if (tabName === "profile") { closeEditProfileView(); renderProfileData(); }
-      else if (tabName === "help") { initHelpChat(); }
-      else if (tabName === "subscription") { ensureSubscriptionTabAnchor(); updateOfferCountdownDisplay(); syncSubscriptionUI(); }
+      if (nextTab === "profile") { closeEditProfileView(); renderProfileData(); }
+      else if (nextTab === "help") { initHelpChat(); }
+      else if (nextTab === "subscription") { ensureSubscriptionTabAnchor(); updateOfferCountdownDisplay(); syncSubscriptionUI(); }
 
       if (!isHelpTab) window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -2867,16 +2909,22 @@
       if (studioMode === "audio") {
         videoPromptInput.classList.remove("html-paste-mode");
         videoPromptInput.placeholder = "Write your prompt here...";
+        videoPromptInput.setAttribute("aria-label", "Audio script prompt");
         genBtn.textContent = "Generate Audio";
         return;
       }
       if (mediaWorkflowStage === "paste_html") {
         videoPromptInput.classList.add("html-paste-mode");
         videoPromptInput.placeholder = "Paste HTML here...";
+        videoPromptInput.setAttribute("aria-label", "Paste HTML code");
         genBtn.textContent = "Generate";
       } else {
         videoPromptInput.classList.remove("html-paste-mode");
         videoPromptInput.placeholder = "Write your prompt here...";
+        videoPromptInput.setAttribute(
+          "aria-label",
+          studioMode === "images" ? "Image generation prompt" : "Video generation prompt"
+        );
         genBtn.textContent = studioMode === "images" ? "Generate Image" : "Generate Video";
       }
     }
@@ -3177,8 +3225,9 @@
       return Array.isArray(data.messages) ? data.messages : [];
     }
 
-    function saveUserChatHistory(messages) {
-      const historyKey = userScopedKey("help_user_messages");
+    function saveUserChatHistory(messages, targetUid = currentUser && currentUser.uid) {
+      if (!targetUid) return;
+      const historyKey = `kineo_v1_${targetUid}_help_user_messages`;
       let createdAt = getNormalizedNowMs();
       try {
         const existing = JSON.parse(safeStorageGet(historyKey) || "null");
@@ -3186,7 +3235,7 @@
       } catch (e) {}
       const payload = { createdAt, messages };
       safeStorageSet(historyKey, JSON.stringify(payload));
-      if (currentUser && currentUser.uid) db.collection("users").doc(currentUser.uid).set({ chat: payload }, { merge: true }).catch(() => {});
+      db.collection("users").doc(targetUid).set({ chat: payload }, { merge: true }).catch(() => {});
     }
 
     function initHelpChat() {
@@ -3214,19 +3263,25 @@
       event.preventDefault();
       if (!isSubscribed()) { openModal("subRequiredModal"); return; }
       const text = helpInputEl.value.trim();
-      if (!text) return;
+      if (!text || !currentUser || !currentUser.uid) return;
+      const targetUid = currentUser.uid;
+      const expectedEpoch = authEpoch;
       const userMsg = { sender: "user", text, time: getFormattedIndianTime() };
-      const history = getUserChatHistory(); history.push(userMsg); saveUserChatHistory(history);
+      const history = getUserChatHistory(); history.push(userMsg); saveUserChatHistory(history, targetUid);
       const area = document.getElementById("chatMessagesArea");
       appendMessageNode(area, userMsg); area.scrollTop = area.scrollHeight;
       helpInputEl.value = ""; helpSendBtn.classList.remove("ready"); setHelpTypingState(true);
       if (helpReplyTimer) clearTimeout(helpReplyTimer);
       helpReplyTimer = setTimeout(() => {
-        if (!currentUser) { setHelpTypingState(false); helpReplyTimer = null; return; }
+        helpReplyTimer = null;
+        if (expectedEpoch !== authEpoch || !currentUser || currentUser.uid !== targetUid || activeHelpTab !== "help") {
+          setHelpTypingState(false);
+          return;
+        }
         const replyMsg = { sender: "ai", text: "Live chat support is currently unavailable. We apologize for the inconvenience—please try again later.", time: getFormattedIndianTime() };
-        const updated = getUserChatHistory(); updated.push(replyMsg); saveUserChatHistory(updated);
+        const updated = getUserChatHistory(); updated.push(replyMsg); saveUserChatHistory(updated, targetUid);
         appendMessageNode(area, replyMsg); area.scrollTop = area.scrollHeight;
-        setHelpTypingState(false); helpReplyTimer = null;
+        setHelpTypingState(false);
       }, 5000);
     }
 
