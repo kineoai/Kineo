@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="color-scheme" content="light only" />
   <meta name="supported-color-schemes" content="light" />
   <meta name="theme-color" content="#ffffff" />
@@ -11,7 +11,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
 
   <title>Kineo — AI Cartoon Video, Image & Voice Generator Online</title>
-  <meta name="description" content="Kineo is an AI-powered cartoon video, image, and voice generator that lets you create custom animated videos, images, and voices directly from text prompts." />
+  <meta name="description" content="Kineo is a text-to-cartoon video, AI image generator, and voice creation tool capable of generating videos up to 1 Hour+ in up to 8K Ultra quality with full commercial use." />
   <meta name="author" content="Kineo" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="googlebot" content="index, follow" />
@@ -22,14 +22,14 @@
   <meta property="og:locale" content="en_US" />
   <meta property="og:site_name" content="Kineo" />
   <meta property="og:title" content="Kineo — AI Cartoon Video, Image & Voice Generator Online" />
-  <meta property="og:description" content="Kineo is an AI-powered cartoon video, image, and voice generator that lets you create custom animated videos, images, and voices directly from text prompts." />
+  <meta property="og:description" content="Kineo is a text-to-cartoon video, AI image generator, and voice creation tool capable of generating videos up to 1 Hour+ in up to 8K Ultra quality with full commercial use." />
   <meta property="og:url" content="https://kineo.live/" />
   <meta property="og:image" content="https://kineo.live/logo.png" />
   <meta property="og:image:alt" content="Kineo AI Cartoon Video, Image & Voice Generator" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Kineo — AI Cartoon Video, Image & Voice Generator Online" />
-  <meta name="twitter:description" content="Kineo is an AI-powered cartoon video, image, and voice generator that lets you create custom animated videos, images, and voices directly from text prompts." />
+  <meta name="twitter:description" content="Kineo is a text-to-cartoon video, AI image generator, and voice creation tool capable of generating videos up to 1 Hour+ in up to 8K Ultra quality with full commercial use." />
   <meta name="twitter:image" content="https://kineo.live/logo.png" />
 
   <script type="application/ld+json">
@@ -65,7 +65,7 @@
         "operatingSystem": "Web",
         "inLanguage": "en",
         "publisher": { "@id": "https://kineo.live/#organization" },
-        "description": "Kineo is an AI-powered cartoon video, image, and voice generator that lets you create custom animated videos, images, and voices directly from text prompts.",
+        "description": "Kineo is a text-to-cartoon video, AI image generator, and voice creation tool capable of generating videos up to 1 Hour+ in up to 8K Ultra quality with full commercial use.",
         "featureList": [
           "Text to Cartoon Video Generation up to 8K",
           "AI Image Generator",
@@ -90,7 +90,7 @@
             "name": "What can I create with Kineo?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Kineo is an AI-powered cartoon video, image, and voice generator that lets you create custom animated videos, images, and voices directly from text prompts."
+              "text": "Kineo is a text-to-cartoon video, AI image generator, and voice creation tool capable of generating videos up to 1 Hour+ in up to 8K Ultra quality with full commercial use."
             }
           },
           {
@@ -163,6 +163,7 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       line-height: 1.5;
       overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -340,7 +341,7 @@
       background: var(--bg-subtle);
       padding: 0 15px;
       font-family: inherit;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 500;
       color: var(--text-primary);
     }
@@ -963,7 +964,7 @@
       background: var(--bg-subtle);
       padding: 14px 16px;
       font-family: inherit;
-      font-size: 15px;
+      font-size: 16px;
     }
 
     .prompt-textarea::-webkit-resizer { display: none; }
@@ -1145,7 +1146,7 @@
       background: var(--bg-subtle);
       padding: 0 18px;
       font-family: inherit;
-      font-size: 14.5px;
+      font-size: 16px;
     }
 
     .help-input-field:focus, .help-input-field:focus-visible { background: #ffffff; border-color: var(--border-medium); outline: none; }
@@ -1166,8 +1167,74 @@
 
     .help-send-btn.ready { background: var(--accent-black); color: #ffffff; }
 
+    .profile-topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
     .profile-page-title { font-size: clamp(24px, 4vw, 30px); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 2px; }
-    .profile-page-sub { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 20px; }
+    .profile-page-sub { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 0; }
+
+    .profile-menu-wrap { position: relative; flex-shrink: 0; }
+
+    .profile-hamburger-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      color: #000000;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(15, 17, 21, 0.04);
+      transition: background-color 0.15s ease;
+    }
+
+    .profile-hamburger-btn:hover { background: var(--bg-subtle); }
+
+    .profile-dropdown-menu {
+      position: absolute;
+      top: 48px;
+      right: 0;
+      min-width: 210px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      box-shadow: var(--shadow-float);
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      z-index: 50;
+    }
+
+    .profile-dropdown-menu.open { display: flex; }
+
+    .profile-dropdown-item {
+      width: 100%;
+      background: none;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f1115;
+      text-decoration: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: background-color 0.12s ease;
+    }
+
+    .profile-dropdown-item:hover { background: var(--bg-subtle); }
+
     .profile-avatar-block { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 20px; }
 
     .letter-avatar-circle {
@@ -1217,7 +1284,7 @@
     .detail-value { font-size: 15px; font-weight: 700; color: var(--text-primary); word-break: break-word; }
 
     .logout-action-btn {
-      margin: 18px auto 14px;
+      margin: 18px auto 24px;
       background: none;
       border: none;
       font-family: inherit;
@@ -1232,79 +1299,6 @@
       width: fit-content;
       padding: 4px 6px;
     }
-
-    /* Profile Legal Links: Mobile (T&C & Contact side-by-side, Privacy below centered) | PC (all 3 in one centered line) */
-    .profile-legal-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      column-gap: 20px;
-      row-gap: 10px;
-      margin: 6px auto 24px;
-      width: 100%;
-      max-width: 340px;
-    }
-
-    .profile-legal-link-btn,
-    .profile-legal-link-anchor {
-      background: none;
-      border: none;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 800;
-      color: #0f1115;
-      text-decoration: none;
-      cursor: pointer;
-      padding: 4px 6px;
-      white-space: nowrap;
-      transition: opacity 0.15s ease;
-    }
-
-    .profile-legal-link-privacy {
-      flex-basis: 100%;
-      text-align: center;
-    }
-
-    @media (min-width: 768px) {
-      .profile-legal-links {
-        max-width: none;
-        flex-wrap: nowrap;
-        column-gap: 28px;
-      }
-      .profile-legal-link-privacy {
-        flex-basis: auto;
-      }
-    }
-
-    .profile-legal-link-btn:hover,
-    .profile-legal-link-anchor:hover {
-      opacity: 0.7;
-      text-decoration: underline;
-    }
-
-    .legal-doc-box {
-      background: #f6f7f9;
-      border: 1px solid #e5e8ef;
-      border-radius: 14px;
-      padding: 14px 16px;
-      max-height: 62dvh;
-      overflow-y: auto;
-      font-size: 13px;
-      line-height: 1.6;
-      color: #0f1115;
-      text-align: left;
-    }
-
-    .legal-doc-box h4 {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: #0f1115;
-      margin: 12px 0 4px;
-    }
-
-    .legal-doc-box h4:first-child { margin-top: 0; }
-    .legal-doc-box p { margin: 0 0 8px; color: #2b303a; }
 
     .kineo-terms-gate {
       width: 100%;
@@ -1438,7 +1432,7 @@
       border-radius: 14px;
       padding: 12px 14px;
       font-family: inherit;
-      font-size: 14.5px;
+      font-size: 16px;
       resize: none;
     }
 
@@ -1525,8 +1519,6 @@
       flex-direction: column;
     }
 
-    .modal-card.legal-modal-card { max-width: 560px; }
-
     .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .modal-title { font-size: 18px; font-weight: 800; color: #0f1115; }
 
@@ -1563,7 +1555,7 @@
       border: 1px solid var(--border-light);
       padding: 0 14px;
       font-family: inherit;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 600;
     }
 
@@ -1610,12 +1602,12 @@
     <div class="login-center">
       <img src="https://kineo.live/logo.png" alt="Kineo Logo" class="login-logo-img" />
       <h1 id="authMainHeading" class="login-title">Welcome to Kineo</h1>
-      <p id="authMainSubtitle" class="login-subtitle">Kineo is an AI-powered cartoon video, image, and voice generator that lets you create custom animated videos, images, and voices directly from text prompts.</p>
+      <p id="authMainSubtitle" class="login-subtitle">Turn your ideas and scripts into cartoon videos — log in for the full experience.</p>
     </div>
 
     <div class="login-bottom">
       <p class="login-desc">
-        Kineo is an AI-powered cartoon video, image, and voice generator that lets you create custom animated videos, images, and voices directly from text prompts.
+        Kineo is a text-to-cartoon video, AI image generator, and voice creation tool capable of generating videos up to 1 Hour+ in up to 8K Ultra quality with full commercial use.
       </p>
 
       <button id="welcomeAuthTriggerBtn" type="button" class="welcome-entry-trigger-btn">
@@ -2134,8 +2126,28 @@
     <!-- ==================== PROFILE TAB ==================== -->
     <section id="tabProfile" class="tab-container" role="tabpanel">
       <div id="profileOverviewView">
-        <h2 class="profile-page-title">Profile</h2>
-        <p class="profile-page-sub">Manage your account</p>
+        <div class="profile-topbar">
+          <div>
+            <h2 class="profile-page-title">Profile</h2>
+            <p class="profile-page-sub">Manage your account</p>
+          </div>
+
+          <div class="profile-menu-wrap">
+            <button id="profileHamburgerBtn" type="button" class="profile-hamburger-btn" aria-label="Open menu" aria-expanded="false" aria-controls="profileDropdownMenu">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+
+            <div id="profileDropdownMenu" class="profile-dropdown-menu" role="menu">
+              <button id="profileTermsBtn" type="button" class="profile-dropdown-item" role="menuitem">Terms & Conditions</button>
+              <button id="profilePrivacyBtn" type="button" class="profile-dropdown-item" role="menuitem">Privacy Policy</button>
+              <a id="profileContactUsLink" href="https://t.me/TheKineo" target="_blank" rel="noopener noreferrer" class="profile-dropdown-item" role="menuitem">Contact Us</a>
+            </div>
+          </div>
+        </div>
 
         <div class="profile-avatar-block">
           <div id="profileLetterAvatar" class="letter-avatar-circle">K</div>
@@ -2175,12 +2187,6 @@
           </svg>
           <span>Log out</span>
         </button>
-
-        <div class="profile-legal-links" aria-label="Legal and Support Links">
-          <button id="profileTermsBtn" type="button" class="profile-legal-link-btn">Terms & Conditions</button>
-          <a id="profileContactUsLink" href="https://t.me/TheKineo" target="_blank" rel="noopener noreferrer" class="profile-legal-link-anchor">Contact Us</a>
-          <button id="profilePrivacyBtn" type="button" class="profile-legal-link-btn profile-legal-link-privacy">Privacy Policy</button>
-        </div>
       </div>
 
       <div id="editProfileView" class="edit-profile-view">
@@ -2428,25 +2434,29 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>${title} — Kineo</title>
   <link rel="icon" type="image/png" href="https://kineo.live/favicon.png" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: #ffffff;
       color: #0f1115;
       line-height: 1.65;
-      padding: 36px 20px 64px;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
     }
-    .wrap { max-width: 780px; margin: 0 auto; }
+    body { padding: clamp(20px, 5vw, 40px) clamp(16px, 4vw, 24px) 64px; }
+    .wrap { width: 100%; max-width: 780px; margin: 0 auto; }
     .brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 24px; text-decoration: none; color: #0f1115; font-weight: 800; font-size: 20px; }
     .brand img { width: 32px; height: 32px; object-fit: contain; }
-    h1 { font-size: clamp(28px, 4.5vw, 38px); font-weight: 800; letter-spacing: -0.03em; color: #0f1115; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid #e7e9ee; }
+    h1 { font-size: clamp(24px, 4.5vw, 38px); font-weight: 800; letter-spacing: -0.03em; color: #0f1115; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid #e7e9ee; }
     h4 { font-size: 16px; font-weight: 800; color: #0f1115; margin: 22px 0 6px; }
-    p { font-size: 14.5px; color: #2b303a; margin-bottom: 12px; }
+    p { font-size: 14.5px; color: #2b303a; margin-bottom: 12px; word-break: break-word; }
     a { color: #0f1115; font-weight: 700; }
   </style>
 </head>
@@ -2556,6 +2566,27 @@
 
     document.querySelectorAll(".modal-backdrop").forEach((backdrop) => backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModal(backdrop.id); }));
     document.querySelectorAll("[data-close-modal]").forEach((btn) => btn.addEventListener("click", () => closeModal(btn.dataset.closeModal)));
+
+    function closeProfileDropdownMenu() {
+      const menu = document.getElementById("profileDropdownMenu");
+      const btn = document.getElementById("profileHamburgerBtn");
+      if (menu) menu.classList.remove("open");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    }
+
+    function toggleProfileDropdownMenu(e) {
+      e.stopPropagation();
+      const menu = document.getElementById("profileDropdownMenu");
+      const btn = document.getElementById("profileHamburgerBtn");
+      if (!menu || !btn) return;
+      const isOpen = menu.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    document.addEventListener("click", (e) => {
+      const wrap = e.target.closest(".profile-menu-wrap");
+      if (!wrap) closeProfileDropdownMenu();
+    });
 
     function clearPendingHelpReplyTimer() {
       if (helpReplyTimer) { clearTimeout(helpReplyTimer); helpReplyTimer = null; }
@@ -2866,7 +2897,7 @@
       loginScreenEl.classList.remove("auth-form-active");
       welcomeAuthTriggerBtn.style.display = "inline-flex";
       document.getElementById("authMainHeading").textContent = "Welcome to Kineo";
-      document.getElementById("authMainSubtitle").textContent = "Kineo is an AI-powered cartoon video, image, and voice generator that lets you create custom animated videos, images, and voices directly from text prompts.";
+      document.getElementById("authMainSubtitle").textContent = "Turn your ideas and scripts into cartoon videos — log in for the full experience.";
     }
 
     function setAuthMode(mode) {
@@ -3024,6 +3055,7 @@
       const nextTab = ["home", "subscription", "create", "help", "profile"].includes(tabName) ? tabName : "home";
       if (prevTab === "help" && nextTab !== "help") clearPendingHelpReplyTimer();
       activeHelpTab = nextTab;
+      closeProfileDropdownMenu();
 
       const tabMap = { home: "tabHome", subscription: "tabSubscription", create: "tabCreate", help: "tabHelp", profile: "tabProfile" };
       const isHelpTab = nextTab === "help";
@@ -3611,6 +3643,7 @@
     }
 
     function openEditProfileView() {
+      closeProfileDropdownMenu();
       const profile = getUserProfileStore();
       selectedEditGender = profile.gender;
       document.getElementById("editLockedEmail").textContent = profile.email;
@@ -3759,8 +3792,10 @@
     document.querySelectorAll('[data-action="edit-profile"]').forEach((el) => el.addEventListener("click", openEditProfileView));
     document.getElementById("openEditProfileBtn").addEventListener("click", openEditProfileView);
     document.getElementById("logoutBtn").addEventListener("click", logoutCurrentUser);
-    document.getElementById("profileTermsBtn").addEventListener("click", () => openLegalInNewTab("Terms & Conditions", TERMS_PAGE_CONTENT));
-    document.getElementById("profilePrivacyBtn").addEventListener("click", () => openLegalInNewTab("Privacy Policy", PRIVACY_PAGE_CONTENT));
+    document.getElementById("profileHamburgerBtn").addEventListener("click", toggleProfileDropdownMenu);
+    document.getElementById("profileTermsBtn").addEventListener("click", () => { closeProfileDropdownMenu(); openLegalInNewTab("Terms & Conditions", TERMS_PAGE_CONTENT); });
+    document.getElementById("profilePrivacyBtn").addEventListener("click", () => { closeProfileDropdownMenu(); openLegalInNewTab("Privacy Policy", PRIVACY_PAGE_CONTENT); });
+    document.getElementById("profileContactUsLink").addEventListener("click", closeProfileDropdownMenu);
     document.getElementById("closeEditProfileBackBtn").addEventListener("click", closeEditProfileView);
     document.getElementById("cancelEditProfileBtn").addEventListener("click", closeEditProfileView);
     document.getElementById("saveProfileBtn").addEventListener("click", saveProfileEdits);
@@ -3771,3 +3806,4 @@
   </script>
 </body>
 </html>
+```[cite: 2, 3]
