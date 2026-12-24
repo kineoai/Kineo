@@ -4,116 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light only" />
-  <meta name="supported-color-schemes" content="light" />
   <meta name="theme-color" content="#ffffff" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="mobile-web-app-capable" content="yes" />
 
   <title>Kineo — AI Cartoon Video, Image & Voice Generator Online</title>
   <meta name="description" content="Kineo is an AI-powered cartoon video, image, and voice generator that lets you create custom animated videos, images, and voices directly from text prompts." />
-  <meta name="author" content="Kineo" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <meta name="googlebot" content="index, follow" />
   <link rel="canonical" href="https://kineo.live/" />
-  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://kineo.live/sitemap.xml" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:locale" content="en_US" />
   <meta property="og:site_name" content="Kineo" />
   <meta property="og:title" content="Kineo — AI Cartoon Video, Image & Voice Generator Online" />
   <meta property="og:description" content="Kineo is an AI-powered cartoon video, image, and voice generator that lets you create custom animated videos, images, and voices directly from text prompts." />
   <meta property="og:url" content="https://kineo.live/" />
   <meta property="og:image" content="https://kineo.live/logo.png" />
-  <meta property="og:image:alt" content="Kineo AI Cartoon Video, Image & Voice Generator" />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Kineo — AI Cartoon Video, Image & Voice Generator Online" />
-  <meta name="twitter:description" content="Kineo is an AI-powered cartoon video, image, and voice generator that lets you create custom animated videos, images, and voices directly from text prompts." />
-  <meta name="twitter:image" content="https://kineo.live/logo.png" />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://kineo.live/#organization",
-        "name": "Kineo",
-        "url": "https://kineo.live/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://kineo.live/logo.png"
-        },
-        "email": "support@kineo.live",
-        "sameAs": ["https://t.me/thekineo"]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://kineo.live/#website",
-        "url": "https://kineo.live/",
-        "name": "Kineo",
-        "inLanguage": "en",
-        "publisher": { "@id": "https://kineo.live/#organization" }
-      },
-      {
-        "@type": "SoftwareApplication",
-        "@id": "https://kineo.live/#app",
-        "name": "Kineo",
-        "url": "https://kineo.live/",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web",
-        "inLanguage": "en",
-        "publisher": { "@id": "https://kineo.live/#organization" },
-        "description": "Kineo is an AI-powered cartoon video, image, and voice generator that lets you create custom animated videos, images, and voices directly from text prompts.",
-        "featureList": [
-          "Text to Cartoon Video Generation up to 8K",
-          "AI Image Generator",
-          "AI Text-to-Voice Generation",
-          "Commercial Use Rights"
-        ],
-        "offers": {
-          "@type": "AggregateOffer",
-          "priceCurrency": "INR",
-          "lowPrice": "100",
-          "highPrice": "1500",
-          "offerCount": "3",
-          "availability": "https://schema.org/InStock"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://kineo.live/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What can I create with Kineo?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Kineo is an AI-powered cartoon video, image, and voice generator that lets you create custom animated videos, images, and voices directly from text prompts."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are AI voices and cartoon videos allowed for commercial use?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, active subscribers receive commercial usage rights for generated cartoon videos, images, and AI voice outputs within policy limits."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are there hidden charges or auto-debit fees?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Listed prices (Monthly ₹100, Yearly ₹1,000, Lifetime ₹1,500) are GST-inclusive with no autopay or hidden charges."
-            }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
 
   <link rel="icon" type="image/png" href="https://kineo.live/favicon.png" />
   <link rel="apple-touch-icon" href="https://kineo.live/logo.png" />
@@ -168,6 +71,7 @@
 
     :focus-visible { outline: none; }
 
+    /* Auth Screen */
     .login-screen {
       width: 100%;
       min-height: 100dvh;
@@ -204,11 +108,7 @@
       margin-bottom: 18px;
     }
 
-    .login-screen.auth-form-active .login-logo-img {
-      width: 54px;
-      height: 54px;
-      margin-bottom: 8px;
-    }
+    .login-screen.auth-form-active .login-logo-img { width: 54px; height: 54px; margin-bottom: 8px; }
 
     .login-title {
       font-size: clamp(28px, 4.5vw, 38px);
@@ -218,16 +118,9 @@
       margin-bottom: 10px;
     }
 
-    .login-screen.auth-form-active .login-title {
-      font-size: clamp(24px, 4vw, 30px);
-      margin-bottom: 4px;
-    }
+    .login-screen.auth-form-active .login-title { font-size: clamp(24px, 4vw, 30px); margin-bottom: 4px; }
 
-    .login-subtitle {
-      font-size: clamp(15px, 2vw, 17px);
-      color: var(--text-secondary);
-      max-width: 390px;
-    }
+    .login-subtitle { font-size: clamp(15px, 2vw, 17px); color: var(--text-secondary); max-width: 390px; }
 
     .login-screen.auth-form-active .login-subtitle,
     .login-screen.auth-form-active .login-desc { display: none; }
@@ -245,12 +138,7 @@
 
     .login-screen.auth-form-active .login-bottom { margin-top: 0; }
 
-    .login-desc {
-      font-size: clamp(13px, 1.7vw, 14.5px);
-      color: var(--text-secondary);
-      max-width: 410px;
-      margin-bottom: 4px;
-    }
+    .login-desc { font-size: clamp(13px, 1.7vw, 14.5px); color: var(--text-secondary); max-width: 410px; margin-bottom: 4px; }
 
     .welcome-entry-trigger-btn {
       width: 100%;
@@ -345,11 +233,7 @@
       color: var(--text-primary);
     }
 
-    .auth-input:focus, .auth-input:focus-visible {
-      background: #ffffff;
-      border-color: var(--border-medium);
-      outline: none;
-    }
+    .auth-input:focus, .auth-input:focus-visible { background: #ffffff; border-color: var(--border-medium); outline: none; }
 
     .auth-password-wrap { position: relative; display: flex; align-items: center; }
     .auth-password-wrap .auth-input { padding-right: 54px; }
@@ -367,24 +251,10 @@
     }
 
     .auth-forgot-row { display: flex; justify-content: flex-end; margin-top: -2px; }
-
-    .auth-forgot-btn {
-      background: none;
-      border: none;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      cursor: pointer;
-    }
-
+    .auth-forgot-btn { background: none; border: none; font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--text-secondary); cursor: pointer; }
     .auth-forgot-btn:hover { color: var(--text-primary); text-decoration: underline; }
 
-    .turnstile-signup-wrap {
-      display: flex;
-      justify-content: center;
-      margin-top: 2px;
-    }
+    .turnstile-signup-wrap { display: flex; justify-content: center; margin-top: 2px; }
 
     .auth-submit-btn, .btn-primary-pill {
       width: 100%;
@@ -424,17 +294,10 @@
       gap: 8px;
     }
 
-    .auth-status-msg {
-      min-height: 18px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--danger-red);
-      text-align: center;
-      max-width: 400px;
-    }
-
+    .auth-status-msg { min-height: 18px; font-size: 13px; font-weight: 600; color: var(--danger-red); text-align: center; max-width: 400px; }
     .auth-status-msg.success { color: var(--success-green); }
 
+    /* Main App */
     .main-app {
       width: 100%;
       min-height: 100dvh;
@@ -455,7 +318,6 @@
     }
 
     #tabSubscription { max-width: 980px; }
-
     .tab-container.active { display: block; animation: fadeInTab 0.18s ease-out; }
 
     .tab-container.help-full-bleed {
@@ -510,22 +372,8 @@
     }
 
     .showcase-section { margin-bottom: 30px; }
-
-    .showcase-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .showcase-tag {
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      color: var(--text-primary);
-    }
-
+    .showcase-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .showcase-tag { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; color: var(--text-primary); }
     .showcase-nav-group { display: none; align-items: center; gap: 6px; }
     @media (min-width: 768px) { .showcase-nav-group { display: inline-flex; } }
 
@@ -634,20 +482,18 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background-color 0.15s ease, transform 0.12s ease;
     }
 
     .audio-play-btn:hover { background: var(--accent-hover); }
-    .audio-play-btn:active { transform: scale(0.95); }
     .audio-play-btn .icon-pause { display: none; }
     .audio-card.is-playing .audio-play-btn .icon-play { display: none; }
     .audio-card.is-playing .audio-play-btn .icon-pause { display: block; }
 
     .audio-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-    .audio-card-label { font-size: 15px; font-weight: 800; color: var(--text-primary); line-height: 1.2; letter-spacing: -0.01em; }
-    .audio-card-sub { font-size: 12.5px; font-weight: 500; color: var(--text-secondary); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .audio-card-label { font-size: 15px; font-weight: 800; color: var(--text-primary); line-height: 1.2; }
+    .audio-card-sub { font-size: 12.5px; font-weight: 500; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .audio-progress-wrap { margin-top: 6px; padding: 4px 0; cursor: pointer; }
-    .audio-progress-track { width: 100%; height: 6px; border-radius: var(--radius-pill); background: #e2e5ec; position: relative; overflow: hidden; }
+    .audio-progress-track { width: 100%; height: 6px; border-radius: var(--radius-pill); background: #e2e5ec; overflow: hidden; }
     .audio-progress-fill { width: 0%; height: 100%; border-radius: var(--radius-pill); background: var(--accent-black); transition: width 0.08s linear; }
 
     .audio-use-btn {
@@ -661,17 +507,11 @@
       font-size: 12.5px;
       font-weight: 800;
       letter-spacing: 0.03em;
-      text-transform: uppercase;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background-color 0.15s ease, transform 0.12s ease;
     }
 
-    .audio-use-btn:hover { background: var(--accent-hover); }
-    .audio-use-btn:active { transform: scale(0.96); }
-
     .try-kineo-wrap { display: flex; justify-content: center; margin: 8px 0 12px; }
-
     .try-kineo-pill-btn {
       height: 48px;
       padding: 0 36px;
@@ -682,18 +522,13 @@
       font-family: inherit;
       font-size: 15px;
       font-weight: 700;
-      letter-spacing: -0.01em;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       box-shadow: var(--shadow-card);
-      transition: background-color 0.15s ease, transform 0.12s ease;
     }
-
-    .try-kineo-pill-btn:hover { background: var(--accent-hover); }
-    .try-kineo-pill-btn:active { transform: scale(0.98); }
 
     .loop-timer-banner.hidden, .pricing-section-wrap.hidden { display: none; }
 
@@ -713,16 +548,8 @@
     }
 
     .timer-digits { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--accent-indigo); }
-
     .sub-hero-wrap { text-align: center; margin-bottom: 26px; }
-
-    .sub-hero-title {
-      font-size: clamp(28px, 4.5vw, 38px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 6px;
-    }
-
+    .sub-hero-title { font-size: clamp(28px, 4.5vw, 38px); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 6px; }
     .sub-hero-sub { font-size: 15.5px; color: var(--text-secondary); }
 
     .active-plan-banner {
@@ -736,38 +563,14 @@
 
     .active-plan-banner.visible { display: block; }
     .active-plan-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
-
-    .pro-pill-badge {
-      background: var(--accent-indigo);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-    }
-
-    .live-dot-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--success-green);
-    }
-
+    .pro-pill-badge { background: var(--accent-indigo); color: #ffffff; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; padding: 4px 10px; border-radius: var(--radius-pill); }
+    .live-dot-status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--success-green); }
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success-green); }
 
     .benefits-list { display: grid; grid-template-columns: 1fr; gap: 11px; margin-bottom: 24px; }
-
     @media (min-width: 640px) {
       .benefits-list { grid-template-columns: repeat(2, 1fr); }
-      .benefit-row-card.centered-last {
-        grid-column: 1 / -1;
-        justify-self: center;
-        width: 100%;
-        max-width: 390px;
-      }
+      .benefit-row-card.centered-last { grid-column: 1 / -1; justify-self: center; width: 100%; max-width: 390px; }
     }
 
     .benefit-row-card {
@@ -781,31 +584,12 @@
       box-shadow: 0 1px 4px rgba(15, 17, 21, 0.02);
     }
 
-    .benefit-icon-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--bg-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
+    .benefit-icon-box { width: 42px; height: 42px; border-radius: 12px; background: var(--bg-subtle); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .benefit-title { font-size: 15px; font-weight: 700; line-height: 1.3; }
     .benefit-sub { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
 
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-      align-items: stretch;
-      margin-top: 12px;
-    }
-
-    @media (min-width: 820px) {
-      .pricing-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: center; }
-    }
+    .pricing-grid { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: stretch; margin-top: 12px; }
+    @media (min-width: 820px) { .pricing-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: center; } }
 
     .plan-card {
       position: relative;
@@ -821,17 +605,8 @@
     }
 
     .plan-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-float); }
-
-    .plan-card.recommended {
-      border: 2px solid var(--accent-indigo);
-      background: linear-gradient(180deg, #f8f9ff 0%, #ffffff 34%);
-      box-shadow: 0 12px 30px rgba(79, 70, 229, 0.12);
-    }
-
-    @media (min-width: 820px) {
-      .plan-card.recommended { padding: 34px 24px 28px; transform: scale(1.03); }
-      .plan-card.recommended:hover { transform: scale(1.03) translateY(-3px); }
-    }
+    .plan-card.recommended { border: 2px solid var(--accent-indigo); background: linear-gradient(180deg, #f8f9ff 0%, #ffffff 34%); box-shadow: 0 12px 30px rgba(79, 70, 229, 0.12); }
+    @media (min-width: 820px) { .plan-card.recommended { padding: 34px 24px 28px; transform: scale(1.03); } }
 
     .recommended-badge {
       position: absolute;
@@ -843,115 +618,30 @@
       font-size: 11.5px;
       font-weight: 800;
       letter-spacing: 0.06em;
-      text-transform: uppercase;
       padding: 5px 14px;
       border-radius: var(--radius-pill);
       white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
     }
 
-    .discount-pill {
-      display: inline-block;
-      align-self: center;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-light);
-      color: var(--text-primary);
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      padding: 4px 12px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 12px;
-    }
-
-    .plan-name { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
-    .plan-price-strike { font-size: 16px; font-weight: 600; color: var(--text-tertiary); text-decoration: line-through; margin-bottom: 2px; }
-    .plan-price-current { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--text-primary); }
-    .plan-price-period { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-top: 4px; margin-bottom: 18px; }
+    .discount-pill { display: inline-block; align-self: center; background: var(--bg-subtle); border: 1px solid var(--border-light); font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: var(--radius-pill); margin-bottom: 12px; }
+    .plan-name { font-size: 19px; font-weight: 800; margin-bottom: 10px; }
+    .plan-price-strike { font-size: 16px; font-weight: 600; color: var(--text-tertiary); text-decoration: line-through; }
+    .plan-price-current { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+    .plan-price-period { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin: 4px 0 18px; }
     .plan-divider { height: 1px; background: var(--border-light); margin-bottom: 16px; }
-
-    .plan-features-list {
-      list-style: none;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 22px;
-      flex: 1;
-    }
-
-    .plan-features-list li {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .plan-features-list li svg { flex-shrink: 0; color: var(--accent-black); }
+    .plan-features-list { list-style: none; text-align: left; display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; flex: 1; }
+    .plan-features-list li { display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 600; }
     .activation-link-wrap { text-align: center; margin-top: 22px; }
+    .activation-link-btn { background: none; border: none; font-family: inherit; font-size: 14px; font-weight: 700; color: var(--text-secondary); cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
 
-    .activation-link-btn {
-      background: none;
-      border: none;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .activation-link-btn:hover { color: var(--text-primary); }
-
-    .studio-mode-switch-wrap {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .studio-mode-switch {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-light);
-      padding: 4px;
-      border-radius: var(--radius-pill);
-      width: 100%;
-      max-width: 340px;
-      margin: 0 auto;
-    }
-
-    .studio-mode-btn {
-      height: 36px;
-      border: none;
-      border-radius: var(--radius-pill);
-      background: transparent;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
+    /* Studio */
+    .studio-mode-switch-wrap { width: 100%; display: flex; justify-content: center; margin-bottom: 16px; }
+    .studio-mode-switch { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--bg-subtle); border: 1px solid var(--border-light); padding: 4px; border-radius: var(--radius-pill); width: 100%; max-width: 340px; }
+    .studio-mode-btn { height: 36px; border: none; border-radius: var(--radius-pill); background: transparent; font-family: inherit; font-size: 13px; font-weight: 700; color: var(--text-secondary); cursor: pointer; }
     .studio-mode-btn.active { background: var(--accent-black); color: #ffffff; }
-
     .studio-heading { font-size: clamp(22px, 3.6vw, 28px); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 4px; }
     .studio-sub { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 16px; }
-
-    .studio-composer-card {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: var(--shadow-card);
-    }
+    .studio-composer-card { background: #ffffff; border: 1px solid var(--border-light); border-radius: 22px; padding: 18px; box-shadow: var(--shadow-card); }
 
     .prompt-textarea {
       width: 100%;
@@ -966,37 +656,21 @@
       font-size: 15px;
     }
 
-    .prompt-textarea::-webkit-resizer { display: none; }
-
     .prompt-textarea.html-paste-mode {
       min-height: 210px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 13px;
       line-height: 1.5;
       white-space: pre;
       overflow-x: auto;
-      tab-size: 2;
     }
 
-    .prompt-textarea:focus, .prompt-textarea:focus-visible { background: #ffffff; border-color: var(--border-light); outline: none; }
+    .prompt-textarea:focus { background: #ffffff; outline: none; }
     .section-mini-label { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); margin: 14px 0 8px; display: block; }
-
     .ratio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
     @media (min-width: 560px) { .ratio-grid { grid-template-columns: repeat(4, 1fr); } }
 
-    .ratio-btn {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 13px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      cursor: pointer;
-      font-family: inherit;
-      text-align: left;
-    }
-
+    .ratio-btn { background: #ffffff; border: 1px solid var(--border-light); border-radius: 13px; padding: 10px 12px; display: flex; align-items: center; gap: 9px; cursor: pointer; font-family: inherit; text-align: left; }
     .ratio-btn.active, .quality-btn.active, .audio-option-btn.active { background: #f2f4f7; border-color: var(--accent-black); }
     .ratio-box-inner { border: 1.5px solid var(--text-primary); border-radius: 3px; display: block; }
     .ratio-text-main { font-size: 13px; font-weight: 700; }
@@ -1004,37 +678,12 @@
 
     .quality-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
     @media (min-width: 640px) { .quality-grid { grid-template-columns: repeat(6, 1fr); } }
-
-    .quality-btn {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 13px;
-      padding: 10px 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
+    .quality-btn { background: #ffffff; border: 1px solid var(--border-light); border-radius: 13px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; font-family: inherit; }
     .quality-btn-main { font-size: 13.5px; font-weight: 800; }
     .quality-btn-sub { font-size: 10.5px; font-weight: 600; color: var(--text-secondary); }
 
     .audio-options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-
-    .audio-option-btn {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 13px;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-primary);
-      cursor: pointer;
-      text-align: center;
-    }
+    .audio-option-btn { background: #ffffff; border: 1px solid var(--border-light); border-radius: 13px; padding: 10px 12px; font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
 
     .studio-feedback { display: none; margin-top: 10px; font-size: 13.5px; font-weight: 600; word-break: break-word; }
     .studio-feedback.error { display: block; color: var(--danger-red); }
@@ -1052,172 +701,123 @@
       font-size: 13.5px;
       font-weight: 600;
     }
+
     .audio-unavailable-notice.visible { display: flex; }
     .audio-unavailable-notice svg { width: 18px; height: 18px; flex-shrink: 0; stroke: currentColor; fill: none; }
 
-    .generation-progress-box {
-      display: none;
-      margin-top: 14px;
-      background: #f8f9fb;
-      border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 15px 16px;
-    }
-
+    .generation-progress-box { display: none; margin-top: 14px; background: #f8f9fb; border: 1px solid var(--border-light); border-radius: 16px; padding: 15px 16px; }
     .generation-progress-box.active { display: block; }
-    .progress-top-row { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700; margin-bottom: 10px; gap: 10px; }
+    .progress-top-row { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700; margin-bottom: 10px; }
     .progress-track { width: 100%; height: 10px; background: #e5e8ef; border-radius: var(--radius-pill); overflow: hidden; }
     .progress-fill { width: 0%; height: 100%; background: var(--accent-black); transition: width 0.25s ease; }
     .progress-subnote { font-size: 12.5px; font-weight: 600; color: var(--text-secondary); margin-top: 8px; }
 
-    .help-header {
-      padding: 12px 18px;
-      background: #ffffff;
-      border-bottom: 1px solid var(--border-light);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-      z-index: 10;
-    }
-
+    /* Help Chat */
+    .help-header { padding: 12px 18px; background: #ffffff; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
     .help-header-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+    .help-avatar-wrap { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: #eef2ff; border: 1px solid var(--border-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .help-title-row { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 800; }
+    .help-status-row { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--success-green); }
 
-    .help-avatar-wrap {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      overflow: hidden;
-      background: #eef2ff;
-      border: 1px solid var(--border-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .help-title-row { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 800; line-height: 1.25; }
-    .help-status-row { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--success-green); line-height: 1.25; }
-
-    .chat-messages-area {
-      flex: 1 1 auto;
-      min-height: 0;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      touch-action: pan-y;
-      overscroll-behavior: contain;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .chat-bubble-row { display: flex; flex-direction: column; max-width: 82%; flex-shrink: 0; }
+    .chat-messages-area { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .chat-bubble-row { display: flex; flex-direction: column; max-width: 82%; }
     .chat-bubble-row.ai { align-self: flex-start; }
     .chat-bubble-row.user { align-self: flex-end; }
-
     .chat-bubble { padding: 12px 15px; border-radius: 16px; font-size: 14.5px; line-height: 1.45; word-break: break-word; white-space: pre-line; }
     .chat-bubble-row.ai .chat-bubble { background: var(--bg-subtle); border-bottom-left-radius: 4px; }
     .chat-bubble-row.user .chat-bubble { background: var(--accent-black); color: #ffffff; border-bottom-right-radius: 4px; }
-    .chat-bubble a.tg-support-link { color: var(--accent-indigo); font-weight: 700; text-decoration: underline; word-break: break-all; }
+    .chat-bubble a.tg-support-link { color: var(--accent-indigo); font-weight: 700; text-decoration: underline; }
     .chat-time-stamp { font-size: 11px; color: var(--text-tertiary); margin-top: 4px; padding: 0 4px; }
     .chat-bubble-row.user .chat-time-stamp { text-align: right; }
 
-    .help-input-bar {
-      position: relative;
-      flex-shrink: 0;
-      width: 100%;
-      padding: 8px 12px;
-      background: #ffffff;
-      border-top: 1px solid var(--border-light);
+    .help-input-bar { flex-shrink: 0; width: 100%; padding: 8px 12px; background: #ffffff; border-top: 1px solid var(--border-light); display: flex; align-items: center; gap: 10px; }
+    .help-input-field { flex: 1; min-width: 0; height: 44px; border-radius: var(--radius-pill); border: 1px solid var(--border-light); background: var(--bg-subtle); padding: 0 18px; font-family: inherit; font-size: 14.5px; }
+    .help-input-field:focus { background: #ffffff; border-color: var(--border-medium); outline: none; }
+    .help-send-btn { width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; border: none; background: #e5e7eb; color: #6b7280; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .help-send-btn.ready { background: var(--accent-black); color: #ffffff; }
+
+    /* Profile Header + Premium Borderless 3-Line Hamburger Menu */
+    .profile-header-row {
       display: flex;
-      align-items: center;
-      gap: 10px;
-      z-index: 15;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
     }
 
-    .help-input-field {
-      flex: 1;
-      min-width: 0;
-      height: 44px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-light);
-      background: var(--bg-subtle);
-      padding: 0 18px;
-      font-family: inherit;
-      font-size: 14.5px;
-    }
+    .profile-page-title { font-size: clamp(24px, 4vw, 30px); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 2px; }
+    .profile-page-sub { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 0; }
 
-    .help-input-field:focus, .help-input-field:focus-visible { background: #ffffff; border-color: var(--border-medium); outline: none; }
+    .profile-menu-wrap { position: relative; flex-shrink: 0; }
 
-    .help-send-btn {
+    .profile-hamburger-btn {
       width: 44px;
       height: 44px;
-      flex-shrink: 0;
-      border-radius: 50%;
+      background: transparent;
       border: none;
-      background: #e5e7eb;
-      color: #6b7280;
+      color: var(--accent-black);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      padding: 6px;
+      transition: opacity 0.15s ease;
     }
 
-    .help-send-btn.ready { background: var(--accent-black); color: #ffffff; }
+    .profile-hamburger-btn:hover { opacity: 0.68; }
 
-    .profile-page-title { font-size: clamp(24px, 4vw, 30px); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 2px; }
-    .profile-page-sub { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 20px; }
-    .profile-avatar-block { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 20px; }
-
-    .letter-avatar-circle {
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      background: #6a994e;
-      color: #ffffff;
-      font-size: 36px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 14px rgba(15, 17, 21, 0.08);
-    }
-
-    .profile-email-top { margin-top: 12px; font-size: 15px; font-weight: 500; color: var(--text-secondary); word-break: break-all; }
-
-    .profile-details-card, .edit-card {
+    .profile-dropdown-menu {
+      position: absolute;
+      top: 50px;
+      right: 0;
+      width: 224px;
       background: #ffffff;
       border: 1px solid var(--border-light);
-      border-radius: 18px;
-      overflow: hidden;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-card);
+      border-radius: 16px;
+      box-shadow: var(--shadow-float);
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      z-index: 60;
     }
 
-    .edit-card { padding: 18px; }
+    .profile-dropdown-menu.open { display: flex; }
 
-    .profile-detail-row {
+    .profile-dropdown-item {
       width: 100%;
       background: none;
       border: none;
-      border-bottom: 1px solid var(--border-light);
-      padding: 15px 18px;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      text-decoration: none;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      text-align: left;
-      font-family: inherit;
-      cursor: pointer;
+      transition: background-color 0.15s ease;
     }
 
+    .profile-dropdown-item:hover { background: var(--bg-subtle); }
+
+    .profile-avatar-block { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 20px; }
+    .letter-avatar-circle { width: 84px; height: 84px; border-radius: 50%; background: #6a994e; color: #ffffff; font-size: 36px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(15, 17, 21, 0.08); }
+    .profile-email-top { margin-top: 12px; font-size: 15px; font-weight: 500; color: var(--text-secondary); word-break: break-all; }
+
+    .profile-details-card, .edit-card { background: #ffffff; border: 1px solid var(--border-light); border-radius: 18px; overflow: hidden; margin-bottom: 18px; box-shadow: var(--shadow-card); }
+    .edit-card { padding: 18px; }
+    .profile-detail-row { width: 100%; background: none; border: none; border-bottom: 1px solid var(--border-light); padding: 15px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; font-family: inherit; cursor: pointer; }
     .profile-detail-row:last-child { border-bottom: none; }
     .detail-label { font-size: 12.5px; color: var(--text-secondary); margin-bottom: 3px; }
     .detail-value { font-size: 15px; font-weight: 700; color: var(--text-primary); word-break: break-word; }
 
     .logout-action-btn {
-      margin: 18px auto 14px;
+      margin: 18px auto 20px;
       background: none;
       border: none;
       font-family: inherit;
@@ -1229,100 +829,25 @@
       justify-content: center;
       gap: 8px;
       cursor: pointer;
-      width: fit-content;
       padding: 4px 6px;
     }
 
-    /* Profile Legal Links: Mobile (T&C & Contact side-by-side, Privacy below centered) | PC (all 3 in one centered line) */
-    .profile-legal-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      column-gap: 20px;
-      row-gap: 10px;
-      margin: 6px auto 24px;
-      width: 100%;
-      max-width: 340px;
-    }
-
-    .profile-legal-link-btn,
-    .profile-legal-link-anchor {
-      background: none;
-      border: none;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 800;
-      color: #0f1115;
-      text-decoration: none;
-      cursor: pointer;
-      padding: 4px 6px;
-      white-space: nowrap;
-      transition: opacity 0.15s ease;
-    }
-
-    .profile-legal-link-privacy {
-      flex-basis: 100%;
-      text-align: center;
-    }
-
-    @media (min-width: 768px) {
-      .profile-legal-links {
-        max-width: none;
-        flex-wrap: nowrap;
-        column-gap: 28px;
-      }
-      .profile-legal-link-privacy {
-        flex-basis: auto;
-      }
-    }
-
-    .profile-legal-link-btn:hover,
-    .profile-legal-link-anchor:hover {
-      opacity: 0.7;
-      text-decoration: underline;
-    }
-
-    .legal-doc-box {
-      background: #f6f7f9;
-      border: 1px solid #e5e8ef;
-      border-radius: 14px;
-      padding: 14px 16px;
-      max-height: 62dvh;
-      overflow-y: auto;
-      font-size: 13px;
-      line-height: 1.6;
-      color: #0f1115;
-      text-align: left;
-    }
-
-    .legal-doc-box h4 {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: #0f1115;
-      margin: 12px 0 4px;
-    }
-
-    .legal-doc-box h4:first-child { margin-top: 0; }
-    .legal-doc-box p { margin: 0 0 8px; color: #2b303a; }
-
+    /* Signup Terms Gate */
     .kineo-terms-gate {
       width: 100%;
       max-width: 520px;
       margin: 0 auto;
       background: #ffffff;
-      border: 1px solid #e7e9ee;
+      border: 1px solid var(--border-light);
       border-radius: 22px;
       padding: 16px;
       box-shadow: 0 4px 18px rgba(15, 17, 21, 0.05);
       display: flex;
       flex-direction: column;
       gap: 10px;
-      overflow: hidden;
     }
 
-    .kineo-terms-title { text-align: center; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; color: #0f1115; margin: 0; }
-
+    .kineo-terms-title { text-align: center; font-size: 18px; font-weight: 800; color: var(--text-primary); }
     .kineo-terms-box {
       background: #f6f7f9;
       border: 1px solid #e5e8ef;
@@ -1330,121 +855,34 @@
       padding: 12px 14px;
       height: 225px;
       max-height: calc(100dvh - 280px);
-      min-height: 135px;
       overflow-y: auto;
-      overflow-anchor: none;
-      overscroll-behavior: contain;
-      -webkit-overflow-scrolling: touch;
-      touch-action: pan-y;
       font-size: 12.5px;
       line-height: 1.55;
       color: #4b5260;
       text-align: left;
     }
 
-    .kineo-terms-box h4 { font-size: 13px; font-weight: 700; color: #0f1115; margin: 11px 0 4px; }
+    .kineo-terms-box h4 { font-size: 13px; font-weight: 700; color: var(--text-primary); margin: 11px 0 4px; }
     .kineo-terms-box h4:first-child { margin-top: 0; }
     .kineo-terms-box p { margin: 0 0 7px; }
+    .kineo-terms-check { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .kineo-terms-check input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent-black); }
+    .kineo-terms-accept-btn { width: 100%; height: 46px; border: none; border-radius: var(--radius-pill); background: var(--accent-black); color: #ffffff; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .kineo-terms-error { min-height: 15px; font-size: 12px; font-weight: 600; color: var(--danger-red); text-align: center; }
 
-    .kineo-terms-check {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #0f1115;
-      cursor: pointer;
-      user-select: none;
-      margin: 2px 0;
-    }
-
-    .kineo-terms-check input[type="checkbox"] { width: 18px; height: 18px; flex-shrink: 0; accent-color: #111317; cursor: pointer; }
-
-    .kineo-terms-accept-btn {
-      width: 100%;
-      height: 46px;
-      border: none;
-      border-radius: 999px;
-      background: #111317;
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease, transform 0.1s ease;
-    }
-
-    .kineo-terms-accept-btn:hover:not(:disabled) { background: #22262e; }
-    .kineo-terms-accept-btn:disabled { opacity: 0.7; cursor: not-allowed; }
-    .kineo-terms-accept-btn:active { transform: scale(0.99); }
-
-    .kineo-terms-error { min-height: 15px; font-size: 12px; font-weight: 600; color: #dc2626; text-align: center; margin-top: -2px; }
-
-    @media (max-width: 600px) {
-      .kineo-terms-gate { padding: 13px; gap: 9px; margin-bottom: 4px; }
-      .kineo-terms-box { height: 190px; max-height: calc(100dvh - 265px); }
-      .kineo-terms-accept-btn { height: 44px; }
-    }
-
+    /* Edit Profile */
     .edit-profile-view { display: none; }
     .edit-profile-view.active { display: block; }
     .edit-top-bar { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-
-    .back-circle-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--bg-subtle);
-      border: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .locked-email-box {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: 13px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 14.5px;
-      color: var(--text-secondary);
-      margin-bottom: 16px;
-    }
-
+    .back-circle-btn { width: 42px; height: 42px; border-radius: 50%; background: var(--bg-subtle); border: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .locked-email-box { background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: 12px; padding: 13px 14px; display: flex; align-items: center; justify-content: space-between; font-size: 14.5px; color: var(--text-secondary); margin-bottom: 16px; }
     .gender-pills-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 16px; }
-
-    .gender-pill {
-      height: 40px;
-      padding: 0 16px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-light);
-      background: #ffffff;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
+    .gender-pill { height: 40px; padding: 0 16px; border-radius: var(--radius-pill); border: 1px solid var(--border-light); background: #ffffff; font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
     .gender-pill.selected { background: var(--accent-black); color: #ffffff; }
+    .bio-textarea { width: 100%; min-height: 110px; border: 1px solid var(--border-light); border-radius: 14px; padding: 12px 14px; font-family: inherit; font-size: 14.5px; resize: none; }
+    .bio-textarea:focus { border-color: var(--border-medium); outline: none; }
 
-    .bio-textarea {
-      width: 100%;
-      min-height: 110px;
-      border: 1px solid var(--border-light);
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-family: inherit;
-      font-size: 14.5px;
-      resize: none;
-    }
-
-    .bio-textarea:focus, .bio-textarea:focus-visible { border-color: var(--border-medium); outline: none; }
-    .bio-textarea::-webkit-resizer { display: none; }
-
+    /* Bottom Nav */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -1460,114 +898,26 @@
       z-index: 40;
     }
 
-    .nav-item {
-      flex: 1;
-      height: var(--nav-height);
-      background: none;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--text-tertiary);
-      cursor: pointer;
-      line-height: 1.1;
-    }
-
+    .nav-item { flex: 1; height: var(--nav-height); background: none; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-family: inherit; font-size: 11.5px; font-weight: 500; color: var(--text-tertiary); cursor: pointer; }
     .nav-item.active { color: var(--text-primary); font-weight: 700; }
     .nav-plus-slot { flex: 1; display: flex; align-items: center; justify-content: center; }
-
-    .nav-plus-btn {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: var(--bg-muted);
-      color: var(--text-primary);
-      border: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
+    .nav-plus-btn { width: 50px; height: 50px; border-radius: 50%; background: var(--bg-muted); color: var(--text-primary); border: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
     .nav-plus-btn.active, .nav-plus-btn:hover { background: var(--accent-black); color: #ffffff; }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 17, 21, 0.52);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 90;
-    }
-
+    /* Modals */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 17, 21, 0.52); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 90; }
     .modal-backdrop.open { display: flex; }
-
-    .modal-card {
-      width: 100%;
-      max-width: 420px;
-      background: #ffffff;
-      border-radius: 22px;
-      padding: 20px;
-      box-shadow: var(--shadow-float);
-      max-height: 90dvh;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      -webkit-overflow-scrolling: touch;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .modal-card.legal-modal-card { max-width: 560px; }
-
+    .modal-card { width: 100%; max-width: 420px; background: #ffffff; border-radius: 22px; padding: 20px; box-shadow: var(--shadow-float); max-height: 90dvh; overflow-y: auto; display: flex; flex-direction: column; }
     .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .modal-title { font-size: 18px; font-weight: 800; color: #0f1115; }
-
-    .modal-close-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: none;
-      background: var(--bg-subtle);
-      font-size: 18px;
-      cursor: pointer;
-    }
-
-    .qr-preview-box {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 18px 14px 14px;
-      text-align: center;
-      margin-bottom: 12px;
-    }
-
+    .modal-title { font-size: 18px; font-weight: 800; color: var(--text-primary); }
+    .modal-close-btn { width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--bg-subtle); font-size: 18px; cursor: pointer; }
+    .qr-preview-box { background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: 16px; padding: 18px 14px 14px; text-align: center; margin-bottom: 12px; }
     .qr-preview-img { width: 220px; max-width: 100%; border-radius: 12px; display: block; margin: 0 auto; }
     .qr-instruction-note { margin-top: 12px; font-size: 12.5px; color: var(--text-secondary); }
     .modal-actions-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
-    #activationFormState .modal-actions-stack { margin-top: 10px; }
-
-    .activation-desc { font-size: 13.5px; color: var(--text-secondary); margin-bottom: 10px; line-height: 1.45; }
-
-    .key-input {
-      width: 100%;
-      height: 48px;
-      border-radius: 12px;
-      border: 1px solid var(--border-light);
-      padding: 0 14px;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    .key-input:focus, .key-input:focus-visible { border-color: var(--border-medium); outline: none; }
+    .activation-desc { font-size: 13.5px; color: var(--text-secondary); margin-bottom: 10px; }
+    .key-input { width: 100%; height: 48px; border-radius: 12px; border: 1px solid var(--border-light); padding: 0 14px; font-family: inherit; font-size: 15px; font-weight: 600; }
+    .key-input:focus { border-color: var(--border-medium); outline: none; }
     .key-input.shake { border-color: var(--danger-red); animation: keyShake 0.28s ease; }
 
     @keyframes keyShake {
@@ -1576,29 +926,10 @@
       75% { transform: translateX(5px); }
     }
 
-    .activation-error-msg { font-size: 13px; font-weight: 600; color: var(--danger-red); min-height: 0; }
-
-    .activation-success-panel {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 14px 10px;
-    }
-
+    .activation-error-msg { font-size: 13px; font-weight: 600; color: var(--danger-red); }
+    .activation-success-panel { display: none; flex-direction: column; align-items: center; text-align: center; padding: 14px 10px; }
     .activation-success-panel.active { display: flex; }
-
-    .success-check-circle {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      background: #dcfce7;
-      color: var(--success-green);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-    }
+    .success-check-circle { width: 60px; height: 60px; border-radius: 50%; background: #dcfce7; color: var(--success-green); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
   </style>
 </head>
 <body>
@@ -1614,9 +945,7 @@
     </div>
 
     <div class="login-bottom">
-      <p class="login-desc">
-        Kineo is an AI-powered cartoon video, image, and voice generator that lets you create custom animated videos, images, and voices directly from text prompts.
-      </p>
+      <p class="login-desc">Kineo is an AI-powered cartoon video, image, and voice generator that lets you create custom animated videos, images, and voices directly from text prompts.</p>
 
       <button id="welcomeAuthTriggerBtn" type="button" class="welcome-entry-trigger-btn">
         <span>Tap here to Sign Up or Log In</span>
@@ -1671,113 +1000,14 @@
         <button id="emailAuthSubmitBtn" type="submit" class="auth-submit-btn">Sign up</button>
       </form>
 
-      <!-- FIRST-TIME SIGN-UP TERMS & CONDITIONS (30 CLAUSES + LOCKED INTRO) -->
       <div id="signupTermsGate" class="kineo-terms-gate" style="display:none;">
         <h2 class="kineo-terms-title">Terms & Conditions</h2>
-
-        <div id="signupTermsGateScroll" class="kineo-terms-box" tabindex="0">
-          <p><strong>Introduction:</strong> Kineo is an AI-powered cartoon video, image, and voice generator that lets you create custom animated videos, images, and voices directly from text prompts.</p>
-
-          <h4>1. Legal Entity & Registration</h4>
-          <p>Kineo (kineo.live) is operated as a sole proprietorship registered under Udyam in Uttar Pradesh, India.</p>
-
-          <h4>2. Jurisdiction & Governing Law</h4>
-          <p>These Terms are governed by the laws of India, with exclusive jurisdiction in the courts of Uttar Pradesh, India.</p>
-
-          <h4>3. Official Support Contact</h4>
-          <p>For general, billing, or refund support, contact support@kineo.live.</p>
-
-          <h4>4. Direct Assistance Channel</h4>
-          <p>For direct or urgent assistance, users can contact @thekineo on Telegram.</p>
-
-          <h4>5. Minimum Age & Supervision</h4>
-          <p>Users aged 18+ may use Kineo independently; users aged 13–17 may use it only under direct parental or guardian supervision and consent.</p>
-
-          <h4>6. Single-User Account Rule</h4>
-          <p>Subscriptions are strictly single-user. Sharing logins, multi-device usage, or concurrent team access on one subscription is not allowed.</p>
-
-          <h4>7. Target Region</h4>
-          <p>Kineo is currently designed and priced for users in India.</p>
-
-          <h4>8. Transparent Pricing & GST</h4>
-          <p>Listed prices (Monthly ₹5,000, Yearly ₹15,000, Lifetime ₹30,000) are inclusive of applicable GST with no hidden fees.</p>
-
-          <h4>9. No Auto-Pay or Hidden Charges</h4>
-          <p>There is no autopay, auto-renewal, or surprise recurring billing unless explicitly introduced with prior consent.</p>
-
-          <h4>10. Payment Gateway Compliance</h4>
-          <p>Payments are processed through authorized payment gateways and UPI channels; users must comply with gateway rules and applicable laws.</p>
-
-          <h4>11. Prohibited Payment Categories</h4>
-          <p>Users may not use Kineo or its checkout flows for unlawful acts, fraud, gambling, malware, or restricted gateway categories.</p>
-
-          <h4>12. Refund Eligibility</h4>
-          <p>Refunds are eligible only for Yearly and Lifetime plans; Monthly plans are strictly non-refundable.</p>
-
-          <h4>13. Accidental Purchase Refunds</h4>
-          <p>Accidental purchases may be requested within 7 days via support@kineo.live or @thekineo for verification; non-accidental requests carry a high risk of rejection.</p>
-
-          <h4>14. Chargeback & Dispute Resolution</h4>
-          <p>Users agree to contact support@kineo.live or @thekineo before initiating any bank dispute or chargeback.</p>
-
-          <h4>15. Chargeback Consequences</h4>
-          <p>Unwarranted chargebacks may result in immediate account suspension and retention of payment/transaction logs for dispute defense.</p>
-
-          <h4>16. Unlimited Generation & Fair Use</h4>
-          <p>Paid plans offer 100% unlimited generation with no plan-level caps, subject to anti-abuse controls and infrastructure stability.</p>
-
-          <h4>17. Output Format & Workflow</h4>
-          <p>Video, image, and voice outputs depend on prompts, browser/device capabilities, and generation steps; exact file formats are not guaranteed.</p>
-
-          <h4>18. Prompt Ownership</h4>
-          <p>Users retain full rights over their text prompts, subject to applicable laws.</p>
-
-          <h4>19. Commercial Rights (Images & Video)</h4>
-          <p>Active subscribers receive commercial usage rights for generated cartoon videos and images.</p>
-
-          <h4>20. AI Voice Commercial Use</h4>
-          <p>Generated AI voices and text-to-speech (TTS) outputs are allowed for commercial projects, including YouTube and ads, within policy limits.</p>
-
-          <h4>21. Voice Cloning & Likeness Ban</h4>
-          <p>Unauthorized voice cloning, impersonation, or non-consensual likeness generation of real individuals is strictly prohibited.</p>
-
-          <h4>22. Creative Transformation</h4>
-          <p>Where applicable, Kineo applies generative/stylistic transformation to outputs, though users remain responsible for lawful inputs.</p>
-
-          <h4>23. Zero-Tolerance & Instant Ban</h4>
-          <p>Severe abuse, scams, deepfakes, hate, or prohibited content can result in immediate account termination.</p>
-
-          <h4>24. User Content Responsibility</h4>
-          <p>Kineo does not manually pre-screen or remove user files; users bear sole responsibility for what they generate, export, or publish.</p>
-
-          <h4>25. Prompts & Privacy Processing</h4>
-          <p>Prompts, account info, and outputs are processed to deliver services, perform safety checks, and comply with Indian privacy rules.</p>
-
-          <h4>26. Third-Party Infrastructure</h4>
-          <p>Kineo relies on third-party hosting, CDNs, auth, and AI models; outages or external policy changes are outside Kineo's direct control.</p>
-
-          <h4>27. As-Is & No SLA Guarantee</h4>
-          <p>Services are provided "as-is" and "as-available" without guaranteed uptime SLAs or exact creative output matching.</p>
-
-          <h4>28. Limitation of Liability</h4>
-          <p>To the maximum extent permitted by Indian law, Kineo's liability is capped at the amount paid by the user for the relevant plan.</p>
-
-          <h4>29. Fraud Complaints & Force Majeure</h4>
-          <p>Accounts tied to verified fraud may be suspended upon complaint/evidence, and neither party is liable for force majeure events (outages, cyber incidents, regulatory blocks).</p>
-
-          <h4>30. Severability & Permanence</h4>
-          <p>If any clause is unenforceable, the rest remain valid. These Terms are intended as final for kineo.live, with future changes mainly limited to UI/design unless legally required.</p>
-        </div>
-
+        <div id="signupTermsGateScroll" class="kineo-terms-box" tabindex="0"></div>
         <label class="kineo-terms-check" for="signupTermsCheckbox">
           <input id="signupTermsCheckbox" type="checkbox" />
           <span>I agree to the kineo.live Terms.</span>
         </label>
-
-        <button id="signupAcceptTermsBtn" type="button" class="kineo-terms-accept-btn">
-          Accept & Continue
-        </button>
-
+        <button id="signupAcceptTermsBtn" type="button" class="kineo-terms-accept-btn">Accept & Continue</button>
         <div id="signupTermsGateError" class="kineo-terms-error" aria-live="polite"></div>
       </div>
 
@@ -1807,43 +1037,33 @@
           <h2 class="showcase-tag">AI Video Showcase</h2>
           <div class="showcase-nav-group">
             <button type="button" class="carousel-arrow-btn" data-carousel-target="videoTrack" data-carousel-dir="-1" aria-label="Previous videos" disabled>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
             </button>
             <button type="button" class="carousel-arrow-btn" data-carousel-target="videoTrack" data-carousel-dir="1" aria-label="Next videos">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
           </div>
         </div>
         <div id="videoTrack" class="showcase-track">
           <div class="showcase-card">
             <video src="https://github.com/kineoai/Kineo/releases/download/v1.0/vid1.mp4" preload="metadata" playsinline></video>
-            <button type="button" class="video-play-overlay" aria-label="Play video 1">
-              <span class="play-circle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>
-            </button>
+            <button type="button" class="video-play-overlay" aria-label="Play video 1"><span class="play-circle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span></button>
           </div>
           <div class="showcase-card">
             <video src="https://github.com/kineoai/Kineo/releases/download/v1.0/vid2.mp4" preload="metadata" playsinline></video>
-            <button type="button" class="video-play-overlay" aria-label="Play video 2">
-              <span class="play-circle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>
-            </button>
+            <button type="button" class="video-play-overlay" aria-label="Play video 2"><span class="play-circle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span></button>
           </div>
           <div class="showcase-card">
             <video src="https://github.com/kineoai/Kineo/releases/download/v1.0/vid3.mp4" preload="metadata" playsinline></video>
-            <button type="button" class="video-play-overlay" aria-label="Play video 3">
-              <span class="play-circle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>
-            </button>
+            <button type="button" class="video-play-overlay" aria-label="Play video 3"><span class="play-circle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span></button>
           </div>
           <div class="showcase-card">
             <video src="https://github.com/kineoai/Kineo/releases/download/v1.0/vid4.mp4" preload="metadata" playsinline></video>
-            <button type="button" class="video-play-overlay" aria-label="Play video 4">
-              <span class="play-circle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>
-            </button>
+            <button type="button" class="video-play-overlay" aria-label="Play video 4"><span class="play-circle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span></button>
           </div>
           <div class="showcase-card">
             <video src="https://github.com/kineoai/Kineo/releases/download/v1.0/vid5.mp4" preload="metadata" playsinline></video>
-            <button type="button" class="video-play-overlay" aria-label="Play video 5">
-              <span class="play-circle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>
-            </button>
+            <button type="button" class="video-play-overlay" aria-label="Play video 5"><span class="play-circle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span></button>
           </div>
         </div>
       </section>
@@ -1853,10 +1073,10 @@
           <h2 class="showcase-tag">AI Image Showcase</h2>
           <div class="showcase-nav-group">
             <button type="button" class="carousel-arrow-btn" data-carousel-target="imageTrack" data-carousel-dir="-1" aria-label="Previous images" disabled>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
             </button>
             <button type="button" class="carousel-arrow-btn" data-carousel-target="imageTrack" data-carousel-dir="1" aria-label="Next images">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
           </div>
         </div>
@@ -1870,15 +1090,13 @@
       </section>
 
       <section class="showcase-section" aria-label="AI Audio Showcase">
-        <div class="showcase-header">
-          <h2 class="showcase-tag">AI Audio Showcase</h2>
-        </div>
+        <div class="showcase-header"><h2 class="showcase-tag">AI Audio Showcase</h2></div>
         <div class="audio-grid">
           <div class="audio-card" data-voice-gender="Male">
             <audio src="aud1.mp3" preload="metadata"></audio>
             <button type="button" class="audio-play-btn" aria-label="Play Male Voice">
-              <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 5 19 12 7 19 7 5"></polygon></svg>
-              <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
+              <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 5 19 12 7 19 7 5"></polygon></svg>
+              <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
             </button>
             <div class="audio-meta">
               <span class="audio-card-label">Male Voice</span>
@@ -1893,8 +1111,8 @@
           <div class="audio-card" data-voice-gender="Female">
             <audio src="aud2.mp3" preload="metadata"></audio>
             <button type="button" class="audio-play-btn" aria-label="Play Female Voice">
-              <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 5 19 12 7 19 7 5"></polygon></svg>
-              <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
+              <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 5 19 12 7 19 7 5"></polygon></svg>
+              <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
             </button>
             <div class="audio-meta">
               <span class="audio-card-label">Female Voice</span>
@@ -1913,13 +1131,10 @@
       </div>
     </main>
 
-    <!-- ==================== SUBSCRIPTION TAB (3-TIER) ==================== -->
+    <!-- ==================== SUBSCRIPTION TAB ==================== -->
     <section id="tabSubscription" class="tab-container" role="tabpanel">
       <div id="offerLoopBanner" class="loop-timer-banner">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"></circle>
-          <polyline points="12 7 12 12 15.5 14"></polyline>
-        </svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>
         <span>Offer ends in <span id="offerTimerDigits" class="timer-digits">23:59:59</span></span>
       </div>
 
@@ -1949,11 +1164,11 @@
             <div class="plan-price-period">/ month (GST incl.)</div>
             <div class="plan-divider"></div>
             <ul class="plan-features-list">
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Unlimited 1 Hour+ AI Videos</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Unlimited AI Images</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Premium Multi-language Voices</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Ultra 8K Video Quality</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Commercial Use Rights</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Unlimited 1 Hour+ AI Videos</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Unlimited AI Images</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Premium Multi-language Voices</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Ultra 8K Video Quality</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Commercial Use Rights</span></li>
             </ul>
             <button type="button" class="btn-primary-pill" data-plan-btn="monthly">Subscribe Now</button>
           </div>
@@ -1967,12 +1182,12 @@
             <div class="plan-price-period">one-time (GST incl.)</div>
             <div class="plan-divider"></div>
             <ul class="plan-features-list">
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Unlimited 1 Hour+ AI Videos</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Unlimited AI Images</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Premium Multi-language Voices</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Ultra 8K Video Quality</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Commercial Use Rights</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>7 Days Refund Guarantee</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Unlimited 1 Hour+ AI Videos</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Unlimited AI Images</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Premium Multi-language Voices</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Ultra 8K Video Quality</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Commercial Use Rights</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg><span>7 Days Refund Guarantee</span></li>
             </ul>
             <button type="button" class="btn-primary-pill" data-plan-btn="lifetime">Subscribe Now</button>
           </div>
@@ -1985,12 +1200,12 @@
             <div class="plan-price-period">/ year (GST incl.)</div>
             <div class="plan-divider"></div>
             <ul class="plan-features-list">
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Unlimited 1 Hour+ AI Videos</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Unlimited AI Images</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Premium Multi-language Voices</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Ultra 8K Video Quality</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Commercial Use Rights</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>7 Days Refund Guarantee</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Unlimited 1 Hour+ AI Videos</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Unlimited AI Images</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Premium Multi-language Voices</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Ultra 8K Video Quality</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Commercial Use Rights</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg><span>7 Days Refund Guarantee</span></li>
             </ul>
             <button type="button" class="btn-primary-pill" data-plan-btn="yearly">Subscribe Now</button>
           </div>
@@ -1999,10 +1214,7 @@
         <div class="activation-link-wrap">
           <button id="openActivationModalBtn" type="button" class="activation-link-btn">
             <span>Have an Activation Key?</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </button>
         </div>
       </div>
@@ -2034,22 +1246,10 @@
         <div id="videoControlsPanel">
           <span class="section-mini-label">Select Aspect Ratio</span>
           <div class="ratio-grid" id="aspectRatioGrid">
-            <button type="button" class="ratio-btn active" data-ratio="16:9">
-              <span class="ratio-box-inner" style="width:22px;height:13px;"></span>
-              <span><div class="ratio-text-main">16:9</div><div class="ratio-text-sub">Landscape</div></span>
-            </button>
-            <button type="button" class="ratio-btn" data-ratio="9:16">
-              <span class="ratio-box-inner" style="width:13px;height:22px;"></span>
-              <span><div class="ratio-text-main">9:16</div><div class="ratio-text-sub">Reels / Shorts</div></span>
-            </button>
-            <button type="button" class="ratio-btn" data-ratio="1:1">
-              <span class="ratio-box-inner" style="width:17px;height:17px;"></span>
-              <span><div class="ratio-text-main">1:1</div><div class="ratio-text-sub">Square</div></span>
-            </button>
-            <button type="button" class="ratio-btn" data-ratio="4:5">
-              <span class="ratio-box-inner" style="width:15px;height:19px;"></span>
-              <span><div class="ratio-text-main">4:5</div><div class="ratio-text-sub">Portrait</div></span>
-            </button>
+            <button type="button" class="ratio-btn active" data-ratio="16:9"><span class="ratio-box-inner" style="width:22px;height:13px;"></span><span><div class="ratio-text-main">16:9</div><div class="ratio-text-sub">Landscape</div></span></button>
+            <button type="button" class="ratio-btn" data-ratio="9:16"><span class="ratio-box-inner" style="width:13px;height:22px;"></span><span><div class="ratio-text-main">9:16</div><div class="ratio-text-sub">Reels / Shorts</div></span></button>
+            <button type="button" class="ratio-btn" data-ratio="1:1"><span class="ratio-box-inner" style="width:17px;height:17px;"></span><span><div class="ratio-text-main">1:1</div><div class="ratio-text-sub">Square</div></span></button>
+            <button type="button" class="ratio-btn" data-ratio="4:5"><span class="ratio-box-inner" style="width:15px;height:19px;"></span><span><div class="ratio-text-main">4:5</div><div class="ratio-text-sub">Portrait</div></span></button>
           </div>
 
           <div id="videoQualitySection">
@@ -2076,17 +1276,14 @@
         <button id="generateVideoBtn" type="button" class="btn-primary-pill" style="margin-top:16px;">Generate Video</button>
 
         <div id="audioErrorBox" class="audio-unavailable-notice" role="alert" aria-live="polite">
-          <svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /></svg>
+          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /></svg>
           <span>Service temporarily unavailable. Please try again later.</span>
         </div>
 
         <div id="studioFeedback" class="studio-feedback" aria-live="polite"></div>
 
         <div id="generationProgressBox" class="generation-progress-box">
-          <div class="progress-top-row">
-            <span id="progressStatusLabel">Preparing cartoon studio...</span>
-            <span id="progressPercentText">0%</span>
-          </div>
+          <div class="progress-top-row"><span id="progressStatusLabel">Preparing cartoon studio...</span><span id="progressPercentText">0%</span></div>
           <div class="progress-track"><div id="progressFillBar" class="progress-fill"></div></div>
           <div id="progressSubNote" class="progress-subnote">Initializing scene pipeline...</div>
         </div>
@@ -2126,7 +1323,7 @@
       <form id="helpChatForm" class="help-input-bar">
         <input id="helpMessageInput" type="text" class="help-input-field" placeholder="Type a message..." autocomplete="off" aria-label="Chat message" />
         <button id="helpSendBtn" type="submit" class="help-send-btn" aria-label="Send message">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
         </button>
       </form>
     </section>
@@ -2134,8 +1331,28 @@
     <!-- ==================== PROFILE TAB ==================== -->
     <section id="tabProfile" class="tab-container" role="tabpanel">
       <div id="profileOverviewView">
-        <h2 class="profile-page-title">Profile</h2>
-        <p class="profile-page-sub">Manage your account</p>
+        <div class="profile-header-row">
+          <div>
+            <h2 class="profile-page-title">Profile</h2>
+            <p class="profile-page-sub">Manage your account</p>
+          </div>
+
+          <div class="profile-menu-wrap">
+            <button id="profileHamburgerBtn" type="button" class="profile-hamburger-btn" aria-label="Open menu" aria-expanded="false" aria-controls="profileDropdownMenu">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+
+            <div id="profileDropdownMenu" class="profile-dropdown-menu" role="menu">
+              <button id="profileTermsBtn" type="button" class="profile-dropdown-item" role="menuitem">Terms & Conditions</button>
+              <button id="profilePrivacyBtn" type="button" class="profile-dropdown-item" role="menuitem">Privacy Policy</button>
+              <a id="profileContactUsLink" href="https://t.me/TheKineo" target="_blank" rel="noopener noreferrer" class="profile-dropdown-item" role="menuitem">Contact Us</a>
+            </div>
+          </div>
+        </div>
 
         <div class="profile-avatar-block">
           <div id="profileLetterAvatar" class="letter-avatar-circle">K</div>
@@ -2145,22 +1362,22 @@
         <div class="profile-details-card">
           <button type="button" class="profile-detail-row" data-action="edit-profile">
             <div><div class="detail-label">Email</div><div id="profileCardEmail" class="detail-value">user@gmail.com</div></div>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </button>
 
           <button type="button" class="profile-detail-row" data-action="edit-profile">
             <div><div class="detail-label">Gender</div><div id="profileCardGender" class="detail-value">Prefer not to say</div></div>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </button>
 
           <button type="button" class="profile-detail-row" data-action="edit-profile">
             <div><div class="detail-label">Bio</div><div id="profileCardBio" class="detail-value">Welcome to Kineo</div></div>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </button>
         </div>
 
         <button id="openEditProfileBtn" type="button" class="btn-primary-pill">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
             <path d="M12 20h9"></path>
             <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
           </svg>
@@ -2168,28 +1385,19 @@
         </button>
 
         <button id="logoutBtn" type="button" class="logout-action-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
             <polyline points="16 17 21 12 16 7"></polyline>
             <line x1="21" y1="12" x2="9" y2="12"></line>
           </svg>
           <span>Log out</span>
         </button>
-
-        <div class="profile-legal-links" aria-label="Legal and Support Links">
-          <button id="profileTermsBtn" type="button" class="profile-legal-link-btn">Terms & Conditions</button>
-          <a id="profileContactUsLink" href="https://t.me/TheKineo" target="_blank" rel="noopener noreferrer" class="profile-legal-link-anchor">Contact Us</a>
-          <button id="profilePrivacyBtn" type="button" class="profile-legal-link-btn profile-legal-link-privacy">Privacy Policy</button>
-        </div>
       </div>
 
       <div id="editProfileView" class="edit-profile-view">
         <div class="edit-top-bar">
           <button id="closeEditProfileBackBtn" type="button" class="back-circle-btn" aria-label="Back to Profile">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <line x1="19" y1="12" x2="5" y2="12"></line>
-              <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
           </button>
           <div>
             <h2 class="profile-page-title" style="margin-bottom:0;">Edit Profile</h2>
@@ -2201,10 +1409,7 @@
           <span class="section-mini-label" style="margin-top:0;">Email</span>
           <div class="locked-email-box">
             <span id="editLockedEmail">user@gmail.com</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
           </div>
 
           <span class="section-mini-label" style="margin-top:0;">Gender</span>
@@ -2229,37 +1434,11 @@
     </section>
 
     <nav class="bottom-nav" aria-label="Primary Navigation">
-      <button type="button" class="nav-item active" data-tab="home">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l9 8h-3v9h-4v-6h-4v6H6v-9H3l9-8z"/></svg>
-        <span>Home</span>
-      </button>
-
-      <button type="button" class="nav-item" data-tab="subscription">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
-        <span>Subscription</span>
-      </button>
-
-      <div class="nav-plus-slot">
-        <button id="navCreateBtn" type="button" class="nav-plus-btn" data-tab="create" aria-label="Create">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-          </svg>
-        </button>
-      </div>
-
-      <button type="button" class="nav-item" data-tab="help">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-        <span>Help</span>
-      </button>
-
-      <button type="button" class="nav-item" data-tab="profile">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-          <circle cx="12" cy="7" r="4"></circle>
-        </svg>
-        <span>Profile</span>
-      </button>
+      <button type="button" class="nav-item active" data-tab="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6h-4v6H6v-9H3l9-8z"/></svg><span>Home</span></button>
+      <button type="button" class="nav-item" data-tab="subscription"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg><span>Subscription</span></button>
+      <div class="nav-plus-slot"><button id="navCreateBtn" type="button" class="nav-plus-btn" data-tab="create" aria-label="Create"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button></div>
+      <button type="button" class="nav-item" data-tab="help"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><span>Help</span></button>
+      <button type="button" class="nav-item" data-tab="profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span>Profile</span></button>
     </nav>
   </div>
 
@@ -2272,13 +1451,9 @@
       </div>
       <div class="qr-preview-box">
         <img id="paymentQrImg" src="qr3.png" alt="Kineo Payment QR Code" class="qr-preview-img" />
-        <p class="qr-instruction-note">
-          Scan this QR code using PhonePe, Paytm, GPay, or any UPI app (GST inclusive, no autopay), then tap <strong>Confirm Payment</strong> to activate your access.
-        </p>
+        <p class="qr-instruction-note">Scan this QR code using PhonePe, Paytm, GPay, or any UPI app (GST inclusive, no autopay), then tap <strong>Confirm Payment</strong> to activate your access.</p>
       </div>
-      <div class="modal-actions-stack">
-        <button id="confirmPaymentBtn" type="button" class="btn-primary-pill">Confirm Payment</button>
-      </div>
+      <div class="modal-actions-stack"><button id="confirmPaymentBtn" type="button" class="btn-primary-pill">Confirm Payment</button></div>
     </div>
   </div>
 
@@ -2290,18 +1465,12 @@
       </div>
       <div id="activationFormState">
         <p class="activation-desc">Enter your activation key to unlock your Kineo Pro subscription.</p>
-        <input id="activationKeyInput" type="text" class="key-input" placeholder="Enter activation key" autocomplete="off" aria-label="Activation Key" />
+        <input id="activationKeyInput" type="text" class="key-input" placeholder="Enter activation key" autocomplete="off" />
         <div id="activationErrorMsg" class="activation-error-msg" aria-live="polite"></div>
-        <div class="modal-actions-stack">
-          <button id="activateKeySubmitBtn" type="button" class="btn-primary-pill">Activate Access</button>
-        </div>
+        <div class="modal-actions-stack"><button id="activateKeySubmitBtn" type="button" class="btn-primary-pill">Activate Access</button></div>
       </div>
       <div id="activationSuccessPanel" class="activation-success-panel">
-        <div class="success-check-circle">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>
-        </div>
+        <div class="success-check-circle"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
         <div style="font-size:18px;font-weight:800;margin-bottom:4px;">Payment Verified</div>
         <div id="activationSuccessSub" style="font-size:13.5px;font-weight:600;color:var(--success-green);">Kineo Pro access is now active.</div>
       </div>
@@ -2314,9 +1483,7 @@
         <button type="button" class="modal-close-btn" data-close-modal="subRequiredModal" aria-label="Close">×</button>
       </div>
       <h3 id="subRequiredTitle" class="modal-title" style="margin-bottom:8px;">Subscription Required</h3>
-      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px;">
-        Please activate a Kineo Subscription to generate content without limits, unlock AI voice generation, and use live chat support.
-      </p>
+      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px;">Please activate a Kineo Subscription to generate content without limits, unlock AI voice generation, and use live chat support.</p>
       <div class="modal-actions-stack">
         <button id="goToSubBtn" type="button" class="btn-primary-pill">Go to Subscription</button>
         <button type="button" class="btn-secondary-pill" data-close-modal="subRequiredModal">Maybe Later</button>
@@ -2344,9 +1511,9 @@
     auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
 
     const SUBSCRIPTION_PLANS = {
-      monthly: { id: "monthly", name: "Monthly Plan", priceText: "₹100", qr: "qr1.png", key: "D2H0A2N7", badge: "MONTHLY PLAN", desc: "Your Monthly Plan is active with unlimited video, image, and voice generation." },
-      yearly: { id: "yearly", name: "Yearly Plan", priceText: "₹1,000", qr: "qr2.png", key: "D0H0A8N2", badge: "YEARLY PLAN", desc: "Your Yearly Plan is active with unlimited video, image, and voice generation." },
-      lifetime: { id: "lifetime", name: "Lifetime Plan", priceText: "₹1,500", qr: "qr3.png", key: "L2I0F0E8", badge: "LIFETIME PRO", desc: "Lifetime access to all cartoon video, AI image, and voice tools is unlocked." }
+      monthly: { id: "monthly", name: "Monthly Plan", priceText: "₹100", qr: "qr1.png", badge: "MONTHLY PLAN", desc: "Your Monthly Plan is active with unlimited video, image, and voice generation." },
+      yearly: { id: "yearly", name: "Yearly Plan", priceText: "₹1,000", qr: "qr2.png", badge: "YEARLY PLAN", desc: "Your Yearly Plan is active with unlimited video, image, and voice generation." },
+      lifetime: { id: "lifetime", name: "Lifetime Plan", priceText: "₹1,500", qr: "qr3.png", badge: "LIFETIME PRO", desc: "Lifetime access to all cartoon video, AI image, and voice tools is unlocked." }
     };
 
     const ACTIVATION_KEYS_MAP = { D2H0A2N7: "monthly", D0H0A8N2: "yearly", L2I0F0E8: "lifetime" };
@@ -2407,8 +1574,8 @@
       <h4>26. Third-Party Infrastructure</h4><p>Kineo relies on third-party hosting, CDNs, auth, and AI models; outages or external policy changes are outside Kineo's direct control.</p>
       <h4>27. As-Is & No SLA Guarantee</h4><p>Services are provided "as-is" and "as-available" without guaranteed uptime SLAs or exact creative output matching.</p>
       <h4>28. Limitation of Liability</h4><p>To the maximum extent permitted by Indian law, Kineo's liability is capped at the amount paid by the user for the relevant plan.</p>
-      <h4>29. Fraud Complaints & Force Majeure</h4><p>Accounts tied to verified fraud may be suspended upon complaint/evidence, and neither party is liable for force majeure events (outages, cyber incidents, regulatory blocks).</p>
-      <h4>30. Severability & Permanence</h4><p>If any clause is unenforceable, the rest remain valid. These Terms are intended as final for kineo.live, with future changes mainly limited to UI/design unless legally required.</p>
+      <h4>29. Fraud Complaints & Force Majeure</h4><p>Accounts tied to verified fraud may be suspended upon complaint/evidence, and neither party is liable for force majeure events.</p>
+      <h4>30. Severability & Permanence</h4><p>If any clause is unenforceable, the rest remain valid. These Terms are intended as final for kineo.live.</p>
     `;
 
     const PRIVACY_PAGE_CONTENT = `
@@ -2420,10 +1587,12 @@
       <h4>3. Security & Responsibility</h4>
       <p>Users are responsible for keeping their credentials confidential and for ensuring their prompts and outputs comply with applicable laws.</p>
       <h4>4. Support & Contact</h4>
-      <p>For direct support or inquiries, contact <strong>support@kineo.live</strong> or reach us on Telegram at <a href="https://t.me/TheKineo" target="_blank" rel="noopener noreferrer" style="color:#0f1115;font-weight:700;">@TheKineo</a>.</p>
+      <p>For direct support or inquiries, contact <strong>support@kineo.live</strong> or reach us on Telegram at <a href="https://t.me/TheKineo" target="_blank" rel="noopener noreferrer">@TheKineo</a>.</p>
     `;
 
-    function openLegalInNewTab(title, bodyHtml) {
+    document.getElementById("signupTermsGateScroll").innerHTML = TERMS_PAGE_CONTENT;
+
+    function openFullScreenLegalPage(title, bodyHtml) {
       const pageHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2438,24 +1607,29 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: #ffffff;
       color: #0f1115;
-      line-height: 1.65;
-      padding: 36px 20px 64px;
+      line-height: 1.7;
+      padding: 36px 22px 72px;
     }
-    .wrap { max-width: 780px; margin: 0 auto; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 24px; text-decoration: none; color: #0f1115; font-weight: 800; font-size: 20px; }
-    .brand img { width: 32px; height: 32px; object-fit: contain; }
-    h1 { font-size: clamp(28px, 4.5vw, 38px); font-weight: 800; letter-spacing: -0.03em; color: #0f1115; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid #e7e9ee; }
-    h4 { font-size: 16px; font-weight: 800; color: #0f1115; margin: 22px 0 6px; }
-    p { font-size: 14.5px; color: #2b303a; margin-bottom: 12px; }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #0f1115; font-weight: 800; font-size: 21px; }
+    .brand img { width: 34px; height: 34px; object-fit: contain; }
+    .close-btn { border: 1px solid #e7e9ee; background: #f5f6f8; color: #0f1115; font-family: inherit; font-size: 13.5px; font-weight: 700; padding: 9px 16px; border-radius: 999px; cursor: pointer; }
+    h1 { font-size: clamp(32px, 5.5vw, 48px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.12; color: #0f1115; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid #e7e9ee; }
+    h4 { font-size: 18px; font-weight: 800; letter-spacing: -0.015em; color: #0f1115; margin: 26px 0 8px; }
+    p { font-size: 15.5px; color: #2b303a; margin-bottom: 14px; }
     a { color: #0f1115; font-weight: 700; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <a class="brand" href="https://kineo.live/" target="_self">
-      <img src="https://kineo.live/logo.png" alt="Kineo" />
-      <span>Kineo</span>
-    </a>
+    <div class="top-bar">
+      <a class="brand" href="https://kineo.live/" target="_self">
+        <img src="https://kineo.live/logo.png" alt="Kineo" />
+        <span>Kineo</span>
+      </a>
+      <button class="close-btn" type="button" onclick="window.close(); history.back();">Close</button>
+    </div>
     <h1>${title}</h1>
     ${bodyHtml}
   </div>
@@ -2469,6 +1643,28 @@
       }
     }
 
+    // Profile Dropdown Menu Controls
+    const profileHamburgerBtn = document.getElementById("profileHamburgerBtn");
+    const profileDropdownMenu = document.getElementById("profileDropdownMenu");
+
+    function closeProfileDropdownMenu() {
+      if (profileDropdownMenu) profileDropdownMenu.classList.remove("open");
+      if (profileHamburgerBtn) profileHamburgerBtn.setAttribute("aria-expanded", "false");
+    }
+
+    profileHamburgerBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = profileDropdownMenu.classList.toggle("open");
+      profileHamburgerBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!profileDropdownMenu.contains(e.target) && !profileHamburgerBtn.contains(e.target)) {
+        closeProfileDropdownMenu();
+      }
+    });
+
+    // App State
     let currentUser = null;
     let pendingSignupUser = null;
     let isProcessingAuth = false;
@@ -2500,21 +1696,13 @@
 
     const BOOT_PERF_NOW = typeof performance !== "undefined" ? performance.now() : 0;
     const serverSyncedUtcMs = Date.now();
-
-    function getNormalizedNowMs() {
-      return typeof performance !== "undefined" ? serverSyncedUtcMs + (performance.now() - BOOT_PERF_NOW) : Date.now();
-    }
-
-    function getFormattedIndianTime(dateObj = new Date(getNormalizedNowMs())) {
-      return dateObj.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: true }).toUpperCase();
-    }
+    const getNormalizedNowMs = () => typeof performance !== "undefined" ? serverSyncedUtcMs + (performance.now() - BOOT_PERF_NOW) : Date.now();
+    const getFormattedIndianTime = (d = new Date(getNormalizedNowMs())) => d.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: true }).toUpperCase();
 
     let activeModalEl = null;
     let lastFocusedElement = null;
 
-    function getFocusableElements(container) {
-      return Array.from(container.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter((el) => el.offsetParent !== null);
-    }
+    const getFocusableElements = (container) => Array.from(container.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter((el) => el.offsetParent !== null);
 
     function openModal(modalId) {
       const el = document.getElementById(modalId);
@@ -2543,45 +1731,31 @@
     }
 
     document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeProfileDropdownMenu();
       if (!activeModalEl || !activeModalEl.classList.contains("open")) return;
       if (e.key === "Escape") { e.preventDefault(); closeModal(activeModalEl.id); return; }
       if (e.key === "Tab") {
         const focusables = getFocusableElements(activeModalEl);
-        if (focusables.length === 0) return;
+        if (!focusables.length) return;
         const first = focusables[0], last = focusables[focusables.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
 
-    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModal(backdrop.id); }));
+    document.querySelectorAll(".modal-backdrop").forEach((b) => b.addEventListener("click", (e) => { if (e.target === b) closeModal(b.id); }));
     document.querySelectorAll("[data-close-modal]").forEach((btn) => btn.addEventListener("click", () => closeModal(btn.dataset.closeModal)));
 
-    function clearPendingHelpReplyTimer() {
-      if (helpReplyTimer) { clearTimeout(helpReplyTimer); helpReplyTimer = null; }
-      setHelpTypingState(false);
-    }
-
-    function cleanupRunningTasks() {
-      generationRunId += 1;
-      if (generationInterval) { clearInterval(generationInterval); generationInterval = null; }
-      isGeneratingVideo = false;
-      clearPendingHelpReplyTimer();
-    }
-
-    function resetLayoutScrollLock() {
-      document.documentElement.style.overflow = "";
-      document.body.style.overflow = "";
-    }
-
-    function safeStorageGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
-    function safeStorageSet(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
-    function safeStorageRemove(key) { try { localStorage.removeItem(key); } catch (e) {} }
+    function clearPendingHelpReplyTimer() { if (helpReplyTimer) { clearTimeout(helpReplyTimer); helpReplyTimer = null; } setHelpTypingState(false); }
+    function cleanupRunningTasks() { generationRunId += 1; if (generationInterval) { clearInterval(generationInterval); generationInterval = null; } isGeneratingVideo = false; clearPendingHelpReplyTimer(); }
+    function resetLayoutScrollLock() { document.documentElement.style.overflow = ""; document.body.style.overflow = ""; }
+    function safeStorageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function safeStorageSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function safeStorageRemove(k) { try { localStorage.removeItem(k); } catch (e) {} }
     function userScopedKey(base) { return `kineo_v1_${currentUser && currentUser.uid ? currentUser.uid : "guest"}_${base}`; }
 
     function normalizeAnchorMs(rawMs, fallbackMs = getNormalizedNowMs()) {
-      const parsed = Number(rawMs);
-      const now = getNormalizedNowMs();
+      const parsed = Number(rawMs), now = getNormalizedNowMs();
       if (!Number.isFinite(parsed) || parsed <= 0) return fallbackMs;
       return parsed > now + 60000 ? now : parsed;
     }
@@ -2589,8 +1763,7 @@
     function getSubscriptionActivatedAtMs() {
       if (!currentUser || !currentUser.uid) return null;
       const savedMs = parseInt(safeStorageGet(userScopedKey("sub_activated_at_ms")) || "0", 10);
-      if (savedMs > 0) return savedMs;
-      return (typeof cloudSubActivatedAtMs === "number" && cloudSubActivatedAtMs > 0) ? cloudSubActivatedAtMs : null;
+      return savedMs > 0 ? savedMs : (cloudSubActivatedAtMs > 0 ? cloudSubActivatedAtMs : null);
     }
 
     function isSevenDayRefundWindowActive() {
@@ -2601,18 +1774,13 @@
 
     function getActivePlanId() {
       const saved = safeStorageGet(userScopedKey("pro_plan"));
-      if (saved && SUBSCRIPTION_PLANS[saved]) return saved;
-      return (cloudSubPlan && SUBSCRIPTION_PLANS[cloudSubPlan]) ? cloudSubPlan : "lifetime";
+      return (saved && SUBSCRIPTION_PLANS[saved]) ? saved : (SUBSCRIPTION_PLANS[cloudSubPlan] ? cloudSubPlan : "lifetime");
     }
 
     function renderBenefitsLists() {
       const subContainer = document.getElementById("subBenefitsContainer");
       if (!subContainer) return;
-      const makeCard = (b) => `
-        <div class="benefit-row-card${b.centered ? ' centered-last' : ''}">
-          <div class="benefit-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b.icon}</svg></div>
-          <div><div class="benefit-title">${b.title}</div><div class="benefit-sub">${b.sub}</div></div>
-        </div>`;
+      const makeCard = (b) => `<div class="benefit-row-card${b.centered ? ' centered-last' : ''}"><div class="benefit-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${b.icon}</svg></div><div><div class="benefit-title">${b.title}</div><div class="benefit-sub">${b.sub}</div></div></div>`;
       const refundActive = isSevenDayRefundWindowActive();
       lastRefundWindowState = refundActive;
       const baseList = PREMIUM_BENEFITS.map((b) => ({ ...b, centered: false }));
@@ -2621,12 +1789,12 @@
     }
     renderBenefitsLists();
 
-    function hasAcceptedTermsLocally(uid) { return Boolean(uid) && safeStorageGet(`kineo_v1_${uid}_profile_terms_accepted`) === "true"; }
+    const hasAcceptedTermsLocally = (uid) => Boolean(uid) && safeStorageGet(`kineo_v1_${uid}_profile_terms_accepted`) === "true";
 
     async function hasAcceptedTermsInFirestore(uid, expectedEpoch = authEpoch) {
       if (!uid) return false;
       try {
-        const snap = await Promise.race([db.collection("users").doc(uid).get(), new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 3000))]);
+        const snap = await Promise.race([db.collection("users").doc(uid).get(), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 3000))]);
         if (expectedEpoch !== authEpoch) return false;
         if (snap && snap.exists && (snap.data() || {}).termsAccepted === true) {
           safeStorageSet(`kineo_v1_${uid}_profile_terms_accepted`, "true");
@@ -2647,23 +1815,16 @@
       document.getElementById("authMainHeading").textContent = "Accept Terms & Conditions";
       document.getElementById("authMainSubtitle").textContent = "Please accept our Terms & Conditions to complete your sign-up.";
       setAuthMessage("");
-
       const gateEl = document.getElementById("signupTermsGate");
-      const checkboxEl = document.getElementById("signupTermsCheckbox");
-      const btnEl = document.getElementById("signupAcceptTermsBtn");
-      const errEl = document.getElementById("signupTermsGateError");
-      const scrollEl = document.getElementById("signupTermsGateScroll");
-      if (checkboxEl) checkboxEl.checked = false;
-      if (btnEl) btnEl.disabled = false;
-      if (errEl) errEl.textContent = "";
-      if (scrollEl) scrollEl.scrollTop = 0;
-      if (gateEl) gateEl.style.display = "flex";
+      document.getElementById("signupTermsCheckbox").checked = false;
+      document.getElementById("signupAcceptTermsBtn").disabled = false;
+      document.getElementById("signupTermsGateError").textContent = "";
+      document.getElementById("signupTermsGateScroll").scrollTop = 0;
+      gateEl.style.display = "flex";
     }
 
     function updateSignupAcceptBtnState() {
-      const checkboxEl = document.getElementById("signupTermsCheckbox");
-      const errEl = document.getElementById("signupTermsGateError");
-      if (checkboxEl && checkboxEl.checked && errEl) errEl.textContent = "";
+      if (document.getElementById("signupTermsCheckbox").checked) document.getElementById("signupTermsGateError").textContent = "";
     }
 
     async function acceptSignupTermsGate() {
@@ -2671,30 +1832,24 @@
       const checkboxEl = document.getElementById("signupTermsCheckbox");
       const btnEl = document.getElementById("signupAcceptTermsBtn");
       const errEl = document.getElementById("signupTermsGateError");
-      if (!checkboxEl || !checkboxEl.checked) { if (errEl) errEl.textContent = "Please tick the checkbox first to accept the Terms and Conditions of kineo.live."; return; }
+      if (!checkboxEl.checked) { errEl.textContent = "Please tick the checkbox first to accept the Terms and Conditions of kineo.live."; return; }
       const user = pendingSignupUser || auth.currentUser;
-      if (!user || !user.uid) { if (errEl) errEl.textContent = "Session expired. Please sign up again."; return; }
-
+      if (!user || !user.uid) { errEl.textContent = "Session expired. Please sign up again."; return; }
       const epoch = ++authEpoch;
       isAcceptingTerms = true;
       pendingSignupUser = null;
-      if (btnEl) btnEl.disabled = true;
-      if (errEl) errEl.textContent = "";
+      btnEl.disabled = true;
+      errEl.textContent = "";
       safeStorageSet(`kineo_v1_${user.uid}_profile_terms_accepted`, "true");
-
       try {
-        await Promise.race([
-          db.collection("users").doc(user.uid).set({ uid: user.uid, email: user.email || "", termsAccepted: true, termsVersion: "30-clause-final-kineo", termsAcceptedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }),
-          new Promise((resolve) => setTimeout(resolve, 2500))
-        ]);
+        await Promise.race([db.collection("users").doc(user.uid).set({ uid: user.uid, email: user.email || "", termsAccepted: true, termsVersion: "30-clause-final-kineo", termsAcceptedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }), new Promise((r) => setTimeout(r, 2500))]);
       } catch (e) {}
-
       try {
         if (epoch !== authEpoch) return;
         document.getElementById("signupTermsGate").style.display = "none";
         await enterAuthenticatedApp(user, epoch);
       } finally {
-        if (epoch === authEpoch) { isAcceptingTerms = false; if (btnEl) btnEl.disabled = false; }
+        if (epoch === authEpoch) { isAcceptingTerms = false; btnEl.disabled = false; }
       }
     }
 
@@ -2710,7 +1865,6 @@
       const validPlan = SUBSCRIPTION_PLANS[planId] ? planId : "lifetime";
       const nowMs = getNormalizedNowMs();
       cloudSubActive = true; cloudSubPlan = validPlan; cloudSubActivatedAtMs = nowMs;
-
       safeStorageSet(userScopedKey("pro_active"), "true");
       safeStorageSet(userScopedKey("pro_plan"), validPlan);
       safeStorageSet(userScopedKey("sub_activated_at_ms"), String(nowMs));
@@ -2718,23 +1872,14 @@
       safeStorageSet("kineo_v1_locked_pro_uid", currentUser.uid);
       safeStorageSet("kineo_v1_locked_pro_plan", validPlan);
       safeStorageSet("kineo_v1_locked_sub_activated_at_ms", String(nowMs));
-
       syncSubscriptionUI();
-      db.collection("users").doc(currentUser.uid).set({
-        uid: currentUser.uid, email: currentUser.email || "", proActive: true, subPlan: validPlan, subActivatedAtMs: nowMs,
-        subscription: { isActive: true, plan: validPlan, activatedAtMs: nowMs, updatedAt: firebase.firestore.FieldValue.serverTimestamp() },
-        activatedAt: firebase.firestore.FieldValue.serverTimestamp()
-      }, { merge: true }).catch(() => {});
+      db.collection("users").doc(currentUser.uid).set({ uid: currentUser.uid, email: currentUser.email || "", proActive: true, subPlan: validPlan, subActivatedAtMs: nowMs, subscription: { isActive: true, plan: validPlan, activatedAtMs: nowMs, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, activatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }).catch(() => {});
     }
 
     function getUserTimerAnchorMs(user = currentUser) {
       const key = user && user.uid ? `kineo_v1_${user.uid}_timer_anchor_ms` : "kineo_v1_guest_timer_anchor_ms";
       const existing = parseInt(safeStorageGet(key) || "0", 10);
-      if (existing > 0) {
-        const norm = normalizeAnchorMs(existing, getNormalizedNowMs());
-        safeStorageSet(key, String(norm));
-        return norm;
-      }
+      if (existing > 0) { const norm = normalizeAnchorMs(existing, getNormalizedNowMs()); safeStorageSet(key, String(norm)); return norm; }
       const authCreatedMs = user && user.metadata && user.metadata.creationTime ? Date.parse(user.metadata.creationTime) : 0;
       const anchor = normalizeAnchorMs(authCreatedMs, getNormalizedNowMs());
       safeStorageSet(key, String(anchor));
@@ -2745,7 +1890,7 @@
       if (!currentUser || !currentUser.uid) { userCycleAnchorMs = getUserTimerAnchorMs(null); return; }
       const anchorKey = userScopedKey("timer_anchor_ms");
       const existing = parseInt(safeStorageGet(anchorKey) || "0", 10);
-      if (!existing || existing <= 0) {
+      if (!existing) {
         const nowMs = getNormalizedNowMs();
         safeStorageSet(anchorKey, String(nowMs));
         userCycleAnchorMs = nowMs;
@@ -2768,13 +1913,12 @@
         if (actFromCloud > 0) { cloudSubActivatedAtMs = actFromCloud; safeStorageSet(`kineo_v1_${user.uid}_sub_activated_at_ms`, String(actFromCloud)); }
       }
       if (data.termsAccepted === true) safeStorageSet(`kineo_v1_${user.uid}_profile_terms_accepted`, "true");
-      const activeFromCloud = data.proActive === true || (data.subscription && data.subscription.isActive === true);
-      if (localPro || activeFromCloud) {
+      if (localPro || data.proActive === true || (data.subscription && data.subscription.isActive === true)) {
         cloudSubActive = true;
         safeStorageSet(`kineo_v1_${user.uid}_pro_active`, "true");
         safeStorageSet("kineo_v1_locked_pro_active", "true");
         safeStorageSet("kineo_v1_locked_pro_uid", user.uid);
-        if (!getSubscriptionActivatedAtMs()) { const fallbackMs = anchorMs || getNormalizedNowMs(); cloudSubActivatedAtMs = fallbackMs; safeStorageSet(`kineo_v1_${user.uid}_sub_activated_at_ms`, String(fallbackMs)); }
+        if (!getSubscriptionActivatedAtMs()) { const fb = anchorMs || getNormalizedNowMs(); cloudSubActivatedAtMs = fb; safeStorageSet(`kineo_v1_${user.uid}_sub_activated_at_ms`, String(fb)); }
       }
       if (data.profile && (data.profile.gender || data.profile.bio)) {
         safeStorageSet(`kineo_v1_${user.uid}_profile_data`, JSON.stringify({ gender: data.profile.gender || "Prefer not to say", bio: (typeof data.profile.bio === "string" && data.profile.bio.trim() !== "") ? data.profile.bio : "Welcome to Kineo" }));
@@ -2808,10 +1952,6 @@
           const data = snap.data() || {};
           applyFirestoreUserData(user, data, expectedEpoch);
           if (!(typeof data.timerAnchorMs === "number" && data.timerAnchorMs > 0)) docRef.set({ timerAnchorMs: anchorMs, email: user.email || "" }, { merge: true }).catch(() => {});
-          if (localPro && !(data.proActive === true || (data.subscription && data.subscription.isActive === true))) {
-            const actMs = cloudSubActivatedAtMs || anchorMs, planId = getActivePlanId();
-            docRef.set({ proActive: true, subPlan: planId, subActivatedAtMs: actMs, subscription: { isActive: true, plan: planId, activatedAtMs: actMs }, email: user.email || "" }, { merge: true }).catch(() => {});
-          }
         } else {
           const profile = getUserProfileStore(), actMs = localPro ? (cloudSubActivatedAtMs || anchorMs) : null, planId = localPro ? getActivePlanId() : "free";
           await docRef.set({ uid: user.uid, email: user.email || "", proActive: localPro, subPlan: planId, subActivatedAtMs: actMs, subscription: { isActive: localPro, plan: planId, activatedAtMs: actMs }, timerAnchorMs: anchorMs, profile: { gender: profile.gender, bio: profile.bio }, createdAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
@@ -2835,15 +1975,15 @@
     const emailAuthForm = document.getElementById("emailAuthForm");
     const turnstileSignupWrap = document.getElementById("turnstileSignupWrap");
 
-    function getTurnstileWidgetEl() { return turnstileSignupWrap ? (turnstileSignupWrap.querySelector(".cf-turnstile") || turnstileSignupWrap) : null; }
-    window.onTurnstileVerified = function (token) { turnstileToken = token || "verified"; if (authMode === "signup") setAuthMessage(""); };
-    window.onTurnstileExpired = function () { turnstileToken = ""; };
-    window.onTurnstileError = function () { turnstileToken = ""; };
+    const getTurnstileWidgetEl = () => turnstileSignupWrap ? (turnstileSignupWrap.querySelector(".cf-turnstile") || turnstileSignupWrap) : null;
+    window.onTurnstileVerified = (t) => { turnstileToken = t || "verified"; if (authMode === "signup") setAuthMessage(""); };
+    window.onTurnstileExpired = () => { turnstileToken = ""; };
+    window.onTurnstileError = () => { turnstileToken = ""; };
 
     function resetTurnstileWidget() {
       turnstileToken = "";
-      const widgetEl = getTurnstileWidgetEl();
-      if (window.turnstile && typeof window.turnstile.reset === "function" && widgetEl) { try { window.turnstile.reset(widgetEl); } catch (e) {} }
+      const w = getTurnstileWidgetEl();
+      if (window.turnstile && typeof window.turnstile.reset === "function" && w) { try { window.turnstile.reset(w); } catch (e) {} }
     }
 
     function setAuthMessage(text, isSuccess = false) { authStatusMsg.textContent = text; authStatusMsg.classList.toggle("success", isSuccess); }
@@ -2855,7 +1995,7 @@
       emailAuthForm.style.display = "flex";
       loginScreenEl.classList.add("auth-form-active");
       setAuthMode(mode);
-      setTimeout(() => { if (authEmailInput) authEmailInput.focus(); }, 60);
+      setTimeout(() => authEmailInput.focus(), 60);
     }
 
     function backToWelcomeOverview() {
@@ -2874,17 +2014,15 @@
       setAuthMessage("");
       const isSignUp = mode === "signup";
       document.getElementById("modeSignUpTab").classList.toggle("active", isSignUp);
-      document.getElementById("modeSignUpTab").setAttribute("aria-selected", String(isSignUp));
       document.getElementById("modeSignInTab").classList.toggle("active", !isSignUp);
-      document.getElementById("modeSignInTab").setAttribute("aria-selected", String(!isSignUp));
       document.getElementById("authMainHeading").textContent = isSignUp ? "Create your account" : "Log in to Kineo";
       document.getElementById("authMainSubtitle").textContent = isSignUp ? "First-time sign-up requires accepting Kineo Terms & Conditions." : "Log in with your registered email and password to continue.";
-      if (authPasswordLabel) authPasswordLabel.textContent = isSignUp ? "Create password" : "Enter your password";
+      authPasswordLabel.textContent = isSignUp ? "Create password" : "Enter your password";
       authPasswordInput.placeholder = isSignUp ? "Create a password (min 8 chars)" : "Enter your password";
       emailAuthSubmitBtn.textContent = isSignUp ? "Sign up" : "Log in";
       authPasswordInput.setAttribute("autocomplete", isSignUp ? "new-password" : "current-password");
       document.getElementById("forgotPasswordRow").style.display = isSignUp ? "none" : "flex";
-      if (turnstileSignupWrap) turnstileSignupWrap.style.display = isSignUp ? "flex" : "none";
+      turnstileSignupWrap.style.display = isSignUp ? "flex" : "none";
     }
 
     function togglePasswordVisibility() {
@@ -2892,7 +2030,6 @@
       const show = authPasswordInput.type === "password";
       authPasswordInput.type = show ? "text" : "password";
       btn.textContent = show ? "Hide" : "Show";
-      btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
     }
 
     async function handleEmailAuthSubmit(event) {
@@ -2904,13 +2041,9 @@
       if (password.length < 8) { setAuthMessage("Password must be at least 8 characters long."); return; }
       if (authMode === "signup") {
         let token = turnstileToken;
-        const widgetEl = getTurnstileWidgetEl();
-        if (!token && window.turnstile && typeof window.turnstile.getResponse === "function" && widgetEl) { try { token = window.turnstile.getResponse(widgetEl) || ""; } catch (e) {} }
-        if (!token) {
-          if (window.turnstile && typeof window.turnstile.execute === "function" && widgetEl) { try { window.turnstile.execute(widgetEl); } catch (e) {} }
-          setAuthMessage("Please complete the human verification before signing up.");
-          return;
-        }
+        const w = getTurnstileWidgetEl();
+        if (!token && window.turnstile && typeof window.turnstile.getResponse === "function" && w) { try { token = window.turnstile.getResponse(w) || ""; } catch (e) {} }
+        if (!token) { setAuthMessage("Please complete the human verification before signing up."); return; }
       }
       const epoch = ++authEpoch;
       isProcessingAuth = true;
@@ -2919,12 +2052,10 @@
       try {
         if (authMode === "signup") {
           const cred = await auth.createUserWithEmailAndPassword(email, password);
-          if (epoch !== authEpoch) return;
-          if (cred && cred.user) showSignupTermsGate(cred.user);
+          if (epoch === authEpoch && cred && cred.user) showSignupTermsGate(cred.user);
         } else {
           const cred = await auth.signInWithEmailAndPassword(email, password);
-          if (epoch !== authEpoch) return;
-          if (cred && cred.user) await enterAuthenticatedApp(cred.user, epoch);
+          if (epoch === authEpoch && cred && cred.user) await enterAuthenticatedApp(cred.user, epoch);
         }
       } catch (err) {
         if (authMode === "signup") resetTurnstileWidget();
@@ -2932,8 +2063,8 @@
         if (code === "auth/email-already-in-use") setAuthMessage("This email is already registered. Please switch to Log in.");
         else if (code === "auth/invalid-email") setAuthMessage("Please enter a valid email address.");
         else if (code === "auth/weak-password") setAuthMessage("Password should be at least 8 characters.");
-        else if (code === "auth/user-not-found" || code === "auth/wrong-password" || code === "auth/invalid-credential") setAuthMessage("Account not found or incorrect password. Please check and try again.");
-        else setAuthMessage((err && err.message) ? err.message : "Authentication failed. Please try again.");
+        else if (code === "auth/user-not-found" || code === "auth/wrong-password" || code === "auth/invalid-credential") setAuthMessage("Account not found or incorrect password.");
+        else setAuthMessage((err && err.message) ? err.message : "Authentication failed.");
       } finally {
         isProcessingAuth = false;
         emailAuthSubmitBtn.disabled = false;
@@ -2948,21 +2079,13 @@
       try {
         await auth.sendPasswordResetEmail(email);
         setAuthMessage("Password reset link sent! Please check your inbox or spam folder.", true);
-      } catch (err) {
-        const code = err && err.code ? err.code : "";
-        if (code === "auth/user-not-found") setAuthMessage("No account found with this email address.");
-        else if (code === "auth/invalid-email") setAuthMessage("Please enter a valid email address.");
-        else setAuthMessage((err && err.message) ? err.message : "Could not send reset email.");
-      }
+      } catch (err) { setAuthMessage((err && err.message) ? err.message : "Could not send reset email."); }
     }
 
     async function enterAuthenticatedApp(user, expectedEpoch = authEpoch) {
       if (!user || !user.uid || expectedEpoch !== authEpoch) return;
       isHydratingUserState = true;
-      currentUser = user;
-      pendingSignupUser = null;
-      isAcceptingTerms = false;
-      turnstileToken = "";
+      currentUser = user; pendingSignupUser = null; isAcceptingTerms = false; turnstileToken = "";
       userCycleAnchorMs = getUserTimerAnchorMs(user);
       const localAct = parseInt(safeStorageGet(`kineo_v1_${user.uid}_sub_activated_at_ms`) || "0", 10);
       cloudSubActivatedAtMs = localAct > 0 ? localAct : null;
@@ -2972,11 +2095,7 @@
       document.getElementById("signupTermsGate").style.display = "none";
       document.getElementById("loginScreen").style.display = "none";
       document.getElementById("mainApp").classList.add("active");
-      updateOfferCountdownDisplay();
-      syncSubscriptionUI();
-      renderProfileData();
-      initHelpChat();
-      switchTab("home");
+      updateOfferCountdownDisplay(); syncSubscriptionUI(); renderProfileData(); initHelpChat(); switchTab("home");
       try { await syncUserCloudState(user, expectedEpoch); }
       finally { if (expectedEpoch === authEpoch) isHydratingUserState = false; }
     }
@@ -2986,8 +2105,7 @@
       const epoch = ++authEpoch;
       if (user) {
         if (pendingSignupUser && pendingSignupUser.uid === user.uid) { showSignupTermsGate(user); return; }
-        if (authMode === "signin") { await enterAuthenticatedApp(user, epoch); return; }
-        if (hasAcceptedTermsLocally(user.uid)) { await enterAuthenticatedApp(user, epoch); return; }
+        if (authMode === "signin" || hasAcceptedTermsLocally(user.uid)) { await enterAuthenticatedApp(user, epoch); return; }
         const acceptedInCloud = await hasAcceptedTermsInFirestore(user.uid, epoch);
         if (epoch !== authEpoch) return;
         if (acceptedInCloud) await enterAuthenticatedApp(user, epoch);
@@ -2999,47 +2117,41 @@
         currentUser = null; pendingSignupUser = null; isAcceptingTerms = false; isHydratingUserState = false;
         activeHelpTab = "home"; cloudSubActive = false; cloudSubActivatedAtMs = null;
         userCycleAnchorMs = getUserTimerAnchorMs(null);
-        emailAuthSubmitBtn.disabled = false;
+        closeProfileDropdownMenu();
         document.getElementById("mainApp").classList.remove("active");
         document.getElementById("loginScreen").style.display = "flex";
-        backToWelcomeOverview();
-        resetTurnstileWidget();
-        updateOfferCountdownDisplay();
+        backToWelcomeOverview(); resetTurnstileWidget(); updateOfferCountdownDisplay();
       }
     });
 
     async function logoutCurrentUser() {
       try {
-        authEpoch += 1;
-        cleanupRunningTasks();
+        authEpoch += 1; cleanupRunningTasks();
         if (typeof unsubscribeUserDoc === "function") { unsubscribeUserDoc(); unsubscribeUserDoc = null; }
-        resetLayoutScrollLock();
+        resetLayoutScrollLock(); closeProfileDropdownMenu();
         pendingSignupUser = null; isAcceptingTerms = false; isHydratingUserState = false; activeHelpTab = "home";
         await auth.signOut();
       } catch (e) {}
     }
 
     function switchTab(tabName) {
+      closeProfileDropdownMenu();
       const prevTab = activeHelpTab;
       const nextTab = ["home", "subscription", "create", "help", "profile"].includes(tabName) ? tabName : "home";
       if (prevTab === "help" && nextTab !== "help") clearPendingHelpReplyTimer();
       activeHelpTab = nextTab;
-
       const tabMap = { home: "tabHome", subscription: "tabSubscription", create: "tabCreate", help: "tabHelp", profile: "tabProfile" };
       const isHelpTab = nextTab === "help";
       document.documentElement.style.overflow = isHelpTab ? "hidden" : "";
       document.body.style.overflow = isHelpTab ? "hidden" : "";
-
       Object.values(tabMap).forEach((id) => document.getElementById(id).classList.remove("active"));
       document.getElementById(tabMap[nextTab]).classList.add("active");
       document.querySelectorAll(".nav-item").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === nextTab));
       document.getElementById("navCreateBtn").classList.toggle("active", nextTab === "create");
-
       if (nextTab === "profile") { closeEditProfileView(); renderProfileData(); }
       else if (nextTab === "help") initHelpChat();
       else if (nextTab === "subscription") { ensureSubscriptionTabAnchor(); updateOfferCountdownDisplay(); syncSubscriptionUI(); }
       else if (nextTab === "home") updateAllCarouselArrows();
-
       if (!isHelpTab) window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -3074,7 +2186,7 @@
     }
 
     function scheduleNextAlignedTick() {
-      if (globalTickerTimeout) { clearTimeout(globalTickerTimeout); globalTickerTimeout = null; }
+      if (globalTickerTimeout) clearTimeout(globalTickerTimeout);
       globalTickerTimeout = setTimeout(() => {
         updateOfferCountdownDisplay();
         if (currentUser && isSubscribed() && isSevenDayRefundWindowActive() !== lastRefundWindowState) renderBenefitsLists();
@@ -3086,29 +2198,15 @@
     updateOfferCountdownDisplay();
     scheduleNextAlignedTick();
 
-    ["visibilitychange", "pageshow", "focus"].forEach((evtName) => {
-      window.addEventListener(evtName, () => {
-        if (evtName === "visibilitychange" && document.hidden) return;
-        userCycleAnchorMs = normalizeAnchorMs(userCycleAnchorMs, getUserTimerAnchorMs(currentUser));
-        updateOfferCountdownDisplay();
-        scheduleNextAlignedTick();
-        if (currentUser && isSubscribed() && isSevenDayRefundWindowActive() !== lastRefundWindowState) renderBenefitsLists();
-      });
-    });
-
     function openPaymentModalForPlan(planId) {
       const plan = SUBSCRIPTION_PLANS[planId] || SUBSCRIPTION_PLANS.lifetime;
       document.getElementById("paymentModalTitle").textContent = `${plan.name} — ${plan.priceText}`;
       const qrEl = document.getElementById("paymentQrImg");
-      qrEl.src = plan.qr;
-      qrEl.alt = `${plan.name} QR Code`;
+      qrEl.src = plan.qr; qrEl.alt = `${plan.name} QR Code`;
       openModal("paymentModal");
     }
 
-    function confirmPaymentAndRedirectTelegram() {
-      closeModal("paymentModal");
-      window.open(TELEGRAM_CONFIRM_URL, "_blank", "noopener,noreferrer");
-    }
+    function confirmPaymentAndRedirectTelegram() { closeModal("paymentModal"); window.open(TELEGRAM_CONFIRM_URL, "_blank", "noopener,noreferrer"); }
 
     function openActivationModal() {
       isActivatingKey = false;
@@ -3121,25 +2219,16 @@
       openModal("activationModal");
     }
 
-    function clearActivationErrorState() {
-      document.getElementById("activationKeyInput").classList.remove("shake");
-      document.getElementById("activationErrorMsg").textContent = "";
-    }
-
     function submitActivationKey() {
       if (isActivatingKey) return;
       const inputEl = document.getElementById("activationKeyInput"), errEl = document.getElementById("activationErrorMsg"), btnEl = document.getElementById("activateKeySubmitBtn");
       const matchedPlanId = ACTIVATION_KEYS_MAP[inputEl.value.trim().toUpperCase()];
       if (matchedPlanId) {
         const plan = SUBSCRIPTION_PLANS[matchedPlanId];
-        isActivatingKey = true; errEl.textContent = ""; inputEl.classList.remove("shake"); inputEl.disabled = true; btnEl.disabled = true; btnEl.textContent = "Activating...";
+        isActivatingKey = true; errEl.textContent = ""; inputEl.disabled = true; btnEl.disabled = true; btnEl.textContent = "Activating...";
         setSubscribedActive(matchedPlanId);
         document.getElementById("activationSuccessSub").textContent = `Kineo ${plan.name} is now active.`;
-        setTimeout(() => {
-          document.getElementById("activationFormState").style.display = "none";
-          document.getElementById("activationSuccessPanel").classList.add("active");
-          setTimeout(() => closeModal("activationModal"), 1100);
-        }, 250);
+        setTimeout(() => { document.getElementById("activationFormState").style.display = "none"; document.getElementById("activationSuccessPanel").classList.add("active"); setTimeout(() => closeModal("activationModal"), 1100); }, 250);
       } else {
         errEl.textContent = "Invalid activation key. Please check and try again.";
         inputEl.classList.remove("shake"); void inputEl.offsetWidth; inputEl.classList.add("shake"); inputEl.focus();
@@ -3157,8 +2246,8 @@
 
     function extractPureHtmlFromResponse(rawText) {
       const text = String(rawText || "").trim();
-      const fencedMatch = text.match(/```(?:html)?\s*([\s\S]*?)```/i);
-      const unwrapped = fencedMatch ? fencedMatch[1].trim() : text;
+      const fenced = text.match(/```(?:html)?\s*([\s\S]*?)```/i);
+      const unwrapped = fenced ? fenced[1].trim() : text;
       const docStart = unwrapped.search(/<!doctype html|<html[\s>]/i);
       if (docStart !== -1) {
         const sliced = unwrapped.slice(docStart);
@@ -3171,66 +2260,58 @@
     function ensureFullHtmlDocument(codeStr, titleText) {
       const pure = extractPureHtmlFromResponse(codeStr).replace(/\r\n?/g, "\n").trim();
       if (!pure) return "";
-      const hasDoctype = /^<!doctype html/i.test(pure), hasHtmlTag = /<html[\s>]/i.test(pure), hasClosingHtml = /<\/html\s*>/i.test(pure), hasClosingBody = /<\/body\s*>/i.test(pure);
       const safeTitle = String(titleText || "Kineo Scene").replace(/[<>]/g, "");
-      if (!hasHtmlTag) return ["<!DOCTYPE html>", '<html lang="en">', "<head>", '  <meta charset="UTF-8" />', '  <meta name="viewport" content="width=device-width, initial-scale=1.0" />', `  <title>${safeTitle}</title>`, "</head>", "<body>", pure, "</body>", "</html>"].join("\n");
-      let closedDoc = hasDoctype ? pure : `<!DOCTYPE html>\n${pure}`;
-      if (!hasClosingBody) closedDoc += "\n</body>";
-      if (!hasClosingHtml) closedDoc += "\n</html>";
-      return closedDoc;
+      if (!/<html[\s>]/i.test(pure)) return `<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>${safeTitle}</title></head>\n<body>\n${pure}\n</body>\n</html>`;
+      let closed = /^<!doctype html/i.test(pure) ? pure : `<!DOCTYPE html>\n${pure}`;
+      if (!/<\/body\s*>/i.test(closed)) closed += "\n</body>";
+      if (!/<\/html\s*>/i.test(closed)) closed += "\n</html>";
+      return closed;
     }
 
     videoPromptInput.addEventListener("paste", (event) => {
       if ((studioMode !== "video" && studioMode !== "images") || mediaWorkflowStage !== "paste_html") return;
-      const clipboardData = event.clipboardData || window.clipboardData;
-      const pastedText = clipboardData ? clipboardData.getData("text/plain") : "";
-      if (!pastedText) return;
-      const cleanedChunk = pastedText.replace(/^```(?:html)?\s*/i, "").replace(/```\s*$/i, "");
-      if (cleanedChunk !== pastedText) {
+      const pastedText = (event.clipboardData || window.clipboardData)?.getData("text/plain") || "";
+      const cleaned = pastedText.replace(/^```(?:html)?\s*/i, "").replace(/```\s*$/i, "");
+      if (cleaned !== pastedText) {
         event.preventDefault();
-        const start = videoPromptInput.selectionStart || 0, end = videoPromptInput.selectionEnd || 0, current = videoPromptInput.value;
-        videoPromptInput.value = current.slice(0, start) + cleanedChunk + current.slice(end);
-        videoPromptInput.selectionStart = videoPromptInput.selectionEnd = start + cleanedChunk.length;
+        const s = videoPromptInput.selectionStart || 0, e = videoPromptInput.selectionEnd || 0, cur = videoPromptInput.value;
+        videoPromptInput.value = cur.slice(0, s) + cleaned + cur.slice(e);
       }
       setStudioFeedback("", "");
     });
 
     function syncStudioWorkflowUI() {
       const genBtn = document.getElementById("generateVideoBtn");
-      if (studioMode === "audio") {
-        videoPromptInput.classList.remove("html-paste-mode"); videoPromptInput.placeholder = "Write your prompt here..."; videoPromptInput.setAttribute("aria-label", "Audio script prompt"); genBtn.textContent = "Generate Audio"; return;
-      }
-      if (mediaWorkflowStage === "paste_html") {
-        videoPromptInput.classList.add("html-paste-mode"); videoPromptInput.placeholder = "Paste HTML here..."; videoPromptInput.setAttribute("aria-label", "Paste HTML code"); genBtn.textContent = "Generate";
-      } else {
-        videoPromptInput.classList.remove("html-paste-mode"); videoPromptInput.placeholder = "Write your prompt here..."; videoPromptInput.setAttribute("aria-label", studioMode === "images" ? "Image generation prompt" : "Video generation prompt"); genBtn.textContent = studioMode === "images" ? "Generate Image" : "Generate Video";
-      }
+      if (studioMode === "audio") { videoPromptInput.classList.remove("html-paste-mode"); videoPromptInput.placeholder = "Write your prompt here..."; genBtn.textContent = "Generate Audio"; return; }
+      if (mediaWorkflowStage === "paste_html") { videoPromptInput.classList.add("html-paste-mode"); videoPromptInput.placeholder = "Paste HTML here..."; genBtn.textContent = "Generate"; }
+      else { videoPromptInput.classList.remove("html-paste-mode"); videoPromptInput.placeholder = "Write your prompt here..."; genBtn.textContent = studioMode === "images" ? "Generate Image" : "Generate Video"; }
     }
 
     function setStudioMode(mode) {
       if (isGeneratingVideo) return;
       studioMode = (mode === "images" || mode === "audio") ? mode : "video";
       mediaWorkflowStage = "prompt"; videoPromptInput.value = "";
-      const isVideo = studioMode === "video", isImages = studioMode === "images", isAudio = studioMode === "audio";
-      document.getElementById("modeVideoBtn").classList.toggle("active", isVideo); document.getElementById("modeVideoBtn").setAttribute("aria-selected", String(isVideo));
-      document.getElementById("modeImagesBtn").classList.toggle("active", isImages); document.getElementById("modeImagesBtn").setAttribute("aria-selected", String(isImages));
-      document.getElementById("modeAudioBtn").classList.toggle("active", isAudio); document.getElementById("modeAudioBtn").setAttribute("aria-selected", String(isAudio));
-      if (isImages) {
-        document.getElementById("studioHeading").textContent = "Image Generation Model Kin v5"; document.getElementById("studioSub").textContent = "Choose an aspect ratio and write your image prompt below.";
+      document.getElementById("modeVideoBtn").classList.toggle("active", studioMode === "video");
+      document.getElementById("modeImagesBtn").classList.toggle("active", studioMode === "images");
+      document.getElementById("modeAudioBtn").classList.toggle("active", studioMode === "audio");
+      if (studioMode === "images") {
+        document.getElementById("studioHeading").textContent = "Image Generation Model Kin v5";
+        document.getElementById("studioSub").textContent = "Choose an aspect ratio and write your image prompt below.";
         document.getElementById("videoControlsPanel").style.display = "block"; document.getElementById("videoQualitySection").style.display = "none"; document.getElementById("audioControlsPanel").style.display = "none";
-      } else if (isAudio) {
-        document.getElementById("studioHeading").textContent = "Audio Generation Model Kin v5"; document.getElementById("studioSub").textContent = "Write your story or text prompt below to generate AI voice.";
+      } else if (studioMode === "audio") {
+        document.getElementById("studioHeading").textContent = "Audio Generation Model Kin v5";
+        document.getElementById("studioSub").textContent = "Write your story or text prompt below to generate AI voice.";
         document.getElementById("videoControlsPanel").style.display = "none"; document.getElementById("audioControlsPanel").style.display = "block";
       } else {
-        document.getElementById("studioHeading").textContent = "Video Generation Model Kin v5"; document.getElementById("studioSub").textContent = "Describe the cartoon video you want to create below.";
+        document.getElementById("studioHeading").textContent = "Video Generation Model Kin v5";
+        document.getElementById("studioSub").textContent = "Describe the cartoon video you want to create below.";
         document.getElementById("videoControlsPanel").style.display = "block"; document.getElementById("videoQualitySection").style.display = "block"; document.getElementById("audioControlsPanel").style.display = "none";
       }
-      clearAudioUnavailableError(); setStudioFeedback("", ""); document.getElementById("generationProgressBox").classList.remove("active"); syncStudioWorkflowUI();
+      document.getElementById("audioErrorBox").classList.remove("visible");
+      setStudioFeedback("", "");
+      document.getElementById("generationProgressBox").classList.remove("active");
+      syncStudioWorkflowUI();
     }
-
-    function selectRatio(ratio, btnEl) { selectedRatio = ratio; document.querySelectorAll(".ratio-btn").forEach((b) => b.classList.remove("active")); btnEl.classList.add("active"); }
-    function selectQuality(quality, btnEl) { selectedQuality = quality; document.querySelectorAll(".quality-btn").forEach((b) => b.classList.remove("active")); btnEl.classList.add("active"); }
-    function selectAudioGender(gender, btnEl) { selectedAudioGender = gender; document.querySelectorAll("#audioGenderGrid .audio-option-btn").forEach((b) => b.classList.remove("active")); btnEl.classList.add("active"); }
 
     function setStudioFeedback(msg, type) {
       const el = document.getElementById("studioFeedback");
@@ -3238,64 +2319,39 @@
       else { el.textContent = ""; el.className = "studio-feedback"; }
     }
 
-    function clearAudioUnavailableError() { const errBox = document.getElementById("audioErrorBox"); if (errBox) errBox.classList.remove("visible"); }
-
-    function showAudioUnavailableError() {
-      if (generationInterval) { clearInterval(generationInterval); generationInterval = null; }
-      document.getElementById("progressFillBar").style.width = "0%";
-      document.getElementById("progressPercentText").textContent = "0%";
-      document.getElementById("progressStatusLabel").textContent = "";
-      document.getElementById("progressSubNote").textContent = "";
-      document.getElementById("generationProgressBox").classList.remove("active");
-      setStudioFeedback("", "");
-      document.getElementById("audioErrorBox").classList.add("visible");
-    }
-
-    function getAudioClientOrigin() { return AUDIO_ALLOWED_ORIGINS.includes(window.location.origin) ? window.location.origin : AUDIO_ALLOWED_ORIGINS[0]; }
-    function slugifyPrompt(prompt) { return String(prompt || "animation").toLowerCase().replace(/[^a-z0-9\u0900-\u097F]+/g, "-").replace(/^-+|-+$/g, "") || "kineo-scene"; }
-
-    function buildProfessionalEnglishSearchPrompt(userPrompt, ratio, quality) {
-      const normalized = String(userPrompt || "").replace(/\s+/g, " ").trim();
-      return `CRITICAL OUTPUT RULE: Respond with ONLY a single fenced \`\`\`html code block containing the complete, self-contained HTML code starting with <!DOCTYPE html> and properly closed with </body></html>. Do NOT write plain text outside the code block, do NOT explain, do NOT split the code, and keep every CSS and JS line inside this single HTML file (no extra buttons, no overlays, no text controls—just clean full-screen animation ready for screen recording). Scene: ${normalized}. Format for ${ratio} aspect ratio and ${quality} visual quality.`;
-    }
-
-    function buildStrictImageHtmlPrompt(userPrompt, ratio) {
-      const normalized = String(userPrompt || "").replace(/\s+/g, " ").trim();
-      return `STRICT OUTPUT COMMAND: DO NOT output any raster image file or external picture under any circumstances. Output ONLY a single fenced \`\`\`html code block containing a complete, self-contained HTML document (starting with <!DOCTYPE html> and ending with </html>) that renders the requested image artwork directly using crisp HTML5 Canvas / SVG / CSS inside the ${ratio} aspect ratio frame. No explanation, no prose outside the code block, no extra UI buttons or overlays. Image prompt: ${normalized}.`;
-    }
+    const getAudioClientOrigin = () => AUDIO_ALLOWED_ORIGINS.includes(window.location.origin) ? window.location.origin : AUDIO_ALLOWED_ORIGINS[0];
+    const slugifyPrompt = (p) => String(p || "animation").toLowerCase().replace(/[^a-z0-9\u0900-\u097F]+/g, "-").replace(/^-+|-+$/g, "") || "kineo-scene";
 
     async function copyTextToClipboard(text) {
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") { try { await navigator.clipboard.writeText(text); return true; } catch (e) {} }
+      if (navigator.clipboard?.writeText) { try { await navigator.clipboard.writeText(text); return true; } catch (e) {} }
       try {
         const helper = document.createElement("textarea");
         helper.value = text; helper.setAttribute("readonly", ""); helper.style.position = "fixed"; helper.style.left = "-9999px";
-        document.body.appendChild(helper); helper.select(); const ok = document.execCommand("copy"); document.body.removeChild(helper);
-        return Boolean(ok);
+        document.body.appendChild(helper); helper.select(); const ok = document.execCommand("copy"); document.body.removeChild(helper); return Boolean(ok);
       } catch (e) { return false; }
     }
 
     async function triggerSearchAndSwitchToPaste() {
       const rawPrompt = videoPromptInput.value.trim();
-      setStudioFeedback("", "");
-      if (rawPrompt.length < 1) { setStudioFeedback("Please enter a prompt.", "error"); return; }
+      if (!rawPrompt) { setStudioFeedback("Please enter a prompt.", "error"); return; }
       lastSavedPromptText = rawPrompt;
-      const commandPrompt = studioMode === "images" ? buildStrictImageHtmlPrompt(rawPrompt, selectedRatio) : buildProfessionalEnglishSearchPrompt(rawPrompt, selectedRatio, selectedQuality);
+      const commandPrompt = studioMode === "images"
+        ? `STRICT OUTPUT COMMAND: Output ONLY a single fenced \`\`\`html code block containing a complete, self-contained HTML document rendering the artwork in ${selectedRatio} aspect ratio. Prompt: ${rawPrompt}.`
+        : `CRITICAL OUTPUT RULE: Respond with ONLY a single fenced \`\`\`html code block containing complete, self-contained HTML animation for ${selectedRatio} aspect ratio and ${selectedQuality} visual quality. Scene: ${rawPrompt}.`;
       await copyTextToClipboard(commandPrompt);
       window.open("https://gemini.google.com/app", "_blank", "noopener,noreferrer");
       mediaWorkflowStage = "paste_html"; videoPromptInput.value = ""; syncStudioWorkflowUI();
     }
 
-    async function handlePasteAndDirectDownload() {
-      setStudioFeedback("", "");
+    function handlePasteAndDirectDownload() {
       const htmlSource = videoPromptInput.value.trim();
       if (!htmlSource) { setStudioFeedback("Please paste your HTML code here first.", "error"); videoPromptInput.focus(); return; }
-      const prefix = studioMode === "images" ? "kineo-image" : "kineo-scene";
-      triggerDirectFileDownload(new Blob([ensureFullHtmlDocument(htmlSource, lastSavedPromptText || "Kineo Output")], { type: "text/html;charset=utf-8" }), `${slugifyPrompt(lastSavedPromptText || prefix)}.html`);
+      triggerDirectFileDownload(new Blob([ensureFullHtmlDocument(htmlSource, lastSavedPromptText || "Kineo Output")], { type: "text/html;charset=utf-8" }), `${slugifyPrompt(lastSavedPromptText || "kineo-scene")}.html`);
       mediaWorkflowStage = "prompt"; videoPromptInput.value = ""; syncStudioWorkflowUI(); setStudioFeedback("", "");
     }
 
     function handlePrimaryStudioAction() {
-      if (mediaWorkflowStage === "prompt" && videoPromptInput.value.trim().length < 1) {
+      if (mediaWorkflowStage === "prompt" && !videoPromptInput.value.trim()) {
         setStudioFeedback(studioMode === "audio" ? "Please enter text or a story to generate AI voice." : "Please enter a prompt.", "error");
         return;
       }
@@ -3309,228 +2365,125 @@
     }
 
     function detectScriptLanguage(text) {
-      const clean = (text || "").trim();
-      if (/[\u0900-\u097F]/.test(clean)) return { code: "hi-IN", label: "Hindi" };
-      const hinglishMarkers = /\b(hai|hain|ho|hun|hoon|tha|thi|the|kya|kyu|kyun|kaise|kaisa|kaisi|kab|kahan|kaun|main|mai|mera|meri|mere|mujhe|mujhko|tum|tumhara|tumhari|aap|aapka|aapki|hum|humara|woh|ye|yeh|iss|uss|aur|lekin|par|magar|kyunki|isliye|agar|toh|bhi|hi|nahi|nahin|mat|na|haan|ji|accha|achha|theek|thik|bahut|bohot|kam|zyada|jyada|sab|kuch|koi|ek|do|teen|char|paanch|din|raat|subah|shaam|ghar|kaam|baat|log|dost|bhai|behen|maa|papa|pyar|dil|khush|dukhi|suno|dekho|bolo|karo|karna|karta|karti|karte|raha|rahi|rahe|gaya|gayi|gaye|hoga|hogi|honge|chahiye|sakta|sakti|sakte|wala|wali|wale|abhi|baad|pehle|saath|bina|upar|niche|andar|bahar|aam|paani|khana|chai|jungle|sher|gaon)\b/i;
-      return hinglishMarkers.test(clean) ? { code: "hi-IN", label: "Hinglish" } : { code: "en-IN", label: "English" };
+      if (/[\u0900-\u097F]/.test(text)) return { code: "hi-IN", label: "Hindi" };
+      const hinglish = /\b(hai|hain|ho|kya|kyu|kyun|kaise|nahi|karo|mera|meri|mujhe|aap|tum|bhai|paise|wapas|batao|chahiye)\b/i;
+      return hinglish.test(text) ? { code: "hi-IN", label: "Hinglish" } : { code: "en-IN", label: "English" };
     }
 
     function splitTextIntoChunks(text, maxLen) {
       const clean = String(text || "").replace(/\s+/g, " ").trim();
       if (clean.length <= maxLen) return clean ? [clean] : [];
       const chunks = [];
-      let remaining = clean;
-      while (remaining.length > maxLen) {
-        let sliceEnd = remaining.lastIndexOf(". ", maxLen);
-        if (sliceEnd === -1) sliceEnd = remaining.lastIndexOf(" ", maxLen);
-        if (sliceEnd <= 0) sliceEnd = maxLen;
-        chunks.push(remaining.slice(0, sliceEnd).trim());
-        remaining = remaining.slice(sliceEnd).trim();
+      let rem = clean;
+      while (rem.length > maxLen) {
+        let cut = rem.lastIndexOf(". ", maxLen);
+        if (cut === -1) cut = rem.lastIndexOf(" ", maxLen);
+        if (cut <= 0) cut = maxLen;
+        chunks.push(rem.slice(0, cut).trim());
+        rem = rem.slice(cut).trim();
       }
-      if (remaining) chunks.push(remaining);
+      if (rem) chunks.push(rem);
       return chunks;
     }
 
     async function fetchAudioChunksMerged(chunks, urlBuilder) {
-      const blobs = [], clientOrigin = getAudioClientOrigin();
+      const blobs = [], origin = getAudioClientOrigin();
       for (const chunk of chunks) {
         const proxyUrl = AUDIO_PROXY_WORKER_URL + "?url=" + encodeURIComponent(urlBuilder(chunk));
         let chunkBlob = null;
         for (let attempt = 0; attempt <= AUDIO_MAX_RETRIES; attempt++) {
-          const controller = new AbortController(), timer = setTimeout(() => controller.abort(), AUDIO_REQUEST_TIMEOUT_MS);
+          const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), AUDIO_REQUEST_TIMEOUT_MS);
           try {
-            const res = await fetch(proxyUrl, { headers: { "X-Client-Origin": clientOrigin }, mode: "cors", cache: "no-store", signal: controller.signal });
+            const res = await fetch(proxyUrl, { headers: { "X-Client-Origin": origin }, mode: "cors", cache: "no-store", signal: ctrl.signal });
             clearTimeout(timer);
             if (!res.ok) continue;
             const blob = await res.blob();
-            if (!blob || blob.size <= 512) continue;
-            if (!((blob.type || "").startsWith("audio") || blob.type === "application/octet-stream" || !blob.type)) continue;
-            chunkBlob = blob; break;
+            if (blob && blob.size > 512) { chunkBlob = blob; break; }
           } catch (e) { clearTimeout(timer); }
         }
         if (!chunkBlob) return null;
         blobs.push(chunkBlob);
       }
-      return blobs.length > 0 ? new Blob(blobs, { type: "audio/mpeg" }) : null;
+      return blobs.length ? new Blob(blobs, { type: "audio/mpeg" }) : null;
     }
 
     async function fetchRealSpeechAudioBlob(text, gender, detected) {
       const seVoice = gender === "Female" ? "Raveena" : "Matthew";
-      const seMerged = await fetchAudioChunksMerged(splitTextIntoChunks(text, 550), (chunk) => "https://api.streamelements.com/kappa/v2/speech?voice=" + encodeURIComponent(seVoice) + "&text=" + encodeURIComponent(chunk));
+      const seMerged = await fetchAudioChunksMerged(splitTextIntoChunks(text, 550), (c) => `https://api.streamelements.com/kappa/v2/speech?voice=${encodeURIComponent(seVoice)}&text=${encodeURIComponent(c)}`);
       if (seMerged) return seMerged;
-      const gtMerged = await fetchAudioChunksMerged(splitTextIntoChunks(text, 190), (chunk) => "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=" + encodeURIComponent(detected.code) + "&q=" + encodeURIComponent(chunk));
+      const gtMerged = await fetchAudioChunksMerged(splitTextIntoChunks(text, 190), (c) => `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(detected.code)}&q=${encodeURIComponent(c)}`);
       if (gtMerged) return gtMerged;
-      throw new Error("Could not fetch audio file through Cloudflare Worker proxy.");
-    }
-
-    function getLiveAudioStage(percent, gender, detectedLabel) {
-      if (percent < 25) return { title: `Analyzing script (${detectedLabel})...`, note: "Auto-detecting language and voice profile." };
-      if (percent < 85) return { title: `Synthesizing ${gender} voice...`, note: `Generating ${gender} AI voice via Kineo server.` };
-      if (percent < 100) return { title: "Finalizing voice output...", note: "Preparing MP3 download." };
-      return { title: `Completed (${gender})`, note: "100% complete." };
+      throw new Error("Audio fetch failed");
     }
 
     function startAudioGeneration() {
       if (isGeneratingVideo) return;
       const promptText = videoPromptInput.value.trim();
-      clearAudioUnavailableError(); setStudioFeedback("", "");
-      if (promptText.length < 1) { setStudioFeedback("Please enter text or a story to generate AI voice.", "error"); return; }
+      document.getElementById("audioErrorBox").classList.remove("visible");
+      setStudioFeedback("", "");
       isGeneratingVideo = true;
-      const runId = ++generationRunId, detectedLang = detectScriptLanguage(promptText);
+      const runId = ++generationRunId, detected = detectScriptLanguage(promptText);
       const genBtn = document.getElementById("generateVideoBtn"), progressBox = document.getElementById("generationProgressBox");
-      const progressFill = document.getElementById("progressFillBar"), progressPctText = document.getElementById("progressPercentText");
-      const progressStatusLabel = document.getElementById("progressStatusLabel"), progressSubNote = document.getElementById("progressSubNote");
+      const progressFill = document.getElementById("progressFillBar"), progressPct = document.getElementById("progressPercentText");
+      const progressLabel = document.getElementById("progressStatusLabel"), progressNote = document.getElementById("progressSubNote");
       genBtn.disabled = true; genBtn.textContent = "Generating..."; progressBox.classList.add("active");
-      let percent = 0, isBackendReady = false, resolvedAudioBlob = null, audioFailed = false;
+      let percent = 0, ready = false, blobResult = null, failed = false;
 
-      fetchRealSpeechAudioBlob(promptText, selectedAudioGender, detectedLang)
-        .then((blob) => { if (runId === generationRunId) { resolvedAudioBlob = blob; isBackendReady = true; } })
-        .catch(() => { if (runId === generationRunId) { audioFailed = true; isBackendReady = true; } });
+      fetchRealSpeechAudioBlob(promptText, selectedAudioGender, detected)
+        .then((b) => { if (runId === generationRunId) { blobResult = b; ready = true; } })
+        .catch(() => { if (runId === generationRunId) { failed = true; ready = true; } });
 
       generationInterval = setInterval(() => {
-        if (runId !== generationRunId) { clearInterval(generationInterval); generationInterval = null; return; }
-        percent = !isBackendReady ? Math.min(90, percent + (percent < 40 ? 2 : 1)) : Math.min(100, percent + 10);
-        progressFill.style.width = `${percent}%`; progressPctText.textContent = `${percent}%`;
-        const stage = getLiveAudioStage(percent, selectedAudioGender, detectedLang.label);
-        progressStatusLabel.textContent = stage.title; progressSubNote.textContent = stage.note;
-        if (percent >= 100 && isBackendReady) {
-          clearInterval(generationInterval); generationInterval = null;
-          isGeneratingVideo = false; genBtn.disabled = false; genBtn.textContent = "Generate Audio";
-          if (resolvedAudioBlob && !audioFailed) {
-            const audioFile = `kineo-voice-${selectedAudioGender.toLowerCase()}.mp3`;
-            progressStatusLabel.textContent = `100% Complete (${selectedAudioGender})`; progressSubNote.textContent = `Downloading ${audioFile}`;
-            triggerDirectFileDownload(resolvedAudioBlob, audioFile); clearAudioUnavailableError(); setStudioFeedback("", "");
-          } else showAudioUnavailableError();
+        if (runId !== generationRunId) { clearInterval(generationInterval); return; }
+        percent = !ready ? Math.min(90, percent + (percent < 40 ? 2 : 1)) : Math.min(100, percent + 10);
+        progressFill.style.width = `${percent}%`; progressPct.textContent = `${percent}%`;
+        progressLabel.textContent = percent < 85 ? `Synthesizing ${selectedAudioGender} voice (${detected.label})...` : "Finalizing voice output...";
+        progressNote.textContent = percent < 100 ? "Processing audio stream..." : "100% complete.";
+        if (percent >= 100 && ready) {
+          clearInterval(generationInterval); isGeneratingVideo = false; genBtn.disabled = false; genBtn.textContent = "Generate Audio";
+          if (blobResult && !failed) triggerDirectFileDownload(blobResult, `kineo-voice-${selectedAudioGender.toLowerCase()}.mp3`);
+          else { progressBox.classList.remove("active"); document.getElementById("audioErrorBox").classList.add("visible"); }
         }
       }, 110);
     }
 
+    // Help Chat
     const helpInputEl = document.getElementById("helpMessageInput"), helpSendBtn = document.getElementById("helpSendBtn");
     helpInputEl.addEventListener("input", () => helpSendBtn.classList.toggle("ready", helpInputEl.value.trim().length > 0));
 
     const HELP_TOPICS = [
-      {
-        id: "safety_block",
-        keywords: ["hack", "hacking", "crack", "bypass", "exploit", "cheat", "free key", "activation key", "free subscription", "free pro", "keygen", "mod apk", "unlimited free", "bina paise", "free me", "free mein", "unlock free"],
-        en: `Sorry, I cannot share activation keys, free bypass methods, or unauthorized tips. For official plans or help, please contact support@kineo.live or ${TELEGRAM_HANDLE}. 🙏`,
-        hi: `Maaf kijiye, main activation keys, free bypass ya unauthorized tips nahi de sakta. Official plans aur help ke liye support@kineo.live ya ${TELEGRAM_HANDLE} par sampark karein. 🙏`
-      },
-      {
-        id: "greetings",
-        keywords: ["hi", "hello", "hey", "hii", "hiii", "hlo", "namaste", "namaskar", "pranam", "assalamualaikum", "salam", "salaam", "kaise ho", "how are you", "good morning", "good evening", "good afternoon", "gm", "ge"],
-        en: "Hello! 👋 Welcome to Kineo Help. How can I help you with our plans or features today? ✨",
-        hi: "Namaste! 👋 Kineo Help mein aapka swagat hai. Bataiye, plans ya features ke baare mein main aapki kya madad kar sakta hoon? ✨"
-      },
-      {
-        id: "farewell_thanks",
-        keywords: ["bye", "goodbye", "tata", "see you", "alvida", "thanks", "thank you", "thx", "ty", "shukriya", "dhanyawad", "ok bye"],
-        en: "Thank you for chatting with Kineo! 😊 Have a great day ahead. Reach out anytime! 🙌",
-        hi: "Kineo se baat karne ke liye shukriya! 😊 Aapka din shubh ho. Kabhi bhi madad chahiye ho toh message karein! 🙌"
-      },
-      {
-        id: "video_download",
-        keywords: ["video download", "download video", "save video", "video save", "export video", "gallery", "mp4", "html download", "download nahi", "video nahi"],
-        en: "Video output opens as a clean HTML animation file. For saving or sharing to your gallery, we recommend using screen recording while playing the animation! 🎬✨",
-        hi: "Video output ek clean HTML animation file ke roop mein milta hai. Use gallery mein save karne ke liye animation play karke screen recording use karna best rahega! 🎬✨"
-      },
-      {
-        id: "image_download",
-        keywords: ["image download", "download image", "photo download", "save image", "image save", "png", "jpg", "image nahi"],
-        en: "Image outputs are rendered in clean high-detail quality. To save directly to your gallery, simply take a screenshot and crop/edit it as needed! 🖼️✨",
-        hi: "Image outputs high-detail quality mein render hote hain. Gallery mein save karne ke liye simply screenshot lekar apne hisaab se crop/edit kar lein! 🖼️✨"
-      },
-      {
-        id: "refund_policy",
-        keywords: ["refund", "money back", "return", "paise wapas", "wapas chahiye", "7 days", "24 hour", "chargeback", "dispute"],
-        en: `Accidental purchases on Yearly & Lifetime plans may be requested within 7 days via support@kineo.live or ${TELEGRAM_HANDLE}. Monthly plans are non-refundable. 💬`,
-        hi: `Yearly & Lifetime plans par accidental purchase ke liye 7 days ke andar support@kineo.live ya ${TELEGRAM_HANDLE} par contact karein. Monthly plan non-refundable hai. 💬`
-      },
-      {
-        id: "monthly_plan",
-        keywords: ["monthly", "100", "month plan", "ek mahine", "mahine wala"],
-        en: "The Monthly Plan is ₹100/month (GST incl., no autopay) and includes unlimited 1 Hour+ AI videos, unlimited AI images, premium multi-language voices, Ultra 8K quality, and commercial use rights! ✨",
-        hi: "Monthly Plan ₹100/month (GST incl., bina autopay) ka hai. Ismein unlimited 1 Hour+ AI videos, unlimited AI images, premium multi-language voices, Ultra 8K quality aur commercial use rights milte hain! ✨"
-      },
-      {
-        id: "plans_pricing",
-        keywords: ["plan", "price", "pricing", "cost", "rate", "yearly", "lifetime", "kitne ka", "fees", "gst", "benefit", "benefits", "subscription", "subscribe"],
-        en: "We offer 3 GST-inclusive plans with no autopay: Monthly (₹100), Yearly (₹1,000), and Lifetime (₹1,500). All include unlimited AI videos, images, multi-language voices, 8K quality, and commercial use rights! ⭐",
-        hi: "Humare paas 3 GST-inclusive plans hain (bina autopay): Monthly (₹100), Yearly (₹1,000), aur Lifetime (₹1,500). Sabhi mein unlimited AI videos, images, voices, 8K quality aur commercial rights milte hain! ⭐"
-      },
-      {
-        id: "commercial_rights",
-        keywords: ["commercial", "monetize", "youtube monetization", "copyright", "client work", "rights", "voice"],
-        en: "Yes! Active subscribers receive commercial usage rights for generated cartoon videos, images, and AI voices within policy limits. ✅",
-        hi: "Haan! Active subscribers ko generated cartoon videos, images aur AI voices ke commercial use rights milte hain (policy limits ke andar). ✅"
-      },
-      {
-        id: "terms_conditions",
-        keywords: ["terms", "condition", "t&c", "policy", "privacy", "legal", "udyam", "rule", "rules"],
-        en: "Kineo (kineo.live) is an Udyam-registered business in India with minimal data collection. You can read the full Terms & Conditions and Privacy Policy from your Profile tab. 📄",
-        hi: "Kineo (kineo.live) India mein Udyam-registered business hai aur minimal data practices follow karta hai. Poori Terms & Conditions aur Privacy Policy aap Profile tab se padh sakte hain. 📄"
-      },
-      {
-        id: "human_support",
-        keywords: ["human", "agent", "telegram", "support team", "live chat", "contact", "talk to someone"],
-        en: `For direct assistance, email support@kineo.live or message us on Telegram at ${TELEGRAM_HANDLE}. 💬`,
-        hi: `Direct assistance ke liye email support@kineo.live ya Telegram ${TELEGRAM_HANDLE} par sampark karein. 💬`
-      }
+      { id: "greetings", keywords: ["hi", "hello", "hey", "namaste", "kaise ho", "how are you"], en: "Hello! 👋 Welcome to Kineo Help. How can I help you today? ✨", hi: "Namaste! 👋 Kineo Help mein aapka swagat hai. Bataiye, main aapki kya madad kar sakta hoon? ✨" },
+      { id: "plans", keywords: ["plan", "price", "pricing", "monthly", "yearly", "lifetime", "100", "1000", "1500"], en: "We offer 3 GST-inclusive plans with no autopay: Monthly (₹100), Yearly (₹1,000), and Lifetime (₹1,500). ⭐", hi: "Humare paas 3 GST-inclusive plans hain (bina autopay): Monthly (₹100), Yearly (₹1,000), aur Lifetime (₹1,500). ⭐" },
+      { id: "refund", keywords: ["refund", "money back", "paise wapas", "7 days"], en: `Accidental purchases on Yearly & Lifetime plans may be requested within 7 days via support@kineo.live or ${TELEGRAM_HANDLE}. Monthly plans are non-refundable. 💬`, hi: `Yearly & Lifetime plans par 7 days ke andar support@kineo.live ya ${TELEGRAM_HANDLE} par contact karein. Monthly plan non-refundable hai. 💬` }
     ];
 
-    function getHelpSessionState() {
-      try { const parsed = JSON.parse(safeStorageGet(userScopedKey("help_session_state")) || "null"); if (parsed && typeof parsed === "object") return parsed; } catch (e) {}
-      return { greetedRecently: false, offTopicAfterGreet: 0 };
-    }
-
-    function saveHelpSessionState(state, targetUid = currentUser && currentUser.uid) { if (targetUid) safeStorageSet(`kineo_v1_${targetUid}_help_session_state`, JSON.stringify(state)); }
-    function isHinglishInput(text) { const clean = String(text || "").trim(); return /[\u0900-\u097F]/.test(clean) || /\b(hai|hain|ho|kya|kyu|kyun|kaise|nahi|karo|mera|meri|mujhe|aap|tum|bhai|paise|wapas|batao|milta|milega|chahiye|kitne|ka|ke|ki)\b/i.test(clean); }
-    function tokenizeMessage(text) { return String(text || "").toLowerCase().replace(/[^\p{L}\p{N}\s]+/gu, " ").split(/\s+/).filter(Boolean); }
-
-    function scoreTopicMatch(rawLower, tokens, topic) {
-      let score = 0;
-      for (const kw of topic.keywords) {
-        const kwLower = kw.toLowerCase();
-        if (kwLower.includes(" ")) { if (rawLower.includes(kwLower)) score += 6; }
-        else { const kwTokens = kwLower.split(/\s+/); if (kwTokens.every((kt) => tokens.includes(kt))) score += 3; }
-      }
-      return score;
-    }
-
-    function generateHelpAutoReply(userText, targetUid) {
-      const clean = String(userText || "").trim(), lower = clean.toLowerCase(), tokens = tokenizeMessage(lower), hinglish = isHinglishInput(clean);
-      let bestTopic = null, bestScore = 0;
-      for (const topic of HELP_TOPICS) { const score = scoreTopicMatch(lower, tokens, topic); if (score > bestScore) { bestScore = score; bestTopic = topic; } }
-      saveHelpSessionState({ greetedRecently: bestTopic && bestTopic.id === "greetings", offTopicAfterGreet: 0 }, targetUid);
-      if (bestTopic && bestScore >= 2) return hinglish ? bestTopic.hi : bestTopic.en;
-      return hinglish
-        ? `Adhik jaankari aur direct madad ke liye kripya Telegram par ${TELEGRAM_HANDLE} ya support@kineo.live par sampark karein. 💬`
-        : `For more details and direct assistance, please contact us on Telegram at ${TELEGRAM_HANDLE} or email support@kineo.live. 💬`;
+    function generateHelpAutoReply(userText) {
+      const lower = String(userText || "").toLowerCase();
+      const hi = /[\u0900-\u097F]/.test(lower) || /\b(hai|kya|kaise|nahi|paise|wapas|batao)\b/i.test(lower);
+      for (const t of HELP_TOPICS) { if (t.keywords.some((k) => lower.includes(k))) return hi ? t.hi : t.en; }
+      return hi ? `Direct madad ke liye Telegram ${TELEGRAM_HANDLE} ya support@kineo.live par sampark karein. 💬` : `For direct assistance, email support@kineo.live or message ${TELEGRAM_HANDLE} on Telegram. 💬`;
     }
 
     function getFirstWelcomeMessage() {
-      const welcomeKey = userScopedKey("help_first_welcome");
-      let savedWelcome = null;
-      try { savedWelcome = JSON.parse(safeStorageGet(welcomeKey) || "null"); } catch (e) {}
-      if (!savedWelcome || !savedWelcome.text) { savedWelcome = { sender: "ai", text: "Hello! 👋 How may I assist you today?", time: getFormattedIndianTime() }; safeStorageSet(welcomeKey, JSON.stringify(savedWelcome)); }
-      return savedWelcome;
+      const key = userScopedKey("help_first_welcome");
+      let saved = null;
+      try { saved = JSON.parse(safeStorageGet(key) || "null"); } catch (e) {}
+      if (!saved?.text) { saved = { sender: "ai", text: "Hello! 👋 How may I assist you today?", time: getFormattedIndianTime() }; safeStorageSet(key, JSON.stringify(saved)); }
+      return saved;
     }
 
     function getUserChatHistory() {
-      const historyKey = userScopedKey("help_user_messages");
+      const key = userScopedKey("help_user_messages");
       let data = null;
-      try { data = JSON.parse(safeStorageGet(historyKey) || "null"); } catch (e) {}
-      if (!data) return [];
-      if (getNormalizedNowMs() - (data.createdAt || 0) >= TWENTY_FOUR_HOURS_MS) { safeStorageRemove(historyKey); return []; }
+      try { data = JSON.parse(safeStorageGet(key) || "null"); } catch (e) {}
+      if (!data || (getNormalizedNowMs() - (data.createdAt || 0) >= TWENTY_FOUR_HOURS_MS)) return [];
       return Array.isArray(data.messages) ? data.messages : [];
     }
 
-    function saveUserChatHistory(messages, targetUid = currentUser && currentUser.uid) {
+    function saveUserChatHistory(messages, targetUid = currentUser?.uid) {
       if (!targetUid) return;
-      const historyKey = `kineo_v1_${targetUid}_help_user_messages`;
-      let createdAt = getNormalizedNowMs();
-      try { const existing = JSON.parse(safeStorageGet(historyKey) || "null"); if (existing && existing.createdAt && (getNormalizedNowMs() - existing.createdAt < TWENTY_FOUR_HOURS_MS)) createdAt = existing.createdAt; } catch (e) {}
-      const payload = { createdAt, messages };
-      safeStorageSet(historyKey, JSON.stringify(payload));
+      const payload = { createdAt: getNormalizedNowMs(), messages };
+      safeStorageSet(`kineo_v1_${targetUid}_help_user_messages`, JSON.stringify(payload));
       db.collection("users").doc(targetUid).set({ chat: payload }, { merge: true }).catch(() => {});
     }
 
@@ -3538,24 +2491,13 @@
       const area = document.getElementById("chatMessagesArea");
       area.innerHTML = "";
       appendMessageNode(area, getFirstWelcomeMessage());
-      getUserChatHistory().forEach((msg) => appendMessageNode(area, msg));
+      getUserChatHistory().forEach((m) => appendMessageNode(area, m));
       requestAnimationFrame(() => { area.scrollTop = area.scrollHeight; });
-    }
-
-    function renderBubbleContent(bubbleEl, text) {
-      for (const part of String(text || "").split(/(@thekineo|https:\/\/t\.me\/thekineo)/gi)) {
-        if (!part) continue;
-        if (/^@thekineo$|^https:\/\/t\.me\/thekineo$/i.test(part)) {
-          const link = document.createElement("a");
-          link.href = TELEGRAM_SUPPORT_URL; link.target = "_blank"; link.rel = "noopener noreferrer"; link.className = "tg-support-link"; link.textContent = part;
-          bubbleEl.appendChild(link);
-        } else bubbleEl.appendChild(document.createTextNode(part));
-      }
     }
 
     function appendMessageNode(container, msg) {
       const row = document.createElement("div"); row.className = `chat-bubble-row ${msg.sender === "user" ? "user" : "ai"}`;
-      const bubble = document.createElement("div"); bubble.className = "chat-bubble"; renderBubbleContent(bubble, msg.text);
+      const bubble = document.createElement("div"); bubble.className = "chat-bubble"; bubble.textContent = msg.text;
       const stamp = document.createElement("div"); stamp.className = "chat-time-stamp"; stamp.textContent = msg.time;
       row.appendChild(bubble); row.appendChild(stamp); container.appendChild(row);
     }
@@ -3569,87 +2511,79 @@
       event.preventDefault();
       if (!isSubscribed()) { openModal("subRequiredModal"); return; }
       const text = helpInputEl.value.trim();
-      if (!text || !currentUser || !currentUser.uid) return;
-      const targetUid = currentUser.uid, expectedEpoch = authEpoch;
+      if (!text || !currentUser?.uid) return;
+      const targetUid = currentUser.uid, epoch = authEpoch;
       const userMsg = { sender: "user", text, time: getFormattedIndianTime() };
       const history = getUserChatHistory(); history.push(userMsg); saveUserChatHistory(history, targetUid);
       const area = document.getElementById("chatMessagesArea");
       appendMessageNode(area, userMsg); area.scrollTop = area.scrollHeight;
       helpInputEl.value = ""; helpSendBtn.classList.remove("ready"); setHelpTypingState(true);
-      if (helpReplyTimer) clearTimeout(helpReplyTimer);
       helpReplyTimer = setTimeout(() => {
         helpReplyTimer = null;
-        if (expectedEpoch !== authEpoch || !currentUser || currentUser.uid !== targetUid || activeHelpTab !== "help") { setHelpTypingState(false); return; }
-        const replyMsg = { sender: "ai", text: generateHelpAutoReply(text, targetUid), time: getFormattedIndianTime() };
+        if (epoch !== authEpoch || currentUser?.uid !== targetUid || activeHelpTab !== "help") { setHelpTypingState(false); return; }
+        const replyMsg = { sender: "ai", text: generateHelpAutoReply(text), time: getFormattedIndianTime() };
         const updated = getUserChatHistory(); updated.push(replyMsg); saveUserChatHistory(updated, targetUid);
         appendMessageNode(area, replyMsg); area.scrollTop = area.scrollHeight; setHelpTypingState(false);
-      }, Math.min(4200, Math.max(1200, 1100 + text.length * 25)));
+      }, 1200);
     }
 
-    function getFirstCapitalLetterFromEmail(email) {
-      if (!email || typeof email !== "string") return "K";
-      const match = email.trim().match(/[A-Za-z]/);
-      return match ? match[0].toUpperCase() : "K";
-    }
+    // Profile
+    const getFirstCapitalLetterFromEmail = (email) => email?.trim().match(/[A-Za-z]/)?.[0]?.toUpperCase() || "K";
 
     function getUserProfileStore() {
-      const email = (currentUser && currentUser.email) ? currentUser.email : "user@gmail.com";
-      const defaults = { gender: "Prefer not to say", bio: "Welcome to Kineo" };
+      const email = currentUser?.email || "user@gmail.com";
       try {
         const saved = JSON.parse(safeStorageGet(userScopedKey("profile_data")) || "null");
-        return { email, gender: (saved && saved.gender) || defaults.gender, bio: (saved && typeof saved.bio === "string" && saved.bio.trim() !== "") ? saved.bio : defaults.bio };
-      } catch (e) { return { email, ...defaults }; }
+        return { email, gender: saved?.gender || "Prefer not to say", bio: saved?.bio?.trim() || "Welcome to Kineo" };
+      } catch (e) { return { email, gender: "Prefer not to say", bio: "Welcome to Kineo" }; }
     }
 
     function renderProfileData() {
-      const profile = getUserProfileStore();
-      document.getElementById("profileLetterAvatar").textContent = getFirstCapitalLetterFromEmail(profile.email);
-      document.getElementById("profileTopEmail").textContent = profile.email;
-      document.getElementById("profileCardEmail").textContent = profile.email;
-      document.getElementById("profileCardGender").textContent = profile.gender;
-      document.getElementById("profileCardBio").textContent = profile.bio;
+      const p = getUserProfileStore();
+      document.getElementById("profileLetterAvatar").textContent = getFirstCapitalLetterFromEmail(p.email);
+      document.getElementById("profileTopEmail").textContent = p.email;
+      document.getElementById("profileCardEmail").textContent = p.email;
+      document.getElementById("profileCardGender").textContent = p.gender;
+      document.getElementById("profileCardBio").textContent = p.bio;
     }
 
     function openEditProfileView() {
-      const profile = getUserProfileStore();
-      selectedEditGender = profile.gender;
-      document.getElementById("editLockedEmail").textContent = profile.email;
-      document.getElementById("editBioTextarea").value = profile.bio;
+      const p = getUserProfileStore();
+      selectedEditGender = p.gender;
+      document.getElementById("editLockedEmail").textContent = p.email;
+      document.getElementById("editBioTextarea").value = p.bio;
       updateBioCounter(); renderGenderPills();
       document.getElementById("profileOverviewView").style.display = "none";
       document.getElementById("editProfileView").classList.add("active");
     }
 
     function closeEditProfileView() { document.getElementById("editProfileView").classList.remove("active"); document.getElementById("profileOverviewView").style.display = "block"; }
-    function selectGenderPill(genderVal) { selectedEditGender = genderVal; renderGenderPills(); }
-    function renderGenderPills() { document.querySelectorAll("#genderPillsContainer .gender-pill").forEach((btn) => btn.classList.toggle("selected", btn.dataset.gender === selectedEditGender)); }
+    function selectGenderPill(g) { selectedEditGender = g; renderGenderPills(); }
+    function renderGenderPills() { document.querySelectorAll("#genderPillsContainer .gender-pill").forEach((b) => b.classList.toggle("selected", b.dataset.gender === selectedEditGender)); }
     function updateBioCounter() { document.getElementById("bioCharCounter").textContent = `${document.getElementById("editBioTextarea").value.length} / 300`; }
 
     function saveProfileEdits() {
-      const profilePayload = { gender: selectedEditGender, bio: document.getElementById("editBioTextarea").value.trim() || "Welcome to Kineo" };
-      safeStorageSet(userScopedKey("profile_data"), JSON.stringify(profilePayload));
-      if (currentUser && currentUser.uid) db.collection("users").doc(currentUser.uid).set({ email: currentUser.email || "", profile: profilePayload }, { merge: true }).catch(() => {});
+      const payload = { gender: selectedEditGender, bio: document.getElementById("editBioTextarea").value.trim() || "Welcome to Kineo" };
+      safeStorageSet(userScopedKey("profile_data"), JSON.stringify(payload));
+      if (currentUser?.uid) db.collection("users").doc(currentUser.uid).set({ email: currentUser.email || "", profile: payload }, { merge: true }).catch(() => {});
       renderProfileData(); closeEditProfileView();
     }
 
-    function formatAudioTime(seconds) {
-      if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
-      return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
-    }
+    // Showcase Audio & Carousel
+    const formatAudioTime = (s) => Number.isFinite(s) && s >= 0 ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00";
 
     function pauseAllShowcaseAudio(exceptCard = null) {
       document.querySelectorAll(".audio-card").forEach((card) => {
         if (card === exceptCard) return;
-        const audio = card.querySelector("audio");
-        if (audio && !audio.paused) audio.pause();
+        const a = card.querySelector("audio");
+        if (a && !a.paused) a.pause();
         card.classList.remove("is-playing");
       });
     }
 
     document.querySelectorAll(".audio-card").forEach((card) => {
       const audio = card.querySelector("audio"), playBtn = card.querySelector(".audio-play-btn"), progressWrap = card.querySelector(".audio-progress-wrap"), progressFill = card.querySelector(".audio-progress-fill"), durationEl = card.querySelector(".audio-duration");
-      if (!audio || !playBtn) return;
-      audio.addEventListener("loadedmetadata", () => { if (durationEl && Number.isFinite(audio.duration) && audio.duration > 0) durationEl.textContent = formatAudioTime(audio.duration); });
+      audio.addEventListener("loadedmetadata", () => { if (Number.isFinite(audio.duration) && audio.duration > 0) durationEl.textContent = formatAudioTime(audio.duration); });
       playBtn.addEventListener("click", () => {
         if (audio.paused) { pauseAllShowcaseAudio(card); audio.play().then(() => card.classList.add("is-playing")).catch(() => {}); }
         else { audio.pause(); card.classList.remove("is-playing"); }
@@ -3657,28 +2591,23 @@
       audio.addEventListener("timeupdate", () => {
         if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
         const pct = Math.min(100, Math.max(0, (audio.currentTime / audio.duration) * 100));
-        if (progressFill) progressFill.style.width = `${pct}%`;
-        if (progressWrap) progressWrap.setAttribute("aria-valuenow", String(Math.round(pct)));
+        progressFill.style.width = `${pct}%`; progressWrap.setAttribute("aria-valuenow", String(Math.round(pct)));
       });
-      audio.addEventListener("ended", () => { card.classList.remove("is-playing"); if (progressFill) progressFill.style.width = "0%"; if (progressWrap) progressWrap.setAttribute("aria-valuenow", "0"); });
+      audio.addEventListener("ended", () => { card.classList.remove("is-playing"); progressFill.style.width = "0%"; });
       audio.addEventListener("pause", () => card.classList.remove("is-playing"));
-      if (progressWrap) {
-        progressWrap.addEventListener("click", (e) => {
-          if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
-          const rect = progressWrap.getBoundingClientRect();
-          audio.currentTime = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width)) * audio.duration;
-        });
-      }
+      progressWrap.addEventListener("click", (e) => {
+        if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+        const r = progressWrap.getBoundingClientRect();
+        audio.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * audio.duration;
+      });
     });
 
-    document.querySelectorAll(".audio-use-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const gender = btn.dataset.useVoice || "Male";
-        pauseAllShowcaseAudio(); switchTab("create"); setStudioMode("audio");
-        const targetBtn = document.querySelector(`#audioGenderGrid .audio-option-btn[data-gender="${gender}"]`);
-        if (targetBtn) selectAudioGender(gender, targetBtn);
-      });
-    });
+    document.querySelectorAll(".audio-use-btn").forEach((btn) => btn.addEventListener("click", () => {
+      const g = btn.dataset.useVoice || "Male";
+      pauseAllShowcaseAudio(); switchTab("create"); setStudioMode("audio");
+      selectedAudioGender = g;
+      document.querySelectorAll("#audioGenderGrid .audio-option-btn").forEach((b) => b.classList.toggle("active", b.dataset.gender === g));
+    }));
 
     function updateCarouselArrows(trackId) {
       const track = document.getElementById(trackId);
@@ -3692,44 +2621,30 @@
 
     function updateAllCarouselArrows() { updateCarouselArrows("videoTrack"); updateCarouselArrows("imageTrack"); }
 
-    function scrollCarouselByDir(track, dir) {
-      const firstCard = track.querySelector(".showcase-card");
-      const step = firstCard ? firstCard.getBoundingClientRect().width + 12 : track.clientWidth * 0.6;
-      track.scrollBy({ left: dir * step, behavior: "smooth" });
-    }
-
-    document.querySelectorAll(".video-play-overlay").forEach((overlayBtn) => {
-      const card = overlayBtn.closest(".showcase-card"), videoEl = card ? card.querySelector("video") : null;
+    document.querySelectorAll(".video-play-overlay").forEach((btn) => {
+      const videoEl = btn.closest(".showcase-card")?.querySelector("video");
       if (!videoEl) return;
-      overlayBtn.addEventListener("click", () => {
-        document.querySelectorAll("#videoTrack video").forEach((other) => {
-          if (other !== videoEl) { other.pause(); other.removeAttribute("controls"); const otherOverlay = other.closest(".showcase-card").querySelector(".video-play-overlay"); if (otherOverlay) otherOverlay.classList.remove("hidden"); }
-        });
-        overlayBtn.classList.add("hidden"); videoEl.setAttribute("controls", "controls"); videoEl.play().catch(() => {});
-      });
-      videoEl.addEventListener("ended", () => { videoEl.removeAttribute("controls"); overlayBtn.classList.remove("hidden"); });
-    });
-
-    document.querySelectorAll(".carousel-arrow-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (btn.disabled) return;
-        const track = document.getElementById(btn.dataset.carouselTarget);
-        if (track) scrollCarouselByDir(track, Number(btn.dataset.carouselDir) || 1);
+        document.querySelectorAll("#videoTrack video").forEach((other) => {
+          if (other !== videoEl) { other.pause(); other.removeAttribute("controls"); other.closest(".showcase-card")?.querySelector(".video-play-overlay")?.classList.remove("hidden"); }
+        });
+        btn.classList.add("hidden"); videoEl.setAttribute("controls", "controls"); videoEl.play().catch(() => {});
       });
+      videoEl.addEventListener("ended", () => { videoEl.removeAttribute("controls"); btn.classList.remove("hidden"); });
     });
 
-    ["videoTrack", "imageTrack"].forEach((trackId) => {
-      const track = document.getElementById(trackId);
+    document.querySelectorAll(".carousel-arrow-btn").forEach((btn) => btn.addEventListener("click", () => {
+      const track = document.getElementById(btn.dataset.carouselTarget);
       if (!track) return;
-      track.addEventListener("scroll", () => updateCarouselArrows(trackId), { passive: true });
-      track.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); scrollCarouselByDir(track, e.key === "ArrowRight" ? 1 : -1); }
-      });
-    });
+      const step = (track.querySelector(".showcase-card")?.getBoundingClientRect().width || track.clientWidth * 0.6) + 12;
+      track.scrollBy({ left: (Number(btn.dataset.carouselDir) || 1) * step, behavior: "smooth" });
+    }));
+
+    ["videoTrack", "imageTrack"].forEach((id) => document.getElementById(id)?.addEventListener("scroll", () => updateCarouselArrows(id), { passive: true }));
     window.addEventListener("resize", updateAllCarouselArrows);
     window.addEventListener("load", updateAllCarouselArrows);
-    updateAllCarouselArrows();
 
+    // Event Bindings
     document.getElementById("tryKineoBtn").addEventListener("click", () => switchTab("create"));
     document.getElementById("welcomeAuthTriggerBtn").addEventListener("click", () => openAuthFormInterface("signup"));
     document.getElementById("authBackBtn").addEventListener("click", backToWelcomeOverview);
@@ -3745,22 +2660,22 @@
     document.getElementById("openActivationModalBtn").addEventListener("click", openActivationModal);
     document.getElementById("confirmPaymentBtn").addEventListener("click", confirmPaymentAndRedirectTelegram);
     document.getElementById("activateKeySubmitBtn").addEventListener("click", submitActivationKey);
-    document.getElementById("activationKeyInput").addEventListener("input", clearActivationErrorState);
+    document.getElementById("activationKeyInput").addEventListener("input", () => { document.getElementById("activationKeyInput").classList.remove("shake"); document.getElementById("activationErrorMsg").textContent = ""; });
     document.getElementById("activationKeyInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); submitActivationKey(); } });
     document.getElementById("goToSubBtn").addEventListener("click", () => { closeModal("subRequiredModal"); switchTab("subscription"); });
 
     document.querySelectorAll(".studio-mode-btn").forEach((btn) => btn.addEventListener("click", () => setStudioMode(btn.dataset.mode)));
-    document.querySelectorAll(".ratio-btn").forEach((btn) => btn.addEventListener("click", () => selectRatio(btn.dataset.ratio, btn)));
-    document.querySelectorAll(".quality-btn").forEach((btn) => btn.addEventListener("click", () => selectQuality(btn.dataset.quality, btn)));
-    document.querySelectorAll("#audioGenderGrid .audio-option-btn").forEach((btn) => btn.addEventListener("click", () => selectAudioGender(btn.dataset.gender, btn)));
+    document.querySelectorAll(".ratio-btn").forEach((btn) => btn.addEventListener("click", () => { selectedRatio = btn.dataset.ratio; document.querySelectorAll(".ratio-btn").forEach((b) => b.classList.toggle("active", b === btn)); }));
+    document.querySelectorAll(".quality-btn").forEach((btn) => btn.addEventListener("click", () => { selectedQuality = btn.dataset.quality; document.querySelectorAll(".quality-btn").forEach((b) => b.classList.toggle("active", b === btn)); }));
+    document.querySelectorAll("#audioGenderGrid .audio-option-btn").forEach((btn) => btn.addEventListener("click", () => { selectedAudioGender = btn.dataset.gender; document.querySelectorAll("#audioGenderGrid .audio-option-btn").forEach((b) => b.classList.toggle("active", b === btn)); }));
     document.getElementById("generateVideoBtn").addEventListener("click", handlePrimaryStudioAction);
     document.getElementById("helpChatForm").addEventListener("submit", handleHelpMessageSubmit);
 
     document.querySelectorAll('[data-action="edit-profile"]').forEach((el) => el.addEventListener("click", openEditProfileView));
     document.getElementById("openEditProfileBtn").addEventListener("click", openEditProfileView);
     document.getElementById("logoutBtn").addEventListener("click", logoutCurrentUser);
-    document.getElementById("profileTermsBtn").addEventListener("click", () => openLegalInNewTab("Terms & Conditions", TERMS_PAGE_CONTENT));
-    document.getElementById("profilePrivacyBtn").addEventListener("click", () => openLegalInNewTab("Privacy Policy", PRIVACY_PAGE_CONTENT));
+    document.getElementById("profileTermsBtn").addEventListener("click", () => { closeProfileDropdownMenu(); openFullScreenLegalPage("Terms & Conditions", TERMS_PAGE_CONTENT); });
+    document.getElementById("profilePrivacyBtn").addEventListener("click", () => { closeProfileDropdownMenu(); openFullScreenLegalPage("Privacy Policy", PRIVACY_PAGE_CONTENT); });
     document.getElementById("closeEditProfileBackBtn").addEventListener("click", closeEditProfileView);
     document.getElementById("cancelEditProfileBtn").addEventListener("click", closeEditProfileView);
     document.getElementById("saveProfileBtn").addEventListener("click", saveProfileEdits);
