@@ -13,16 +13,19 @@
   <title>Kineo — AI Cartoon Video, Image &amp; Voice Generator Online</title>
   <meta name="description" content="Kineo (kineo.live) is an AI cartoon video, AI image generator, and voice generator tool capable of creating videos up to 1 Hour+ in up to 8K Ultra quality with commercial use." />
   <meta name="author" content="Kineo" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="googlebot" content="index, follow" />
   <link rel="canonical" href="https://kineo.live/" />
   <link rel="sitemap" type="application/xml" title="Sitemap" href="https://kineo.live/sitemap.xml" />
 
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:site_name" content="Kineo" />
   <meta property="og:title" content="Kineo — AI Cartoon Video, Image &amp; Voice Generator Online" />
   <meta property="og:description" content="Turn your ideas and scripts into cartoon videos, AI images, and AI voices with Kineo. Up to 1 Hour+, 8K Ultra quality, commercial use." />
   <meta property="og:url" content="https://kineo.live/" />
   <meta property="og:image" content="https://kineo.live/logo.png" />
+  <meta property="og:image:alt" content="Kineo AI Cartoon Video, Image &amp; Voice Generator" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Kineo — AI Cartoon Video, Image &amp; Voice Generator Online" />
@@ -32,29 +35,57 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Kineo",
-    "url": "https://kineo.live/",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Web",
-    "description": "Kineo is an AI cartoon video, AI image generator, and voice creation tool capable of generating videos up to 1 Hour+ in up to 8K Ultra quality with full commercial use.",
-    "featureList": [
-      "Text to Cartoon Video Generation up to 8K",
-      "AI Image Generator",
-      "AI Text-to-Voice Generation",
-      "Commercial Use Rights"
-    ],
-    "offers": {
-      "@type": "Offer",
-      "price": "100",
-      "priceCurrency": "INR",
-      "availability": "https://schema.org/InStock"
-    }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://kineo.live/#organization",
+        "name": "Kineo",
+        "url": "https://kineo.live/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://kineo.live/logo.png"
+        },
+        "email": "support@kineo.live",
+        "sameAs": ["https://t.me/thekineo"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://kineo.live/#website",
+        "url": "https://kineo.live/",
+        "name": "Kineo",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://kineo.live/#organization" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://kineo.live/#app",
+        "name": "Kineo",
+        "url": "https://kineo.live/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://kineo.live/#organization" },
+        "description": "Kineo is an AI cartoon video, AI image generator, and voice creation tool capable of generating videos up to 1 Hour+ in up to 8K Ultra quality with full commercial use.",
+        "featureList": [
+          "Text to Cartoon Video Generation up to 8K",
+          "AI Image Generator",
+          "AI Text-to-Voice Generation",
+          "Commercial Use Rights"
+        ],
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "INR",
+          "lowPrice": "100",
+          "highPrice": "1500",
+          "offerCount": "3",
+          "availability": "https://schema.org/InStock"
+        }
+      }
+    ]
   }
   </script>
 
   <link rel="icon" type="image/png" href="https://kineo.live/favicon.png" />
-  <link rel="shortcut icon" type="image/png" href="https://kineo.live/favicon.png" />
   <link rel="apple-touch-icon" href="https://kineo.live/logo.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -393,9 +424,7 @@
       flex: 1;
     }
 
-    #tabSubscription {
-      max-width: 980px;
-    }
+    #tabSubscription { max-width: 980px; }
 
     .tab-container.active { display: block; animation: fadeInTab 0.18s ease-out; }
 
@@ -450,7 +479,6 @@
       white-space: nowrap;
     }
 
-    /* ==================== SHOWCASE SECTIONS ==================== */
     .showcase-section { margin-bottom: 30px; }
 
     .showcase-header {
@@ -469,10 +497,7 @@
     }
 
     .showcase-nav-group { display: none; align-items: center; gap: 6px; }
-
-    @media (min-width: 768px) {
-      .showcase-nav-group { display: inline-flex; }
-    }
+    @media (min-width: 768px) { .showcase-nav-group { display: inline-flex; } }
 
     .carousel-arrow-btn {
       width: 34px;
@@ -517,10 +542,7 @@
       scroll-snap-align: start;
     }
 
-    @media (min-width: 768px) {
-      .showcase-card { flex: 0 0 calc((100% - 24px) / 3); }
-    }
-
+    @media (min-width: 768px) { .showcase-card { flex: 0 0 calc((100% - 24px) / 3); } }
     .showcase-card video, .showcase-card img { width: 100%; height: auto; display: block; }
 
     .video-play-overlay {
@@ -556,7 +578,6 @@
 
     .video-play-overlay:hover .play-circle-icon { transform: scale(1.07); }
 
-    /* ==================== CUSTOM AI AUDIO SHOWCASE ==================== */
     .audio-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 640px) { .audio-grid { grid-template-columns: repeat(2, 1fr); } }
 
@@ -644,7 +665,6 @@
     .try-kineo-pill-btn:hover { background: var(--accent-hover); }
     .try-kineo-pill-btn:active { transform: scale(0.98); }
 
-    /* ==================== SUBSCRIPTION SECTION (3-TIER) ==================== */
     .loop-timer-banner.hidden, .pricing-section-wrap.hidden { display: none; }
 
     .loop-timer-banner {
@@ -658,10 +678,8 @@
       gap: 8px;
       font-size: 13px;
       font-weight: 600;
-      margin-bottom: 22px;
+      margin: 0 auto 22px;
       max-width: 360px;
-      margin-left: auto;
-      margin-right: auto;
     }
 
     .timer-digits { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--accent-indigo); }
@@ -747,7 +765,6 @@
     .benefit-title { font-size: 15px; font-weight: 700; line-height: 1.3; }
     .benefit-sub { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
 
-    /* 3-Column Pricing Grid */
     .pricing-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -757,11 +774,7 @@
     }
 
     @media (min-width: 820px) {
-      .pricing-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 18px;
-        align-items: center;
-      }
+      .pricing-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: center; }
     }
 
     .plan-card {
@@ -777,10 +790,7 @@
       transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .plan-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-float);
-    }
+    .plan-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-float); }
 
     .plan-card.recommended {
       border: 2px solid var(--accent-indigo);
@@ -789,13 +799,8 @@
     }
 
     @media (min-width: 820px) {
-      .plan-card.recommended {
-        padding: 34px 24px 28px;
-        transform: scale(1.03);
-      }
-      .plan-card.recommended:hover {
-        transform: scale(1.03) translateY(-3px);
-      }
+      .plan-card.recommended { padding: 34px 24px 28px; transform: scale(1.03); }
+      .plan-card.recommended:hover { transform: scale(1.03) translateY(-3px); }
     }
 
     .recommended-badge {
@@ -829,42 +834,11 @@
       margin-bottom: 12px;
     }
 
-    .plan-name {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-
-    .plan-price-strike {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text-tertiary);
-      text-decoration: line-through;
-      margin-bottom: 2px;
-    }
-
-    .plan-price-current {
-      font-size: 40px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      color: var(--text-primary);
-    }
-
-    .plan-price-period {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-top: 4px;
-      margin-bottom: 18px;
-    }
-
-    .plan-divider {
-      height: 1px;
-      background: var(--border-light);
-      margin-bottom: 16px;
-    }
+    .plan-name { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .plan-price-strike { font-size: 16px; font-weight: 600; color: var(--text-tertiary); text-decoration: line-through; margin-bottom: 2px; }
+    .plan-price-current { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--text-primary); }
+    .plan-price-period { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-top: 4px; margin-bottom: 18px; }
+    .plan-divider { height: 1px; background: var(--border-light); margin-bottom: 16px; }
 
     .plan-features-list {
       list-style: none;
@@ -885,15 +859,8 @@
       color: var(--text-primary);
     }
 
-    .plan-features-list li svg {
-      flex-shrink: 0;
-      color: var(--accent-black);
-    }
-
-    .activation-link-wrap {
-      text-align: center;
-      margin-top: 22px;
-    }
+    .plan-features-list li svg { flex-shrink: 0; color: var(--accent-black); }
+    .activation-link-wrap { text-align: center; margin-top: 22px; }
 
     .activation-link-btn {
       background: none;
@@ -910,7 +877,6 @@
 
     .activation-link-btn:hover { color: var(--text-primary); }
 
-    /* ==================== STUDIO ==================== */
     .studio-mode-switch-wrap {
       width: 100%;
       display: flex;
@@ -983,7 +949,6 @@
     }
 
     .prompt-textarea:focus, .prompt-textarea:focus-visible { background: #ffffff; border-color: var(--border-light); outline: none; }
-
     .section-mini-label { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); margin: 14px 0 8px; display: block; }
 
     .ratio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
@@ -1075,7 +1040,6 @@
     .progress-fill { width: 0%; height: 100%; background: var(--accent-black); transition: width 0.25s ease; }
     .progress-subnote { font-size: 12.5px; font-weight: 600; color: var(--text-secondary); margin-top: 8px; }
 
-    /* ==================== HELP CHAT ==================== */
     .help-header {
       padding: 12px 18px;
       background: #ffffff;
@@ -1172,7 +1136,6 @@
 
     .help-send-btn.ready { background: var(--accent-black); color: #ffffff; }
 
-    /* ==================== PROFILE ==================== */
     .profile-page-title { font-size: clamp(24px, 4vw, 30px); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 2px; }
     .profile-page-sub { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 20px; }
     .profile-avatar-block { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 20px; }
@@ -1379,7 +1342,6 @@
     .bio-textarea:focus, .bio-textarea:focus-visible { border-color: var(--border-medium); outline: none; }
     .bio-textarea::-webkit-resizer { display: none; }
 
-    /* ==================== BOTTOM NAV ==================== */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -1432,7 +1394,6 @@
 
     .nav-plus-btn.active, .nav-plus-btn:hover { background: var(--accent-black); color: #ffffff; }
 
-    /* ==================== MODALS ==================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1499,7 +1460,6 @@
       font-family: inherit;
       font-size: 15px;
       font-weight: 600;
-      margin-bottom: 0;
     }
 
     .key-input:focus, .key-input:focus-visible { border-color: var(--border-medium); outline: none; }
@@ -1511,14 +1471,14 @@
       75% { transform: translateX(5px); }
     }
 
-    .activation-error-msg { font-size: 13px; font-weight: 600; color: var(--danger-red); min-height: 0; margin-bottom: 0; }
+    .activation-error-msg { font-size: 13px; font-weight: 600; color: var(--danger-red); min-height: 0; }
 
     .activation-success-panel {
       display: none;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 14px 10px 14px;
+      padding: 14px 10px;
     }
 
     .activation-success-panel.active { display: flex; }
@@ -1606,51 +1566,108 @@
         <button id="emailAuthSubmitBtn" type="submit" class="auth-submit-btn">Sign up</button>
       </form>
 
-      <!-- FIRST-TIME SIGN-UP TERMS GATE -->
+      <!-- FIRST-TIME SIGN-UP TERMS GATE (30-CLAUSE FINALIZED) -->
       <div id="signupTermsGate" class="kineo-terms-gate" style="display:none;">
         <h2 class="kineo-terms-title">Terms &amp; Conditions</h2>
 
         <div id="signupTermsGateScroll" class="kineo-terms-box" tabindex="0">
-          <p>Welcome to Kineo (kineo.live), an AI platform for generating text-to-cartoon videos, AI images, and text-to-voice audio. By accessing or using Kineo, you agree to these Terms and Conditions.</p>
-          <h4>1. Eligibility &amp; Age Requirement</h4>
-          <p>You must be at least 13 years old to use Kineo. Users aged 13–17 require parent or legal guardian consent and supervision.</p>
-          <h4>2. Account Access &amp; Authentication</h4>
-          <p>Kineo is a 100% paid platform; aside from email and an 8-character password for login, no extra personal data is collected. You are responsible for keeping your credentials secure. Report any unauthorized access to support@kineo.live.</p>
-          <h4>3. Services and Subscriptions</h4>
-          <p>Kineo provides AI tools for text-to-cartoon video generation, AI image generation workflows, and text-to-voice audio synthesis. Users may choose between Monthly, Yearly, or Lifetime access plans at the prices displayed at checkout.</p>
-          <h4>4. Acceptable Use</h4>
-          <p>Use Kineo lawfully and responsibly. You must not generate, upload, or distribute content that is unlawful, abusive, defamatory, or infringes on the rights of others.</p>
-          <h4>5. Ownership and Commercial Use Rights</h4>
-          <p>You retain 100% ownership of your inputs and all cartoon videos, images, and voice audio you generate on Kineo, with full commercial rights to publish, distribute, and monetize them without restriction from Kineo.</p>
-          <h4>6. Quality and Performance</h4>
-          <p>Kineo is committed to delivering modern, reliable text-to-cartoon, AI image, and text-to-voice tools designed for a smooth creator experience.</p>
-          <h4>7. Enforcement, Suspension, and Legal Cooperation</h4>
-          <p>We may suspend or terminate accounts, restrict access, or remove content without prior notice for violations of these terms, and we cooperate with legal and regulatory authorities when required by law.</p>
-          <h4>8. Content Responsibility and Limitation of Liability</h4>
-          <p>You are solely responsible for all content you create, upload, publish, or share through Kineo. Kineo assumes no liability for user-generated content, and you agree to indemnify and hold Kineo harmless from claims, disputes, or damages arising from it.</p>
-          <h4>9. Governing Law and Jurisdiction</h4>
-          <p>These terms are governed by the laws of India, with exclusive jurisdiction in the courts of Uttar Pradesh, India.</p>
-          <h4>10. Contact and Refund Requests</h4>
-          <p>If you need to contact Kineo for assistance or to apply for a 7-day refund request, please email support@kineo.live.</p>
-          <h4>11. Privacy &amp; Data Collection</h4>
-          <p>We collect only your email address and password to create and secure your account and to provide support. We do not use any cookies, analytics, or tracking tools on our website.</p>
-          <h4>12. Refund &amp; Cancellation Policy</h4>
-          <p>You may request a refund within 7 days of purchase by emailing support@kineo.live. Refunds are granted strictly for accidental/mistaken purchases only, and are not applicable if the account has already been used to generate content. Once approved, refunds are processed within 5 to 7 working days to the original payment method.</p>
-          <h4>13. Digital Delivery &amp; Shipping</h4>
-          <p>Kineo is a 100% digital service; there is no physical shipping or delivery. Upon successful payment confirmation, digital access is activated immediately on your account.</p>
-          <h4>14. Business Identity &amp; Contact Information</h4>
-          <p>Kineo is operated from Prayagraj, Uttar Pradesh, India. For support, queries, or legal matters, contact us at support@kineo.live or +91 8467894654.</p>
-          <h4>15. Chargebacks &amp; Payment Disputes</h4>
-          <p>If a duplicate payment or checkout issue occurs, contact support@kineo.live before filing a bank chargeback so we can resolve it directly. Unverified or fraudulent disputes may result in account suspension.</p>
-          <h4>16. Intellectual Property &amp; Fair Use</h4>
-          <p>Users must ensure their prompts and inputs respect third-party copyrights, trademarks, and publicity rights. Unlimited access is intended for normal individual creator use. Automated scraping, bot abuse, or unauthorized account sharing/resale are prohibited.</p>
-          <h4>17. Amendments &amp; Entire Agreement</h4>
-          <p>Kineo may update these Terms and Conditions periodically to reflect platform growth or legal requirements; continued use indicates acceptance.</p>
+          <p><strong>Effective Date:</strong> January 1, 2026 &nbsp;|&nbsp; <strong>Domain:</strong> kineo.live &nbsp;|&nbsp; <strong>Contact:</strong> support@kineo.live</p>
+          <p>Welcome to Kineo (<strong>kineo.live</strong>). These Terms and Conditions govern your access to and use of the Kineo web application, AI cartoon video tools, AI image tools, voice generation workflows, subscription plans, and support services.</p>
+
+          <h4>1. Acceptance &amp; Scope</h4>
+          <p>By creating an account, accepting this agreement, or using Kineo, you enter into a binding agreement with Kineo. If you do not agree with any clause, do not use the platform.</p>
+
+          <h4>2. Eligibility &amp; Age Requirement</h4>
+          <p>You must be at least 13 years old to use Kineo. Users aged 13 to 17 may use the service only with verifiable consent and supervision from a parent or legal guardian.</p>
+
+          <h4>3. Account Registration &amp; Credentials</h4>
+          <p>To access Kineo, you register using a valid email address and a password of at least 8 characters. You are solely responsible for maintaining the confidentiality of your login credentials and all activity under your account.</p>
+
+          <h4>4. Account Security &amp; Breach Reporting</h4>
+          <p>You must notify Kineo promptly at <strong>support@kineo.live</strong> if you suspect unauthorized access, credential compromise, or account misuse. Kineo is not liable for losses caused by shared or leaked credentials.</p>
+
+          <h4>5. Paid Platform &amp; Subscription Tiers</h4>
+          <p>Kineo operates as a paid subscription platform. Plans displayed at checkout (including Monthly, Yearly, and Lifetime tiers) provide access to the features and limits described on the subscription screen at the time of purchase.</p>
+
+          <h4>6. Promotional Pricing &amp; Offers</h4>
+          <p>Discounted rates, countdown timers, and promotional offers are subject to change or withdrawal at any time without prior notice and apply only to new qualifying transactions completed during the active offer window.</p>
+
+          <h4>7. Digital Delivery &amp; Activation</h4>
+          <p>All Kineo subscriptions and outputs are delivered digitally; no physical goods are shipped. Activation keys or verified payments unlock access on the associated account, and key sharing or unauthorized redistribution is prohibited.</p>
+
+          <h4>8. Refund &amp; Cancellation Policy</h4>
+          <p>Refund requests may be submitted within 7 days of purchase by emailing <strong>support@kineo.live</strong>. Refunds are evaluated strictly for accidental or mistaken purchases where the account has not been used to generate content. Approved refunds are processed within 5 to 7 working days to the original payment method.</p>
+
+          <h4>9. Chargebacks &amp; Payment Disputes</h4>
+          <p>Before initiating a bank dispute or chargeback, contact <strong>support@kineo.live</strong> so billing issues can be investigated. Fraudulent, abusive, or unsubstantiated chargebacks may result in immediate account suspension and activation revocation.</p>
+
+          <h4>10. AI Studio Workflows &amp; External Tools</h4>
+          <p>Kineo provides prompt formatting, aspect ratio and quality presets, workflow helpers, and voice generation features. Certain video or image workflows may involve copying prompts to external AI interfaces and pasting returned HTML code back into Kineo for local export.</p>
+
+          <h4>11. Output Formats &amp; Local Rendering</h4>
+          <p>Generated scene exports (such as self-contained HTML files) and audio files (such as MP3 exports) depend on your browser, device capabilities, and third-party availability. Kineo does not guarantee uninterrupted external proxy or third-party model uptime.</p>
+
+          <h4>12. Acceptable Use Policy</h4>
+          <p>You agree to use Kineo lawfully and ethically. You must not use Kineo to generate, upload, or distribute illegal, abusive, defamatory, sexually explicit, non-consensual, hateful, or harmful content, or content intended to deceive or defraud others.</p>
+
+          <h4>13. Intellectual Property &amp; Third-Party Rights</h4>
+          <p>You represent and warrant that your prompts, scripts, and uploaded materials do not infringe third-party copyrights, trademarks, trade secrets, privacy, or publicity rights. You are responsible for obtaining any necessary clearances before publishing.</p>
+
+          <h4>14. Ownership of User Inputs &amp; Outputs</h4>
+          <p>As between you and Kineo, you retain ownership of your original prompts and inputs, and Kineo does not claim ownership over the cartoon videos, images, or voice files you generate through the platform.</p>
+
+          <h4>15. Commercial Use Rights</h4>
+          <p>Subject to compliance with these Terms and applicable law, you may use your generated outputs for personal, editorial, social media, client, and commercial projects without additional royalty payments to Kineo.</p>
+
+          <h4>16. Fair Use &amp; Anti-Abuse Limits</h4>
+          <p>Unlimited or high-volume tier descriptions apply to normal individual creator usage. Automated scraping, bot requests, API abuse, denial-of-service attempts, reverse engineering, or bypassing access controls are strictly prohibited.</p>
+
+          <h4>17. Prohibited Account Sharing &amp; Resale</h4>
+          <p>Accounts, sessions, and activation keys are for individual or authorized internal use only. Reselling, renting, sublicensing, or publicly pooling Kineo accounts or activation keys is grounds for immediate termination.</p>
+
+          <h4>18. Privacy &amp; Minimal Data Collection</h4>
+          <p>Kineo collects only the information necessary to authenticate your account, persist your preferences/subscription state, and provide support. Please avoid submitting sensitive government IDs, passwords, or payment PINs inside prompts or support chats.</p>
+
+          <h4>19. Local Storage, Cookies &amp; Sync</h4>
+          <p>Kineo uses browser storage and cloud synchronization (such as Firebase services) to preserve session state, profile details, timers, and chat history. Clearing browser data may require re-authentication or re-syncing.</p>
+
+          <h4>20. Support Chat &amp; Communication</h4>
+          <p>In-app help chat provides automated guidance and escalation instructions. Official support communications are conducted via <strong>support@kineo.live</strong> and verified Kineo channels; beware of impersonators requesting credentials or extra fees.</p>
+
+          <h4>21. Service Modifications &amp; Availability</h4>
+          <p>Kineo may modify, update, suspend, or discontinue features, models, UI layouts, or integrations at any time to improve security, performance, or compliance.</p>
+
+          <h4>22. Accuracy &amp; Non-Reliance</h4>
+          <p>AI-generated scripts, visuals, voices, and technical outputs may contain inaccuracies, artifacts, or omissions. You must independently review all outputs before relying on them for legal, medical, financial, or public broadcasts.</p>
+
+          <h4>23. Disclaimer of Warranties</h4>
+          <p>To the maximum extent permitted by law, Kineo is provided on an "as is" and "as available" basis without warranties of any kind, whether express, implied, or statutory, including merchantability, fitness for a particular purpose, or non-infringement.</p>
+
+          <h4>24. Limitation of Liability</h4>
+          <p>To the fullest extent permitted by applicable law, Kineo and its operators will not be liable for indirect, incidental, special, consequential, or punitive damages, or loss of profits, revenue, data, or goodwill arising from your use of the service.</p>
+
+          <h4>25. Indemnification</h4>
+          <p>You agree to indemnify, defend, and hold harmless Kineo and its operators from any claims, liabilities, damages, losses, and expenses (including reasonable legal fees) arising out of your content, misuse of the platform, or breach of these Terms.</p>
+
+          <h4>26. Suspension &amp; Termination</h4>
+          <p>Kineo may suspend or terminate your access immediately, with or without notice, if you violate these Terms, create security or legal risk, or engage in fraudulent payment activity. Clauses that by nature survive termination will remain in effect.</p>
+
+          <h4>27. Force Majeure</h4>
+          <p>Kineo is not responsible for delays or failures caused by events beyond reasonable control, including internet outages, cloud/CDN disruptions, power failures, cyberattacks, regulatory actions, or third-party AI service downtime.</p>
+
+          <h4>28. Governing Law &amp; Jurisdiction</h4>
+          <p>These Terms are governed by the laws of India, without regard to conflict-of-law principles. Courts located in Uttar Pradesh, India shall have exclusive jurisdiction over disputes arising under these Terms.</p>
+
+          <h4>29. Amendments to Terms</h4>
+          <p>Kineo may update these Terms periodically to reflect legal, technical, or operational changes. Continued use of <strong>kineo.live</strong> after updated Terms take effect constitutes acceptance of the revised Terms.</p>
+
+          <h4>30. Severability, Waiver &amp; Entire Agreement</h4>
+          <p>If any provision of these Terms is held unenforceable, the remaining provisions remain in full force. Failure to enforce a right is not a waiver. Together with checkout disclosures, these Terms constitute the entire agreement between you and Kineo.</p>
         </div>
 
         <label class="kineo-terms-check" for="signupTermsCheckbox">
           <input id="signupTermsCheckbox" type="checkbox" />
-          <span>I accept all Terms and Conditions</span>
+          <span>I agree to the Terms and Conditions of kineo.live</span>
         </label>
 
         <button id="signupAcceptTermsBtn" type="button" class="kineo-terms-accept-btn">
@@ -1681,7 +1698,6 @@
         </div>
       </div>
 
-      <!-- AI Video Showcase -->
       <section class="showcase-section" aria-label="AI Video Showcase">
         <div class="showcase-header">
           <h2 class="showcase-tag">AI Video Showcase</h2>
@@ -1694,7 +1710,7 @@
             </button>
           </div>
         </div>
-        <div id="videoTrack" class="showcase-track" tabindex="0">
+        <div id="videoTrack" class="showcase-track">
           <div class="showcase-card">
             <video src="https://github.com/kineoai/Kineo/releases/download/v1.0/vid1.mp4" preload="metadata" playsinline></video>
             <button type="button" class="video-play-overlay" aria-label="Play video 1">
@@ -1728,7 +1744,6 @@
         </div>
       </section>
 
-      <!-- AI Image Showcase -->
       <section class="showcase-section" aria-label="AI Image Showcase">
         <div class="showcase-header">
           <h2 class="showcase-tag">AI Image Showcase</h2>
@@ -1741,16 +1756,15 @@
             </button>
           </div>
         </div>
-        <div id="imageTrack" class="showcase-track" tabindex="0">
-          <div class="showcase-card"><img src="img1.png" alt="AI Image 1" loading="lazy" /></div>
-          <div class="showcase-card"><img src="img2.png" alt="AI Image 2" loading="lazy" /></div>
-          <div class="showcase-card"><img src="img3.png" alt="AI Image 3" loading="lazy" /></div>
-          <div class="showcase-card"><img src="img4.png" alt="AI Image 4" loading="lazy" /></div>
-          <div class="showcase-card"><img src="img5.png" alt="AI Image 5" loading="lazy" /></div>
+        <div id="imageTrack" class="showcase-track">
+          <div class="showcase-card"><img src="img1.png" alt="AI Cartoon Image 1" loading="lazy" /></div>
+          <div class="showcase-card"><img src="img2.png" alt="AI Cartoon Image 2" loading="lazy" /></div>
+          <div class="showcase-card"><img src="img3.png" alt="AI Cartoon Image 3" loading="lazy" /></div>
+          <div class="showcase-card"><img src="img4.png" alt="AI Cartoon Image 4" loading="lazy" /></div>
+          <div class="showcase-card"><img src="img5.png" alt="AI Cartoon Image 5" loading="lazy" /></div>
         </div>
       </section>
 
-      <!-- AI Audio Showcase -->
       <section class="showcase-section" aria-label="AI Audio Showcase">
         <div class="showcase-header">
           <h2 class="showcase-tag">AI Audio Showcase</h2>
@@ -1795,7 +1809,7 @@
       </div>
     </main>
 
-    <!-- ==================== SUBSCRIPTION TAB (NEW 3-TIER) ==================== -->
+    <!-- ==================== SUBSCRIPTION TAB (3-TIER) ==================== -->
     <section id="tabSubscription" class="tab-container" role="tabpanel">
       <div id="offerLoopBanner" class="loop-timer-banner">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -1823,7 +1837,6 @@
 
       <div id="pricingSectionWrap" class="pricing-section-wrap">
         <div class="pricing-grid">
-          <!-- Monthly Plan -->
           <div class="plan-card">
             <span class="discount-pill">98% OFF</span>
             <h3 class="plan-name">Monthly Plan</h3>
@@ -1841,7 +1854,6 @@
             <button type="button" class="btn-primary-pill" data-plan-btn="monthly">Subscribe Now</button>
           </div>
 
-          <!-- Lifetime Plan (Recommended) -->
           <div class="plan-card recommended">
             <div class="recommended-badge">★ RECOMMENDED</div>
             <span class="discount-pill">95% OFF</span>
@@ -1861,7 +1873,6 @@
             <button type="button" class="btn-primary-pill" data-plan-btn="lifetime">Subscribe Now</button>
           </div>
 
-          <!-- Yearly Plan -->
           <div class="plan-card">
             <span class="discount-pill">93% OFF</span>
             <h3 class="plan-name">Yearly Plan</h3>
@@ -2168,17 +2179,8 @@
         <button type="button" class="modal-close-btn" data-close-modal="activationModal" aria-label="Close">×</button>
       </div>
       <div id="activationFormState">
-        <p class="activation-desc">
-          Enter your activation key to unlock your Kineo Pro subscription.
-        </p>
-        <input
-          id="activationKeyInput"
-          type="text"
-          class="key-input"
-          placeholder="Enter activation key"
-          autocomplete="off"
-          aria-label="Activation Key"
-        />
+        <p class="activation-desc">Enter your activation key to unlock your Kineo Pro subscription.</p>
+        <input id="activationKeyInput" type="text" class="key-input" placeholder="Enter activation key" autocomplete="off" aria-label="Activation Key" />
         <div id="activationErrorMsg" class="activation-error-msg" aria-live="polite"></div>
         <div class="modal-actions-stack">
           <button id="activateKeySubmitBtn" type="button" class="btn-primary-pill">Activate Access</button>
@@ -2191,9 +2193,7 @@
           </svg>
         </div>
         <div style="font-size:18px;font-weight:800;margin-bottom:4px;">Payment Verified</div>
-        <div id="activationSuccessSub" style="font-size:13.5px;font-weight:600;color:var(--success-green);">
-          Kineo Pro access is now active.
-        </div>
+        <div id="activationSuccessSub" style="font-size:13.5px;font-weight:600;color:var(--success-green);">Kineo Pro access is now active.</div>
       </div>
     </div>
   </div>
@@ -2233,48 +2233,18 @@
     const db = firebase.firestore();
     auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
 
-    // ==================== PLAN CONFIG & KEYS ====================
     const SUBSCRIPTION_PLANS = {
-      monthly: {
-        id: "monthly",
-        name: "Monthly Plan",
-        priceText: "₹100",
-        qr: "qr1.png",
-        key: "D2H0A2N7",
-        badge: "MONTHLY PLAN",
-        desc: "Your Monthly Plan is active with unlimited video, image, and voice generation."
-      },
-      yearly: {
-        id: "yearly",
-        name: "Yearly Plan",
-        priceText: "₹1,000",
-        qr: "qr2.png",
-        key: "D0H0A8N2",
-        badge: "YEARLY PLAN",
-        desc: "Your Yearly Plan is active with unlimited video, image, and voice generation."
-      },
-      lifetime: {
-        id: "lifetime",
-        name: "Lifetime Plan",
-        priceText: "₹1,500",
-        qr: "qr3.png",
-        key: "L2I0F0E8",
-        badge: "LIFETIME PRO",
-        desc: "Lifetime access to all cartoon video, AI image, and voice tools is unlocked."
-      }
+      monthly: { id: "monthly", name: "Monthly Plan", priceText: "₹100", qr: "qr1.png", key: "D2H0A2N7", badge: "MONTHLY PLAN", desc: "Your Monthly Plan is active with unlimited video, image, and voice generation." },
+      yearly: { id: "yearly", name: "Yearly Plan", priceText: "₹1,000", qr: "qr2.png", key: "D0H0A8N2", badge: "YEARLY PLAN", desc: "Your Yearly Plan is active with unlimited video, image, and voice generation." },
+      lifetime: { id: "lifetime", name: "Lifetime Plan", priceText: "₹1,500", qr: "qr3.png", key: "L2I0F0E8", badge: "LIFETIME PRO", desc: "Lifetime access to all cartoon video, AI image, and voice tools is unlocked." }
     };
 
-    const ACTIVATION_KEYS_MAP = {
-      D2H0A2N7: "monthly",
-      D0H0A8N2: "yearly",
-      L2I0F0E8: "lifetime"
-    };
-
+    const ACTIVATION_KEYS_MAP = { D2H0A2N7: "monthly", D0H0A8N2: "yearly", L2I0F0E8: "lifetime" };
     const TELEGRAM_HANDLE = "@thekineo";
     const TELEGRAM_SUPPORT_URL = "https://t.me/thekineo";
     const TELEGRAM_CONFIRM_URL = "https://t.me/thekineo?text=I%20have%20purchased%20the%20subscription.%20Please%20activate%20my%20subscription.";
     const AUDIO_PROXY_WORKER_URL = "https://autumn-mountain-0cd3.kineoofficial.workers.dev/";
-    const AUDIO_ALLOWED_ORIGINS = ["https://kineo.live", "https://www.kineo.live", "https://keno.live", "https://www.keno.live"];
+    const AUDIO_ALLOWED_ORIGINS = ["https://kineo.live", "https://www.kineo.live"];
     const AUDIO_REQUEST_TIMEOUT_MS = 12000;
     const AUDIO_MAX_RETRIES = 1;
     const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
@@ -2299,7 +2269,6 @@
 
     let currentUser = null;
     let pendingSignupUser = null;
-    let pendingSignupUid = null;
     let isProcessingAuth = false;
     let isAcceptingTerms = false;
     let isHydratingUserState = false;
@@ -2328,31 +2297,21 @@
     let lastRefundWindowState = null;
 
     const BOOT_PERF_NOW = typeof performance !== "undefined" ? performance.now() : 0;
-    let serverSyncedUtcMs = Date.now();
+    const serverSyncedUtcMs = Date.now();
 
     function getNormalizedNowMs() {
-      if (typeof performance !== "undefined") return serverSyncedUtcMs + (performance.now() - BOOT_PERF_NOW);
-      return Date.now();
+      return typeof performance !== "undefined" ? serverSyncedUtcMs + (performance.now() - BOOT_PERF_NOW) : Date.now();
     }
 
     function getFormattedIndianTime(dateObj = new Date(getNormalizedNowMs())) {
-      return dateObj.toLocaleTimeString("en-IN", {
-        timeZone: "Asia/Kolkata",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: true
-      }).toUpperCase();
+      return dateObj.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: true }).toUpperCase();
     }
 
     let activeModalEl = null;
     let lastFocusedElement = null;
 
     function getFocusableElements(container) {
-      return Array.from(
-        container.querySelectorAll(
-          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        )
-      ).filter((el) => el.offsetParent !== null);
+      return Array.from(container.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter((el) => el.offsetParent !== null);
     }
 
     function openModal(modalId) {
@@ -2377,10 +2336,7 @@
       }
       if (activeModalEl === el) {
         activeModalEl = null;
-        if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
-          lastFocusedElement.focus();
-          lastFocusedElement = null;
-        }
+        if (lastFocusedElement && typeof lastFocusedElement.focus === "function") { lastFocusedElement.focus(); lastFocusedElement = null; }
       }
     }
 
@@ -2396,13 +2352,8 @@
       }
     });
 
-    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
-      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModal(backdrop.id); });
-    });
-
-    document.querySelectorAll("[data-close-modal]").forEach((btn) => {
-      btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
-    });
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModal(backdrop.id); }));
+    document.querySelectorAll("[data-close-modal]").forEach((btn) => btn.addEventListener("click", () => closeModal(btn.dataset.closeModal)));
 
     function clearPendingHelpReplyTimer() {
       if (helpReplyTimer) { clearTimeout(helpReplyTimer); helpReplyTimer = null; }
@@ -2416,83 +2367,64 @@
       clearPendingHelpReplyTimer();
     }
 
+    function resetLayoutScrollLock() {
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+    }
+
     function safeStorageGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
     function safeStorageSet(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
     function safeStorageRemove(key) { try { localStorage.removeItem(key); } catch (e) {} }
-
-    function userScopedKey(base) {
-      const uid = currentUser && currentUser.uid ? currentUser.uid : "guest";
-      return `kineo_v1_${uid}_${base}`;
-    }
+    function userScopedKey(base) { return `kineo_v1_${currentUser && currentUser.uid ? currentUser.uid : "guest"}_${base}`; }
 
     function normalizeAnchorMs(rawMs, fallbackMs = getNormalizedNowMs()) {
       const parsed = Number(rawMs);
       const now = getNormalizedNowMs();
       if (!Number.isFinite(parsed) || parsed <= 0) return fallbackMs;
-      if (parsed > now + 60000) return now;
-      return parsed;
+      return parsed > now + 60000 ? now : parsed;
     }
 
     function getSubscriptionActivatedAtMs() {
       if (!currentUser || !currentUser.uid) return null;
       const savedMs = parseInt(safeStorageGet(userScopedKey("sub_activated_at_ms")) || "0", 10);
       if (savedMs > 0) return savedMs;
-      if (typeof cloudSubActivatedAtMs === "number" && cloudSubActivatedAtMs > 0) return cloudSubActivatedAtMs;
-      return null;
+      return (typeof cloudSubActivatedAtMs === "number" && cloudSubActivatedAtMs > 0) ? cloudSubActivatedAtMs : null;
     }
 
     function isSevenDayRefundWindowActive() {
       if (!isSubscribed()) return true;
       const activatedAtMs = getSubscriptionActivatedAtMs();
-      if (!activatedAtMs) return true;
-      return (getNormalizedNowMs() - activatedAtMs) < SEVEN_DAYS_MS;
+      return !activatedAtMs || (getNormalizedNowMs() - activatedAtMs) < SEVEN_DAYS_MS;
     }
 
     function getActivePlanId() {
       const saved = safeStorageGet(userScopedKey("pro_plan"));
       if (saved && SUBSCRIPTION_PLANS[saved]) return saved;
-      if (cloudSubPlan && SUBSCRIPTION_PLANS[cloudSubPlan]) return cloudSubPlan;
-      return "lifetime";
+      return (cloudSubPlan && SUBSCRIPTION_PLANS[cloudSubPlan]) ? cloudSubPlan : "lifetime";
     }
 
     function renderBenefitsLists() {
       const subContainer = document.getElementById("subBenefitsContainer");
       if (!subContainer) return;
-
       const makeCard = (b) => `
         <div class="benefit-row-card${b.centered ? ' centered-last' : ''}">
-          <div class="benefit-icon-box">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b.icon}</svg>
-          </div>
-          <div>
-            <div class="benefit-title">${b.title}</div>
-            <div class="benefit-sub">${b.sub}</div>
-          </div>
+          <div class="benefit-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b.icon}</svg></div>
+          <div><div class="benefit-title">${b.title}</div><div class="benefit-sub">${b.sub}</div></div>
         </div>`;
-
       const refundActive = isSevenDayRefundWindowActive();
       lastRefundWindowState = refundActive;
-
       const baseList = PREMIUM_BENEFITS.map((b) => ({ ...b, centered: false }));
-      const subList = refundActive
-        ? [...baseList, { ...REFUND_BENEFIT, centered: false }]
-        : baseList.map((b, i, arr) => i === arr.length - 1 ? { ...b, centered: true } : b);
+      const subList = refundActive ? [...baseList, { ...REFUND_BENEFIT, centered: false }] : baseList.map((b, i, arr) => i === arr.length - 1 ? { ...b, centered: true } : b);
       subContainer.innerHTML = subList.map(makeCard).join("");
     }
     renderBenefitsLists();
 
-    function hasAcceptedTermsLocally(uid) {
-      if (!uid) return false;
-      return safeStorageGet(`kineo_v1_${uid}_profile_terms_accepted`) === "true";
-    }
+    function hasAcceptedTermsLocally(uid) { return Boolean(uid) && safeStorageGet(`kineo_v1_${uid}_profile_terms_accepted`) === "true"; }
 
     async function hasAcceptedTermsInFirestore(uid, expectedEpoch = authEpoch) {
       if (!uid) return false;
       try {
-        const snap = await Promise.race([
-          db.collection("users").doc(uid).get(),
-          new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 3000))
-        ]);
+        const snap = await Promise.race([db.collection("users").doc(uid).get(), new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 3000))]);
         if (expectedEpoch !== authEpoch) return false;
         if (snap && snap.exists && (snap.data() || {}).termsAccepted === true) {
           safeStorageSet(`kineo_v1_${uid}_profile_terms_accepted`, "true");
@@ -2504,9 +2436,7 @@
 
     function showSignupTermsGate(user) {
       pendingSignupUser = user;
-      pendingSignupUid = user && user.uid ? user.uid : null;
-      document.documentElement.style.overflow = "";
-      document.body.style.overflow = "";
+      resetLayoutScrollLock();
       document.getElementById("mainApp").classList.remove("active");
       document.getElementById("loginScreen").style.display = "flex";
       emailAuthForm.style.display = "none";
@@ -2521,7 +2451,6 @@
       const btnEl = document.getElementById("signupAcceptTermsBtn");
       const errEl = document.getElementById("signupTermsGateError");
       const scrollEl = document.getElementById("signupTermsGateScroll");
-
       if (checkboxEl) checkboxEl.checked = false;
       if (btnEl) btnEl.disabled = false;
       if (errEl) errEl.textContent = "";
@@ -2540,35 +2469,20 @@
       const checkboxEl = document.getElementById("signupTermsCheckbox");
       const btnEl = document.getElementById("signupAcceptTermsBtn");
       const errEl = document.getElementById("signupTermsGateError");
-
-      if (!checkboxEl || !checkboxEl.checked) {
-        if (errEl) errEl.textContent = "Please tick the checkbox first to accept all Terms and Conditions.";
-        return;
-      }
-
+      if (!checkboxEl || !checkboxEl.checked) { if (errEl) errEl.textContent = "Please tick the checkbox first to accept the Terms and Conditions of kineo.live."; return; }
       const user = pendingSignupUser || auth.currentUser;
-      if (!user || !user.uid) {
-        if (errEl) errEl.textContent = "Session expired. Please sign up again.";
-        return;
-      }
+      if (!user || !user.uid) { if (errEl) errEl.textContent = "Session expired. Please sign up again."; return; }
 
       const epoch = ++authEpoch;
       isAcceptingTerms = true;
       pendingSignupUser = null;
-      pendingSignupUid = null;
       if (btnEl) btnEl.disabled = true;
       if (errEl) errEl.textContent = "";
-
       safeStorageSet(`kineo_v1_${user.uid}_profile_terms_accepted`, "true");
 
       try {
         await Promise.race([
-          db.collection("users").doc(user.uid).set({
-            uid: user.uid,
-            email: user.email || "",
-            termsAccepted: true,
-            termsAcceptedAt: firebase.firestore.FieldValue.serverTimestamp()
-          }, { merge: true }),
+          db.collection("users").doc(user.uid).set({ uid: user.uid, email: user.email || "", termsAccepted: true, termsVersion: "30-clause-2026-01-01", termsAcceptedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }),
           new Promise((resolve) => setTimeout(resolve, 2500))
         ]);
       } catch (e) {}
@@ -2593,9 +2507,7 @@
       if (!currentUser || !currentUser.uid) return;
       const validPlan = SUBSCRIPTION_PLANS[planId] ? planId : "lifetime";
       const nowMs = getNormalizedNowMs();
-      cloudSubActive = true;
-      cloudSubPlan = validPlan;
-      cloudSubActivatedAtMs = nowMs;
+      cloudSubActive = true; cloudSubPlan = validPlan; cloudSubActivatedAtMs = nowMs;
 
       safeStorageSet(userScopedKey("pro_active"), "true");
       safeStorageSet(userScopedKey("pro_plan"), validPlan);
@@ -2606,39 +2518,22 @@
       safeStorageSet("kineo_v1_locked_sub_activated_at_ms", String(nowMs));
 
       syncSubscriptionUI();
-
       db.collection("users").doc(currentUser.uid).set({
-        uid: currentUser.uid,
-        email: currentUser.email || "",
-        proActive: true,
-        subPlan: validPlan,
-        subActivatedAtMs: nowMs,
+        uid: currentUser.uid, email: currentUser.email || "", proActive: true, subPlan: validPlan, subActivatedAtMs: nowMs,
         subscription: { isActive: true, plan: validPlan, activatedAtMs: nowMs, updatedAt: firebase.firestore.FieldValue.serverTimestamp() },
         activatedAt: firebase.firestore.FieldValue.serverTimestamp()
       }, { merge: true }).catch(() => {});
     }
 
     function getUserTimerAnchorMs(user = currentUser) {
-      if (!user || !user.uid) {
-        const guestKey = "kineo_v1_guest_timer_anchor_ms";
-        const existingGuest = parseInt(safeStorageGet(guestKey) || "0", 10);
-        if (existingGuest > 0) {
-          const normGuest = normalizeAnchorMs(existingGuest, getNormalizedNowMs());
-          safeStorageSet(guestKey, String(normGuest));
-          return normGuest;
-        }
-        const nowGuest = getNormalizedNowMs();
-        safeStorageSet(guestKey, String(nowGuest));
-        return nowGuest;
-      }
-      const key = `kineo_v1_${user.uid}_timer_anchor_ms`;
+      const key = user && user.uid ? `kineo_v1_${user.uid}_timer_anchor_ms` : "kineo_v1_guest_timer_anchor_ms";
       const existing = parseInt(safeStorageGet(key) || "0", 10);
       if (existing > 0) {
         const norm = normalizeAnchorMs(existing, getNormalizedNowMs());
         safeStorageSet(key, String(norm));
         return norm;
       }
-      const authCreatedMs = user.metadata && user.metadata.creationTime ? Date.parse(user.metadata.creationTime) : 0;
+      const authCreatedMs = user && user.metadata && user.metadata.creationTime ? Date.parse(user.metadata.creationTime) : 0;
       const anchor = normalizeAnchorMs(authCreatedMs, getNormalizedNowMs());
       safeStorageSet(key, String(anchor));
       return anchor;
@@ -2660,62 +2555,29 @@
     }
 
     function applyFirestoreUserData(user, data, expectedEpoch = authEpoch) {
-      if (expectedEpoch !== authEpoch || !user || !user.uid || !data) return;
-      if (!currentUser || currentUser.uid !== user.uid) return;
-
-      const localPro = safeStorageGet(`kineo_v1_${user.uid}_pro_active`) === "true" ||
-        (safeStorageGet("kineo_v1_locked_pro_active") === "true" && safeStorageGet("kineo_v1_locked_pro_uid") === user.uid);
+      if (expectedEpoch !== authEpoch || !user || !user.uid || !data || !currentUser || currentUser.uid !== user.uid) return;
+      const localPro = safeStorageGet(`kineo_v1_${user.uid}_pro_active`) === "true" || (safeStorageGet("kineo_v1_locked_pro_active") === "true" && safeStorageGet("kineo_v1_locked_pro_uid") === user.uid);
       let anchorMs = getUserTimerAnchorMs(user);
-
-      if (typeof data.timerAnchorMs === "number" && data.timerAnchorMs > 0) {
-        anchorMs = normalizeAnchorMs(data.timerAnchorMs, anchorMs);
-        safeStorageSet(`kineo_v1_${user.uid}_timer_anchor_ms`, String(anchorMs));
-      }
-
+      if (typeof data.timerAnchorMs === "number" && data.timerAnchorMs > 0) { anchorMs = normalizeAnchorMs(data.timerAnchorMs, anchorMs); safeStorageSet(`kineo_v1_${user.uid}_timer_anchor_ms`, String(anchorMs)); }
       const planFromCloud = (data.subscription && data.subscription.plan) || data.subPlan;
-      if (planFromCloud && SUBSCRIPTION_PLANS[planFromCloud]) {
-        cloudSubPlan = planFromCloud;
-        safeStorageSet(`kineo_v1_${user.uid}_pro_plan`, planFromCloud);
-      }
-
+      if (planFromCloud && SUBSCRIPTION_PLANS[planFromCloud]) { cloudSubPlan = planFromCloud; safeStorageSet(`kineo_v1_${user.uid}_pro_plan`, planFromCloud); }
       if (!localPro) {
-        if (typeof data.subActivatedAtMs === "number" && data.subActivatedAtMs > 0) {
-          cloudSubActivatedAtMs = data.subActivatedAtMs;
-          safeStorageSet(`kineo_v1_${user.uid}_sub_activated_at_ms`, String(data.subActivatedAtMs));
-        } else if (data.subscription && typeof data.subscription.activatedAtMs === "number" && data.subscription.activatedAtMs > 0) {
-          cloudSubActivatedAtMs = data.subscription.activatedAtMs;
-          safeStorageSet(`kineo_v1_${user.uid}_sub_activated_at_ms`, String(data.subscription.activatedAtMs));
-        }
+        const actFromCloud = typeof data.subActivatedAtMs === "number" && data.subActivatedAtMs > 0 ? data.subActivatedAtMs : (data.subscription && data.subscription.activatedAtMs > 0 ? data.subscription.activatedAtMs : 0);
+        if (actFromCloud > 0) { cloudSubActivatedAtMs = actFromCloud; safeStorageSet(`kineo_v1_${user.uid}_sub_activated_at_ms`, String(actFromCloud)); }
       }
-      if (data.termsAccepted === true) {
-        safeStorageSet(`kineo_v1_${user.uid}_profile_terms_accepted`, "true");
-      }
-
+      if (data.termsAccepted === true) safeStorageSet(`kineo_v1_${user.uid}_profile_terms_accepted`, "true");
       const activeFromCloud = data.proActive === true || (data.subscription && data.subscription.isActive === true);
-      if (localPro) {
-        cloudSubActive = true;
-        safeStorageSet(`kineo_v1_${user.uid}_pro_active`, "true");
-      } else if (activeFromCloud) {
+      if (localPro || activeFromCloud) {
         cloudSubActive = true;
         safeStorageSet(`kineo_v1_${user.uid}_pro_active`, "true");
         safeStorageSet("kineo_v1_locked_pro_active", "true");
         safeStorageSet("kineo_v1_locked_pro_uid", user.uid);
-        if (!getSubscriptionActivatedAtMs()) {
-          const fallbackMs = anchorMs || getNormalizedNowMs();
-          cloudSubActivatedAtMs = fallbackMs;
-          safeStorageSet(`kineo_v1_${user.uid}_sub_activated_at_ms`, String(fallbackMs));
-        }
+        if (!getSubscriptionActivatedAtMs()) { const fallbackMs = anchorMs || getNormalizedNowMs(); cloudSubActivatedAtMs = fallbackMs; safeStorageSet(`kineo_v1_${user.uid}_sub_activated_at_ms`, String(fallbackMs)); }
       }
-
       if (data.profile && (data.profile.gender || data.profile.bio)) {
-        const mergedProfile = {
-          gender: data.profile.gender || "Prefer not to say",
-          bio: (typeof data.profile.bio === "string" && data.profile.bio.trim() !== "") ? data.profile.bio : "Welcome to Kineo"
-        };
-        safeStorageSet(`kineo_v1_${user.uid}_profile_data`, JSON.stringify(mergedProfile));
+        safeStorageSet(`kineo_v1_${user.uid}_profile_data`, JSON.stringify({ gender: data.profile.gender || "Prefer not to say", bio: (typeof data.profile.bio === "string" && data.profile.bio.trim() !== "") ? data.profile.bio : "Welcome to Kineo" }));
         renderProfileData();
       }
-
       if (data.chat && Array.isArray(data.chat.messages)) {
         const createdAt = data.chat.createdAt || getNormalizedNowMs();
         if (getNormalizedNowMs() - createdAt < TWENTY_FOUR_HOURS_MS) {
@@ -2723,7 +2585,6 @@
           if (activeHelpTab === "help" && document.getElementById("tabHelp").classList.contains("active")) initHelpChat();
         }
       }
-
       userCycleAnchorMs = anchorMs;
       updateOfferCountdownDisplay();
       syncSubscriptionUI();
@@ -2732,58 +2593,30 @@
     async function syncUserCloudState(user, expectedEpoch = authEpoch) {
       if (!user || !user.uid || expectedEpoch !== authEpoch) return;
       if (typeof unsubscribeUserDoc === "function") { unsubscribeUserDoc(); unsubscribeUserDoc = null; }
-
-      const localPro = safeStorageGet(`kineo_v1_${user.uid}_pro_active`) === "true" ||
-        (safeStorageGet("kineo_v1_locked_pro_active") === "true" && safeStorageGet("kineo_v1_locked_pro_uid") === user.uid);
-      const localActivatedAt = parseInt(
-        safeStorageGet(`kineo_v1_${user.uid}_sub_activated_at_ms`) ||
-        safeStorageGet("kineo_v1_locked_sub_activated_at_ms") || "0", 10
-      );
+      const localPro = safeStorageGet(`kineo_v1_${user.uid}_pro_active`) === "true" || (safeStorageGet("kineo_v1_locked_pro_active") === "true" && safeStorageGet("kineo_v1_locked_pro_uid") === user.uid);
+      const localActivatedAt = parseInt(safeStorageGet(`kineo_v1_${user.uid}_sub_activated_at_ms`) || safeStorageGet("kineo_v1_locked_sub_activated_at_ms") || "0", 10);
       cloudSubActive = localPro;
       cloudSubActivatedAtMs = localActivatedAt > 0 ? localActivatedAt : null;
-      let anchorMs = getUserTimerAnchorMs(user);
+      const anchorMs = getUserTimerAnchorMs(user);
       const docRef = db.collection("users").doc(user.uid);
-
       try {
         const snap = await docRef.get();
         if (expectedEpoch !== authEpoch || !currentUser || currentUser.uid !== user.uid) return;
-
         if (snap.exists) {
           const data = snap.data() || {};
           applyFirestoreUserData(user, data, expectedEpoch);
-          if (!(typeof data.timerAnchorMs === "number" && data.timerAnchorMs > 0)) {
-            docRef.set({ timerAnchorMs: anchorMs, email: user.email || "" }, { merge: true }).catch(() => {});
-          }
+          if (!(typeof data.timerAnchorMs === "number" && data.timerAnchorMs > 0)) docRef.set({ timerAnchorMs: anchorMs, email: user.email || "" }, { merge: true }).catch(() => {});
           if (localPro && !(data.proActive === true || (data.subscription && data.subscription.isActive === true))) {
-            const actMs = cloudSubActivatedAtMs || anchorMs;
-            const planId = getActivePlanId();
+            const actMs = cloudSubActivatedAtMs || anchorMs, planId = getActivePlanId();
             docRef.set({ proActive: true, subPlan: planId, subActivatedAtMs: actMs, subscription: { isActive: true, plan: planId, activatedAtMs: actMs }, email: user.email || "" }, { merge: true }).catch(() => {});
           }
         } else {
-          const profile = getUserProfileStore();
-          const actMs = localPro ? (cloudSubActivatedAtMs || anchorMs) : null;
-          const planId = localPro ? getActivePlanId() : "free";
-          await docRef.set({
-            uid: user.uid,
-            email: user.email || "",
-            proActive: localPro,
-            subPlan: planId,
-            subActivatedAtMs: actMs,
-            subscription: { isActive: localPro, plan: planId, activatedAtMs: actMs },
-            timerAnchorMs: anchorMs,
-            profile: { gender: profile.gender, bio: profile.bio },
-            createdAt: firebase.firestore.FieldValue.serverTimestamp()
-          }, { merge: true });
+          const profile = getUserProfileStore(), actMs = localPro ? (cloudSubActivatedAtMs || anchorMs) : null, planId = localPro ? getActivePlanId() : "free";
+          await docRef.set({ uid: user.uid, email: user.email || "", proActive: localPro, subPlan: planId, subActivatedAtMs: actMs, subscription: { isActive: localPro, plan: planId, activatedAtMs: actMs }, timerAnchorMs: anchorMs, profile: { gender: profile.gender, bio: profile.bio }, createdAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
         }
-
         if (expectedEpoch !== authEpoch || !currentUser || currentUser.uid !== user.uid) return;
-        unsubscribeUserDoc = docRef.onSnapshot((liveSnap) => {
-          if (expectedEpoch === authEpoch && liveSnap.exists && currentUser && currentUser.uid === user.uid) {
-            applyFirestoreUserData(user, liveSnap.data() || {}, expectedEpoch);
-          }
-        }, () => {});
+        unsubscribeUserDoc = docRef.onSnapshot((liveSnap) => { if (expectedEpoch === authEpoch && liveSnap.exists && currentUser && currentUser.uid === user.uid) applyFirestoreUserData(user, liveSnap.data() || {}, expectedEpoch); }, () => {});
       } catch (e) {}
-
       if (expectedEpoch !== authEpoch) return;
       userCycleAnchorMs = anchorMs;
       updateOfferCountdownDisplay();
@@ -2800,11 +2633,7 @@
     const emailAuthForm = document.getElementById("emailAuthForm");
     const turnstileSignupWrap = document.getElementById("turnstileSignupWrap");
 
-    function getTurnstileWidgetEl() {
-      if (!turnstileSignupWrap) return null;
-      return turnstileSignupWrap.querySelector(".cf-turnstile") || turnstileSignupWrap;
-    }
-
+    function getTurnstileWidgetEl() { return turnstileSignupWrap ? (turnstileSignupWrap.querySelector(".cf-turnstile") || turnstileSignupWrap) : null; }
     window.onTurnstileVerified = function (token) { turnstileToken = token || "verified"; if (authMode === "signup") setAuthMessage(""); };
     window.onTurnstileExpired = function () { turnstileToken = ""; };
     window.onTurnstileError = function () { turnstileToken = ""; };
@@ -2812,19 +2641,13 @@
     function resetTurnstileWidget() {
       turnstileToken = "";
       const widgetEl = getTurnstileWidgetEl();
-      if (window.turnstile && typeof window.turnstile.reset === "function" && widgetEl) {
-        try { window.turnstile.reset(widgetEl); } catch (e) {}
-      }
+      if (window.turnstile && typeof window.turnstile.reset === "function" && widgetEl) { try { window.turnstile.reset(widgetEl); } catch (e) {} }
     }
 
-    function setAuthMessage(text, isSuccess = false) {
-      authStatusMsg.textContent = text;
-      authStatusMsg.classList.toggle("success", isSuccess);
-    }
+    function setAuthMessage(text, isSuccess = false) { authStatusMsg.textContent = text; authStatusMsg.classList.toggle("success", isSuccess); }
 
     function openAuthFormInterface(mode = "signup") {
       pendingSignupUser = null;
-      pendingSignupUid = null;
       document.getElementById("signupTermsGate").style.display = "none";
       welcomeAuthTriggerBtn.style.display = "none";
       emailAuthForm.style.display = "flex";
@@ -2835,7 +2658,6 @@
 
     function backToWelcomeOverview() {
       pendingSignupUser = null;
-      pendingSignupUid = null;
       document.getElementById("signupTermsGate").style.display = "none";
       setAuthMessage("");
       emailAuthForm.style.display = "none";
@@ -2853,11 +2675,8 @@
       document.getElementById("modeSignUpTab").setAttribute("aria-selected", String(isSignUp));
       document.getElementById("modeSignInTab").classList.toggle("active", !isSignUp);
       document.getElementById("modeSignInTab").setAttribute("aria-selected", String(!isSignUp));
-
       document.getElementById("authMainHeading").textContent = isSignUp ? "Create your account" : "Log in to Kineo";
-      document.getElementById("authMainSubtitle").textContent = isSignUp
-        ? "Create your Kineo account with your email and a password to start making cartoon videos."
-        : "Log in with your registered email and password to continue.";
+      document.getElementById("authMainSubtitle").textContent = isSignUp ? "Create your Kineo account with your email and a password to start making cartoon videos." : "Log in with your registered email and password to continue.";
       if (authPasswordLabel) authPasswordLabel.textContent = isSignUp ? "Create password" : "Enter your password";
       authPasswordInput.placeholder = isSignUp ? "Create a password (min 8 chars)" : "Enter your password";
       emailAuthSubmitBtn.textContent = isSignUp ? "Sign up" : "Log in";
@@ -2878,40 +2697,32 @@
       event.preventDefault();
       if (isProcessingAuth) return;
       setAuthMessage("");
-      const email = authEmailInput.value.trim();
-      const password = authPasswordInput.value;
+      const email = authEmailInput.value.trim(), password = authPasswordInput.value;
       if (!email) { setAuthMessage("Please enter a valid email address."); return; }
       if (password.length < 8) { setAuthMessage("Password must be at least 8 characters long."); return; }
-
       if (authMode === "signup") {
         let token = turnstileToken;
         const widgetEl = getTurnstileWidgetEl();
-        if (!token && window.turnstile && typeof window.turnstile.getResponse === "function" && widgetEl) {
-          try { token = window.turnstile.getResponse(widgetEl) || ""; } catch (e) {}
-        }
+        if (!token && window.turnstile && typeof window.turnstile.getResponse === "function" && widgetEl) { try { token = window.turnstile.getResponse(widgetEl) || ""; } catch (e) {} }
         if (!token) {
-          if (window.turnstile && typeof window.turnstile.execute === "function" && widgetEl) {
-            try { window.turnstile.execute(widgetEl); } catch (e) {}
-          }
+          if (window.turnstile && typeof window.turnstile.execute === "function" && widgetEl) { try { window.turnstile.execute(widgetEl); } catch (e) {} }
           setAuthMessage("Please complete the human verification before signing up.");
           return;
         }
       }
-
       const epoch = ++authEpoch;
       isProcessingAuth = true;
       emailAuthSubmitBtn.disabled = true;
       emailAuthSubmitBtn.textContent = authMode === "signup" ? "Creating account..." : "Logging in...";
-
       try {
         if (authMode === "signup") {
           const cred = await auth.createUserWithEmailAndPassword(email, password);
           if (epoch !== authEpoch) return;
-          if (cred && cred.user) { pendingSignupUser = cred.user; pendingSignupUid = cred.user.uid; showSignupTermsGate(cred.user); }
+          if (cred && cred.user) showSignupTermsGate(cred.user);
         } else {
           const cred = await auth.signInWithEmailAndPassword(email, password);
           if (epoch !== authEpoch) return;
-          if (cred && cred.user) { pendingSignupUser = null; pendingSignupUid = null; await enterAuthenticatedApp(cred.user, epoch); }
+          if (cred && cred.user) await enterAuthenticatedApp(cred.user, epoch);
         }
       } catch (err) {
         if (authMode === "signup") resetTurnstileWidget();
@@ -2919,9 +2730,8 @@
         if (code === "auth/email-already-in-use") setAuthMessage("This email is already registered. Please switch to Log in.");
         else if (code === "auth/invalid-email") setAuthMessage("Please enter a valid email address.");
         else if (code === "auth/weak-password") setAuthMessage("Password should be at least 8 characters.");
-        else if (code === "auth/user-not-found" || code === "auth/wrong-password" || code === "auth/invalid-credential") {
-          setAuthMessage("Account not found or incorrect password. Please check and try again.");
-        } else setAuthMessage((err && err.message) ? err.message : "Authentication failed. Please try again.");
+        else if (code === "auth/user-not-found" || code === "auth/wrong-password" || code === "auth/invalid-credential") setAuthMessage("Account not found or incorrect password. Please check and try again.");
+        else setAuthMessage((err && err.message) ? err.message : "Authentication failed. Please try again.");
       } finally {
         isProcessingAuth = false;
         emailAuthSubmitBtn.disabled = false;
@@ -2949,7 +2759,6 @@
       isHydratingUserState = true;
       currentUser = user;
       pendingSignupUser = null;
-      pendingSignupUid = null;
       isAcceptingTerms = false;
       turnstileToken = "";
       userCycleAnchorMs = getUserTimerAnchorMs(user);
@@ -2957,8 +2766,7 @@
       cloudSubActivatedAtMs = localAct > 0 ? localAct : null;
       setAuthMessage("");
       emailAuthSubmitBtn.disabled = false;
-      document.documentElement.style.overflow = "";
-      document.body.style.overflow = "";
+      resetLayoutScrollLock();
       document.getElementById("signupTermsGate").style.display = "none";
       document.getElementById("loginScreen").style.display = "none";
       document.getElementById("mainApp").classList.add("active");
@@ -2975,7 +2783,7 @@
       if (isProcessingAuth || isAcceptingTerms || isHydratingUserState) return;
       const epoch = ++authEpoch;
       if (user) {
-        if (pendingSignupUid === user.uid) { showSignupTermsGate(user); return; }
+        if (pendingSignupUser && pendingSignupUser.uid === user.uid) { showSignupTermsGate(user); return; }
         if (hasAcceptedTermsLocally(user.uid)) { await enterAuthenticatedApp(user, epoch); return; }
         const acceptedInCloud = await hasAcceptedTermsInFirestore(user.uid, epoch);
         if (epoch !== authEpoch) return;
@@ -2984,16 +2792,9 @@
       } else {
         cleanupRunningTasks();
         if (typeof unsubscribeUserDoc === "function") { unsubscribeUserDoc(); unsubscribeUserDoc = null; }
-        document.documentElement.style.overflow = "";
-        document.body.style.overflow = "";
-        currentUser = null;
-        pendingSignupUser = null;
-        pendingSignupUid = null;
-        isAcceptingTerms = false;
-        isHydratingUserState = false;
-        activeHelpTab = "home";
-        cloudSubActive = false;
-        cloudSubActivatedAtMs = null;
+        resetLayoutScrollLock();
+        currentUser = null; pendingSignupUser = null; isAcceptingTerms = false; isHydratingUserState = false;
+        activeHelpTab = "home"; cloudSubActive = false; cloudSubActivatedAtMs = null;
         userCycleAnchorMs = getUserTimerAnchorMs(null);
         emailAuthSubmitBtn.disabled = false;
         document.getElementById("mainApp").classList.remove("active");
@@ -3009,13 +2810,8 @@
         authEpoch += 1;
         cleanupRunningTasks();
         if (typeof unsubscribeUserDoc === "function") { unsubscribeUserDoc(); unsubscribeUserDoc = null; }
-        document.documentElement.style.overflow = "";
-        document.body.style.overflow = "";
-        pendingSignupUser = null;
-        pendingSignupUid = null;
-        isAcceptingTerms = false;
-        isHydratingUserState = false;
-        activeHelpTab = "home";
+        resetLayoutScrollLock();
+        pendingSignupUser = null; isAcceptingTerms = false; isHydratingUserState = false; activeHelpTab = "home";
         await auth.signOut();
       } catch (e) {}
     }
@@ -3033,14 +2829,13 @@
 
       Object.values(tabMap).forEach((id) => document.getElementById(id).classList.remove("active"));
       document.getElementById(tabMap[nextTab]).classList.add("active");
-
       document.querySelectorAll(".nav-item").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === nextTab));
       document.getElementById("navCreateBtn").classList.toggle("active", nextTab === "create");
 
       if (nextTab === "profile") { closeEditProfileView(); renderProfileData(); }
-      else if (nextTab === "help") { initHelpChat(); }
+      else if (nextTab === "help") initHelpChat();
       else if (nextTab === "subscription") { ensureSubscriptionTabAnchor(); updateOfferCountdownDisplay(); syncSubscriptionUI(); }
-      else if (nextTab === "home") { updateAllCarouselArrows(); }
+      else if (nextTab === "home") updateAllCarouselArrows();
 
       if (!isHelpTab) window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -3053,7 +2848,6 @@
       document.getElementById("activePlanBanner").classList.toggle("visible", active);
       document.getElementById("pricingSectionWrap").classList.toggle("hidden", active);
       document.getElementById("subBenefitsContainer").style.display = active ? "grid" : "none";
-
       if (active) {
         document.getElementById("activePlanBadge").textContent = planInfo.badge;
         document.getElementById("activePlanSubDesc").textContent = planInfo.desc;
@@ -3071,24 +2865,18 @@
       const nowMs = getNormalizedNowMs();
       const anchor = normalizeAnchorMs(userCycleAnchorMs, getUserTimerAnchorMs(currentUser));
       userCycleAnchorMs = anchor;
-      const elapsedMs = Math.max(0, nowMs - anchor);
-      const remainingMs = TWENTY_FOUR_HOURS_MS - (elapsedMs % TWENTY_FOUR_HOURS_MS);
-      const remainingSec = Math.max(0, Math.ceil(remainingMs / 1000) - 1);
-      const hrs = String(Math.floor(remainingSec / 3600)).padStart(2, "0");
-      const mins = String(Math.floor((remainingSec % 3600) / 60)).padStart(2, "0");
-      const secs = String(remainingSec % 60).padStart(2, "0");
-      const formatted = `${hrs}:${mins}:${secs}`;
+      const remainingSec = Math.max(0, Math.ceil((TWENTY_FOUR_HOURS_MS - (Math.max(0, nowMs - anchor) % TWENTY_FOUR_HOURS_MS)) / 1000) - 1);
+      const formatted = `${String(Math.floor(remainingSec / 3600)).padStart(2, "0")}:${String(Math.floor((remainingSec % 3600) / 60)).padStart(2, "0")}:${String(remainingSec % 60).padStart(2, "0")}`;
       if (timerEl.textContent !== formatted) timerEl.textContent = formatted;
     }
 
     function scheduleNextAlignedTick() {
       if (globalTickerTimeout) { clearTimeout(globalTickerTimeout); globalTickerTimeout = null; }
-      const msToNextSecond = 1000 - (getNormalizedNowMs() % 1000);
       globalTickerTimeout = setTimeout(() => {
         updateOfferCountdownDisplay();
         if (currentUser && isSubscribed() && isSevenDayRefundWindowActive() !== lastRefundWindowState) renderBenefitsLists();
         scheduleNextAlignedTick();
-      }, Math.max(50, msToNextSecond));
+      }, Math.max(50, 1000 - (getNormalizedNowMs() % 1000)));
     }
 
     userCycleAnchorMs = getUserTimerAnchorMs(currentUser);
@@ -3121,8 +2909,7 @@
 
     function openActivationModal() {
       isActivatingKey = false;
-      const inputEl = document.getElementById("activationKeyInput");
-      const btnEl = document.getElementById("activateKeySubmitBtn");
+      const inputEl = document.getElementById("activationKeyInput"), btnEl = document.getElementById("activateKeySubmitBtn");
       inputEl.value = ""; inputEl.disabled = false; inputEl.classList.remove("shake");
       btnEl.disabled = false; btnEl.textContent = "Activate Access";
       document.getElementById("activationErrorMsg").textContent = "";
@@ -3138,20 +2925,11 @@
 
     function submitActivationKey() {
       if (isActivatingKey) return;
-      const inputEl = document.getElementById("activationKeyInput");
-      const errEl = document.getElementById("activationErrorMsg");
-      const btnEl = document.getElementById("activateKeySubmitBtn");
-      const enteredKey = inputEl.value.trim().toUpperCase();
-      const matchedPlanId = ACTIVATION_KEYS_MAP[enteredKey];
-
+      const inputEl = document.getElementById("activationKeyInput"), errEl = document.getElementById("activationErrorMsg"), btnEl = document.getElementById("activateKeySubmitBtn");
+      const matchedPlanId = ACTIVATION_KEYS_MAP[inputEl.value.trim().toUpperCase()];
       if (matchedPlanId) {
         const plan = SUBSCRIPTION_PLANS[matchedPlanId];
-        isActivatingKey = true;
-        errEl.textContent = "";
-        inputEl.classList.remove("shake");
-        inputEl.disabled = true;
-        btnEl.disabled = true;
-        btnEl.textContent = "Activating...";
+        isActivatingKey = true; errEl.textContent = ""; inputEl.classList.remove("shake"); inputEl.disabled = true; btnEl.disabled = true; btnEl.textContent = "Activating...";
         setSubscribedActive(matchedPlanId);
         document.getElementById("activationSuccessSub").textContent = `Kineo ${plan.name} is now active.`;
         setTimeout(() => {
@@ -3161,16 +2939,12 @@
         }, 250);
       } else {
         errEl.textContent = "Invalid activation key. Please check and try again.";
-        inputEl.classList.remove("shake");
-        void inputEl.offsetWidth;
-        inputEl.classList.add("shake");
-        inputEl.focus();
+        inputEl.classList.remove("shake"); void inputEl.offsetWidth; inputEl.classList.add("shake"); inputEl.focus();
       }
     }
 
     function triggerDirectFileDownload(blob, fileName) {
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
+      const url = URL.createObjectURL(blob), link = document.createElement("a");
       link.href = url; link.download = fileName;
       document.body.appendChild(link); link.click(); document.body.removeChild(link);
       setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 2000);
@@ -3186,8 +2960,7 @@
       if (docStart !== -1) {
         const sliced = unwrapped.slice(docStart);
         const endMatch = /<\/html\s*>/i.exec(sliced);
-        if (endMatch) return sliced.slice(0, endMatch.index + endMatch[0].length).trim();
-        return sliced.trim();
+        return endMatch ? sliced.slice(0, endMatch.index + endMatch[0].length).trim() : sliced.trim();
       }
       return unwrapped;
     }
@@ -3195,14 +2968,9 @@
     function ensureFullHtmlDocument(codeStr, titleText) {
       const pure = extractPureHtmlFromResponse(codeStr).replace(/\r\n?/g, "\n").trim();
       if (!pure) return "";
-      const hasDoctype = /^<!doctype html/i.test(pure);
-      const hasHtmlTag = /<html[\s>]/i.test(pure);
-      const hasClosingHtml = /<\/html\s*>/i.test(pure);
-      const hasClosingBody = /<\/body\s*>/i.test(pure);
+      const hasDoctype = /^<!doctype html/i.test(pure), hasHtmlTag = /<html[\s>]/i.test(pure), hasClosingHtml = /<\/html\s*>/i.test(pure), hasClosingBody = /<\/body\s*>/i.test(pure);
       const safeTitle = String(titleText || "Kineo Scene").replace(/[<>]/g, "");
-      if (!hasHtmlTag) {
-        return ["<!DOCTYPE html>", '<html lang="en">', "<head>", '  <meta charset="UTF-8" />', '  <meta name="viewport" content="width=device-width, initial-scale=1.0" />', `  <title>${safeTitle}</title>`, "</head>", "<body>", pure, "</body>", "</html>"].join("\n");
-      }
+      if (!hasHtmlTag) return ["<!DOCTYPE html>", '<html lang="en">', "<head>", '  <meta charset="UTF-8" />', '  <meta name="viewport" content="width=device-width, initial-scale=1.0" />', `  <title>${safeTitle}</title>`, "</head>", "<body>", pure, "</body>", "</html>"].join("\n");
       let closedDoc = hasDoctype ? pure : `<!DOCTYPE html>\n${pure}`;
       if (!hasClosingBody) closedDoc += "\n</body>";
       if (!hasClosingHtml) closedDoc += "\n</html>";
@@ -3212,15 +2980,12 @@
     videoPromptInput.addEventListener("paste", (event) => {
       if ((studioMode !== "video" && studioMode !== "images") || mediaWorkflowStage !== "paste_html") return;
       const clipboardData = event.clipboardData || window.clipboardData;
-      if (!clipboardData) return;
-      const pastedText = clipboardData.getData("text/plain");
+      const pastedText = clipboardData ? clipboardData.getData("text/plain") : "";
       if (!pastedText) return;
       const cleanedChunk = pastedText.replace(/^```(?:html)?\s*/i, "").replace(/```\s*$/i, "");
       if (cleanedChunk !== pastedText) {
         event.preventDefault();
-        const start = videoPromptInput.selectionStart || 0;
-        const end = videoPromptInput.selectionEnd || 0;
-        const current = videoPromptInput.value;
+        const start = videoPromptInput.selectionStart || 0, end = videoPromptInput.selectionEnd || 0, current = videoPromptInput.value;
         videoPromptInput.value = current.slice(0, start) + cleanedChunk + current.slice(end);
         videoPromptInput.selectionStart = videoPromptInput.selectionEnd = start + cleanedChunk.length;
       }
@@ -3230,81 +2995,39 @@
     function syncStudioWorkflowUI() {
       const genBtn = document.getElementById("generateVideoBtn");
       if (studioMode === "audio") {
-        videoPromptInput.classList.remove("html-paste-mode");
-        videoPromptInput.placeholder = "Write your prompt here...";
-        videoPromptInput.setAttribute("aria-label", "Audio script prompt");
-        genBtn.textContent = "Generate Audio";
-        return;
+        videoPromptInput.classList.remove("html-paste-mode"); videoPromptInput.placeholder = "Write your prompt here..."; videoPromptInput.setAttribute("aria-label", "Audio script prompt"); genBtn.textContent = "Generate Audio"; return;
       }
       if (mediaWorkflowStage === "paste_html") {
-        videoPromptInput.classList.add("html-paste-mode");
-        videoPromptInput.placeholder = "Paste HTML here...";
-        videoPromptInput.setAttribute("aria-label", "Paste HTML code");
-        genBtn.textContent = "Generate";
+        videoPromptInput.classList.add("html-paste-mode"); videoPromptInput.placeholder = "Paste HTML here..."; videoPromptInput.setAttribute("aria-label", "Paste HTML code"); genBtn.textContent = "Generate";
       } else {
-        videoPromptInput.classList.remove("html-paste-mode");
-        videoPromptInput.placeholder = "Write your prompt here...";
-        videoPromptInput.setAttribute("aria-label", studioMode === "images" ? "Image generation prompt" : "Video generation prompt");
-        genBtn.textContent = studioMode === "images" ? "Generate Image" : "Generate Video";
+        videoPromptInput.classList.remove("html-paste-mode"); videoPromptInput.placeholder = "Write your prompt here..."; videoPromptInput.setAttribute("aria-label", studioMode === "images" ? "Image generation prompt" : "Video generation prompt"); genBtn.textContent = studioMode === "images" ? "Generate Image" : "Generate Video";
       }
     }
 
     function setStudioMode(mode) {
       if (isGeneratingVideo) return;
       studioMode = (mode === "images" || mode === "audio") ? mode : "video";
-      mediaWorkflowStage = "prompt";
-      videoPromptInput.value = "";
+      mediaWorkflowStage = "prompt"; videoPromptInput.value = "";
       const isVideo = studioMode === "video", isImages = studioMode === "images", isAudio = studioMode === "audio";
-
-      document.getElementById("modeVideoBtn").classList.toggle("active", isVideo);
-      document.getElementById("modeVideoBtn").setAttribute("aria-selected", String(isVideo));
-      document.getElementById("modeImagesBtn").classList.toggle("active", isImages);
-      document.getElementById("modeImagesBtn").setAttribute("aria-selected", String(isImages));
-      document.getElementById("modeAudioBtn").classList.toggle("active", isAudio);
-      document.getElementById("modeAudioBtn").setAttribute("aria-selected", String(isAudio));
-
+      document.getElementById("modeVideoBtn").classList.toggle("active", isVideo); document.getElementById("modeVideoBtn").setAttribute("aria-selected", String(isVideo));
+      document.getElementById("modeImagesBtn").classList.toggle("active", isImages); document.getElementById("modeImagesBtn").setAttribute("aria-selected", String(isImages));
+      document.getElementById("modeAudioBtn").classList.toggle("active", isAudio); document.getElementById("modeAudioBtn").setAttribute("aria-selected", String(isAudio));
       if (isImages) {
-        document.getElementById("studioHeading").textContent = "Image Generation Model Kin v5";
-        document.getElementById("studioSub").textContent = "Choose an aspect ratio and write your image prompt below.";
-        document.getElementById("videoControlsPanel").style.display = "block";
-        document.getElementById("videoQualitySection").style.display = "none";
-        document.getElementById("audioControlsPanel").style.display = "none";
+        document.getElementById("studioHeading").textContent = "Image Generation Model Kin v5"; document.getElementById("studioSub").textContent = "Choose an aspect ratio and write your image prompt below.";
+        document.getElementById("videoControlsPanel").style.display = "block"; document.getElementById("videoQualitySection").style.display = "none"; document.getElementById("audioControlsPanel").style.display = "none";
       } else if (isAudio) {
-        document.getElementById("studioHeading").textContent = "Audio Generation Model Kin v5";
-        document.getElementById("studioSub").textContent = "Write your story or text prompt below to generate AI voice.";
-        document.getElementById("videoControlsPanel").style.display = "none";
-        document.getElementById("audioControlsPanel").style.display = "block";
+        document.getElementById("studioHeading").textContent = "Audio Generation Model Kin v5"; document.getElementById("studioSub").textContent = "Write your story or text prompt below to generate AI voice.";
+        document.getElementById("videoControlsPanel").style.display = "none"; document.getElementById("audioControlsPanel").style.display = "block";
       } else {
-        document.getElementById("studioHeading").textContent = "Video Generation Model Kin v5";
-        document.getElementById("studioSub").textContent = "Describe the cartoon video you want to create below.";
-        document.getElementById("videoControlsPanel").style.display = "block";
-        document.getElementById("videoQualitySection").style.display = "block";
-        document.getElementById("audioControlsPanel").style.display = "none";
+        document.getElementById("studioHeading").textContent = "Video Generation Model Kin v5"; document.getElementById("studioSub").textContent = "Describe the cartoon video you want to create below.";
+        document.getElementById("videoControlsPanel").style.display = "block"; document.getElementById("videoQualitySection").style.display = "block"; document.getElementById("audioControlsPanel").style.display = "none";
       }
-
-      clearAudioUnavailableError();
-      setStudioFeedback("", "");
-      document.getElementById("generationProgressBox").classList.remove("active");
-      syncStudioWorkflowUI();
+      clearAudioUnavailableError(); setStudioFeedback("", ""); document.getElementById("generationProgressBox").classList.remove("active"); syncStudioWorkflowUI();
     }
 
-    function selectRatio(ratio, btnEl) {
-      selectedRatio = ratio;
-      document.querySelectorAll(".ratio-btn").forEach((b) => b.classList.remove("active"));
-      btnEl.classList.add("active");
-    }
-
-    function selectQuality(quality, btnEl) {
-      selectedQuality = quality;
-      document.querySelectorAll(".quality-btn").forEach((b) => b.classList.remove("active"));
-      btnEl.classList.add("active");
-    }
-
-    function selectAudioGender(gender, btnEl) {
-      selectedAudioGender = gender;
-      document.querySelectorAll("#audioGenderGrid .audio-option-btn").forEach((b) => b.classList.remove("active"));
-      btnEl.classList.add("active");
-    }
+    function selectRatio(ratio, btnEl) { selectedRatio = ratio; document.querySelectorAll(".ratio-btn").forEach((b) => b.classList.remove("active")); btnEl.classList.add("active"); }
+    function selectQuality(quality, btnEl) { selectedQuality = quality; document.querySelectorAll(".quality-btn").forEach((b) => b.classList.remove("active")); btnEl.classList.add("active"); }
+    function selectAudioGender(gender, btnEl) { selectedAudioGender = gender; document.querySelectorAll("#audioGenderGrid .audio-option-btn").forEach((b) => b.classList.remove("active")); btnEl.classList.add("active"); }
 
     function setStudioFeedback(msg, type) {
       const el = document.getElementById("studioFeedback");
@@ -3312,10 +3035,7 @@
       else { el.textContent = ""; el.className = "studio-feedback"; }
     }
 
-    function clearAudioUnavailableError() {
-      const errBox = document.getElementById("audioErrorBox");
-      if (errBox) errBox.classList.remove("visible");
-    }
+    function clearAudioUnavailableError() { const errBox = document.getElementById("audioErrorBox"); if (errBox) errBox.classList.remove("visible"); }
 
     function showAudioUnavailableError() {
       if (generationInterval) { clearInterval(generationInterval); generationInterval = null; }
@@ -3328,13 +3048,8 @@
       document.getElementById("audioErrorBox").classList.add("visible");
     }
 
-    function getAudioClientOrigin() {
-      return AUDIO_ALLOWED_ORIGINS.includes(window.location.origin) ? window.location.origin : "https://kineo.live";
-    }
-
-    function slugifyPrompt(prompt) {
-      return String(prompt || "animation").toLowerCase().replace(/[^a-z0-9\u0900-\u097F]+/g, "-").replace(/^-+|-+$/g, "") || "kineo-scene";
-    }
+    function getAudioClientOrigin() { return AUDIO_ALLOWED_ORIGINS.includes(window.location.origin) ? window.location.origin : AUDIO_ALLOWED_ORIGINS[0]; }
+    function slugifyPrompt(prompt) { return String(prompt || "animation").toLowerCase().replace(/[^a-z0-9\u0900-\u097F]+/g, "-").replace(/^-+|-+$/g, "") || "kineo-scene"; }
 
     function buildProfessionalEnglishSearchPrompt(userPrompt, ratio, quality) {
       const normalized = String(userPrompt || "").replace(/\s+/g, " ").trim();
@@ -3347,16 +3062,11 @@
     }
 
     async function copyTextToClipboard(text) {
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-        try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
-      }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") { try { await navigator.clipboard.writeText(text); return true; } catch (e) {} }
       try {
         const helper = document.createElement("textarea");
-        helper.value = text; helper.setAttribute("readonly", "");
-        helper.style.position = "fixed"; helper.style.left = "-9999px";
-        document.body.appendChild(helper); helper.select();
-        const ok = document.execCommand("copy");
-        document.body.removeChild(helper);
+        helper.value = text; helper.setAttribute("readonly", ""); helper.style.position = "fixed"; helper.style.left = "-9999px";
+        document.body.appendChild(helper); helper.select(); const ok = document.execCommand("copy"); document.body.removeChild(helper);
         return Boolean(ok);
       } catch (e) { return false; }
     }
@@ -3366,14 +3076,10 @@
       setStudioFeedback("", "");
       if (rawPrompt.length < 1) { setStudioFeedback("Please enter a prompt.", "error"); return; }
       lastSavedPromptText = rawPrompt;
-      const commandPrompt = studioMode === "images"
-        ? buildStrictImageHtmlPrompt(rawPrompt, selectedRatio)
-        : buildProfessionalEnglishSearchPrompt(rawPrompt, selectedRatio, selectedQuality);
+      const commandPrompt = studioMode === "images" ? buildStrictImageHtmlPrompt(rawPrompt, selectedRatio) : buildProfessionalEnglishSearchPrompt(rawPrompt, selectedRatio, selectedQuality);
       await copyTextToClipboard(commandPrompt);
       window.open("https://gemini.google.com/app", "_blank", "noopener,noreferrer");
-      mediaWorkflowStage = "paste_html";
-      videoPromptInput.value = "";
-      syncStudioWorkflowUI();
+      mediaWorkflowStage = "paste_html"; videoPromptInput.value = ""; syncStudioWorkflowUI();
     }
 
     async function handlePasteAndDirectDownload() {
@@ -3381,9 +3087,7 @@
       const htmlSource = videoPromptInput.value.trim();
       if (!htmlSource) { setStudioFeedback("Please paste your HTML code here first.", "error"); videoPromptInput.focus(); return; }
       const prefix = studioMode === "images" ? "kineo-image" : "kineo-scene";
-      const finalHtml = ensureFullHtmlDocument(htmlSource, lastSavedPromptText || "Kineo Output");
-      const fileName = `${slugifyPrompt(lastSavedPromptText || prefix)}.html`;
-      triggerDirectFileDownload(new Blob([finalHtml], { type: "text/html;charset=utf-8" }), fileName);
+      triggerDirectFileDownload(new Blob([ensureFullHtmlDocument(htmlSource, lastSavedPromptText || "Kineo Output")], { type: "text/html;charset=utf-8" }), `${slugifyPrompt(lastSavedPromptText || prefix)}.html`);
       mediaWorkflowStage = "prompt"; videoPromptInput.value = ""; syncStudioWorkflowUI(); setStudioFeedback("", "");
     }
 
@@ -3405,8 +3109,7 @@
       const clean = (text || "").trim();
       if (/[\u0900-\u097F]/.test(clean)) return { code: "hi-IN", label: "Hindi" };
       const hinglishMarkers = /\b(hai|hain|ho|hun|hoon|tha|thi|the|kya|kyu|kyun|kaise|kaisa|kaisi|kab|kahan|kaun|main|mai|mera|meri|mere|mujhe|mujhko|tum|tumhara|tumhari|aap|aapka|aapki|hum|humara|woh|ye|yeh|iss|uss|aur|lekin|par|magar|kyunki|isliye|agar|toh|bhi|hi|nahi|nahin|mat|na|haan|ji|accha|achha|theek|thik|bahut|bohot|kam|zyada|jyada|sab|kuch|koi|ek|do|teen|char|paanch|din|raat|subah|shaam|ghar|kaam|baat|log|dost|bhai|behen|maa|papa|pyar|dil|khush|dukhi|suno|dekho|bolo|karo|karna|karta|karti|karte|raha|rahi|rahe|gaya|gayi|gaye|hoga|hogi|honge|chahiye|sakta|sakti|sakte|wala|wali|wale|abhi|baad|pehle|saath|bina|upar|niche|andar|bahar|aam|paani|khana|chai|jungle|sher|gaon)\b/i;
-      if (hinglishMarkers.test(clean)) return { code: "hi-IN", label: "Hinglish" };
-      return { code: "en-IN", label: "English" };
+      return hinglishMarkers.test(clean) ? { code: "hi-IN", label: "Hinglish" } : { code: "en-IN", label: "English" };
     }
 
     function splitTextIntoChunks(text, maxLen) {
@@ -3426,14 +3129,12 @@
     }
 
     async function fetchAudioChunksMerged(chunks, urlBuilder) {
-      const blobs = [];
-      const clientOrigin = getAudioClientOrigin();
+      const blobs = [], clientOrigin = getAudioClientOrigin();
       for (const chunk of chunks) {
         const proxyUrl = AUDIO_PROXY_WORKER_URL + "?url=" + encodeURIComponent(urlBuilder(chunk));
         let chunkBlob = null;
         for (let attempt = 0; attempt <= AUDIO_MAX_RETRIES; attempt++) {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), AUDIO_REQUEST_TIMEOUT_MS);
+          const controller = new AbortController(), timer = setTimeout(() => controller.abort(), AUDIO_REQUEST_TIMEOUT_MS);
           try {
             const res = await fetch(proxyUrl, { headers: { "X-Client-Origin": clientOrigin }, mode: "cors", cache: "no-store", signal: controller.signal });
             clearTimeout(timer);
@@ -3441,8 +3142,7 @@
             const blob = await res.blob();
             if (!blob || blob.size <= 512) continue;
             if (!((blob.type || "").startsWith("audio") || blob.type === "application/octet-stream" || !blob.type)) continue;
-            chunkBlob = blob;
-            break;
+            chunkBlob = blob; break;
           } catch (e) { clearTimeout(timer); }
         }
         if (!chunkBlob) return null;
@@ -3470,339 +3170,109 @@
     function startAudioGeneration() {
       if (isGeneratingVideo) return;
       const promptText = videoPromptInput.value.trim();
-      clearAudioUnavailableError();
-      setStudioFeedback("", "");
+      clearAudioUnavailableError(); setStudioFeedback("", "");
       if (promptText.length < 1) { setStudioFeedback("Please enter text or a story to generate AI voice.", "error"); return; }
       isGeneratingVideo = true;
-      const runId = ++generationRunId;
-      const detectedLang = detectScriptLanguage(promptText);
-      const genBtn = document.getElementById("generateVideoBtn");
-      const progressBox = document.getElementById("generationProgressBox");
-      const progressFill = document.getElementById("progressFillBar");
-      const progressPctText = document.getElementById("progressPercentText");
-      const progressStatusLabel = document.getElementById("progressStatusLabel");
-      const progressSubNote = document.getElementById("progressSubNote");
-
+      const runId = ++generationRunId, detectedLang = detectScriptLanguage(promptText);
+      const genBtn = document.getElementById("generateVideoBtn"), progressBox = document.getElementById("generationProgressBox");
+      const progressFill = document.getElementById("progressFillBar"), progressPctText = document.getElementById("progressPercentText");
+      const progressStatusLabel = document.getElementById("progressStatusLabel"), progressSubNote = document.getElementById("progressSubNote");
       genBtn.disabled = true; genBtn.textContent = "Generating..."; progressBox.classList.add("active");
       let percent = 0, isBackendReady = false, resolvedAudioBlob = null, audioFailed = false;
 
       fetchRealSpeechAudioBlob(promptText, selectedAudioGender, detectedLang)
-        .then((blob) => { if (runId !== generationRunId) return; resolvedAudioBlob = blob; isBackendReady = true; })
-        .catch(() => { if (runId !== generationRunId) return; audioFailed = true; isBackendReady = true; });
+        .then((blob) => { if (runId === generationRunId) { resolvedAudioBlob = blob; isBackendReady = true; } })
+        .catch(() => { if (runId === generationRunId) { audioFailed = true; isBackendReady = true; } });
 
       generationInterval = setInterval(() => {
         if (runId !== generationRunId) { clearInterval(generationInterval); generationInterval = null; return; }
-        if (!isBackendReady) { if (percent < 90) percent += percent < 40 ? 2 : 1; }
-        else { percent = Math.min(100, percent + 10); }
-        progressFill.style.width = `${percent}%`;
-        progressPctText.textContent = `${percent}%`;
+        percent = !isBackendReady ? Math.min(90, percent + (percent < 40 ? 2 : 1)) : Math.min(100, percent + 10);
+        progressFill.style.width = `${percent}%`; progressPctText.textContent = `${percent}%`;
         const stage = getLiveAudioStage(percent, selectedAudioGender, detectedLang.label);
-        progressStatusLabel.textContent = stage.title;
-        progressSubNote.textContent = stage.note;
+        progressStatusLabel.textContent = stage.title; progressSubNote.textContent = stage.note;
         if (percent >= 100 && isBackendReady) {
           clearInterval(generationInterval); generationInterval = null;
           isGeneratingVideo = false; genBtn.disabled = false; genBtn.textContent = "Generate Audio";
           if (resolvedAudioBlob && !audioFailed) {
             const audioFile = `kineo-voice-${selectedAudioGender.toLowerCase()}.mp3`;
-            progressStatusLabel.textContent = `100% Complete (${selectedAudioGender})`;
-            progressSubNote.textContent = `Downloading ${audioFile}`;
-            triggerDirectFileDownload(resolvedAudioBlob, audioFile);
-            clearAudioUnavailableError();
-            setStudioFeedback("", "");
-          } else { showAudioUnavailableError(); }
+            progressStatusLabel.textContent = `100% Complete (${selectedAudioGender})`; progressSubNote.textContent = `Downloading ${audioFile}`;
+            triggerDirectFileDownload(resolvedAudioBlob, audioFile); clearAudioUnavailableError(); setStudioFeedback("", "");
+          } else showAudioUnavailableError();
         }
       }, 110);
     }
 
-    // ==================== HELP CHAT (32 TOPICS + GREET/BYE + TELEGRAM FALLBACK) ====================
-    const helpInputEl = document.getElementById("helpMessageInput");
-    const helpSendBtn = document.getElementById("helpSendBtn");
+    const helpInputEl = document.getElementById("helpMessageInput"), helpSendBtn = document.getElementById("helpSendBtn");
     helpInputEl.addEventListener("input", () => helpSendBtn.classList.toggle("ready", helpInputEl.value.trim().length > 0));
 
     const HELP_TOPICS = [
-      {
-        id: "video_download",
-        keywords: ["video download", "download video", "save video", "video save", "export video", "mp4", "html download", "download nahi", "video nahi"],
-        en: "Video output is delivered as a ready-to-open HTML animation file from the Create tab (paste the generated code and tap Generate to download). 🎬 If it didn't save, check your browser download permissions or try Chrome.",
-        hi: "Video output Create tab se HTML file ke roop mein download hota hai (code paste karke Generate dabayein). 🎬 Agar download nahi ho raha toh browser permissions check karein ya Chrome try karein."
-      },
-      {
-        id: "image_download",
-        keywords: ["image download", "download image", "save image", "photo download", "picture download", "img download", "image nahi", "photo nahi"],
-        en: "Generated image scenes also download as a self-contained HTML file so you can view or capture them cleanly. 🖼️ Try refreshing the page once if the download didn't trigger.",
-        hi: "Image output bhi HTML file ke roop mein download hota hai taaki quality crisp rahe. 🖼️ Agar save nahi hua toh page refresh karke dobara try karein."
-      },
-      {
-        id: "video_quality",
-        keywords: ["video quality", "bad video", "blurry", "not good", "quality low", "8k", "4k", "1080p", "accha nahi", "video kharab", "blur"],
-        en: "For cleaner results, use a clear scene prompt with character action, lighting, and camera angle, and pick 1080p/4K/8K in Video mode. ✨",
-        hi: "Behtar output ke liye prompt mein scene, lighting aur action clear likhein, aur Video mode mein 1080p/4K/8K select karein. ✨"
-      },
-      {
-        id: "audio_download",
-        keywords: ["audio download", "voice download", "mp3", "sound nahi", "voice nahi", "audio nahi", "tts"],
-        en: "In Create > Audio, enter your script, choose Male or Female voice, and wait for the MP3 download to finish. 🎙️ Short, well-punctuated lines sound most natural.",
-        hi: "Create > Audio mein script likhein, Male ya Female voice chunein, aur MP3 download poora hone dein. 🎙️ Saaf punctuation se voice aur natural aati hai."
-      },
-      {
-        id: "audio_unavailable",
-        keywords: ["audio error", "voice error", "service temporarily unavailable", "audio failed", "voice failed", "proxy"],
-        en: "Voice synthesis can occasionally hit a temporary server hiccup. 🎧 Wait a minute and try again, or shorten a very long script.",
-        hi: "Voice generation mein kabhi-kabhi temporary server issue aa sakta hai. 🎧 Thodi der baad try karein ya bahut lambi script ko chhota karke bhejein."
-      },
-      {
-        id: "paste_workflow",
-        keywords: ["paste html", "how to generate", "workflow", "gemini", "code paste", "step by step", "kaise banate"],
-        en: "Enter your prompt in Create, tap Generate (which copies the formatted prompt), paste the returned HTML back into the box, and tap Generate to download. 📋",
-        hi: "Create mein prompt daalein, Generate dabayein (prompt copy ho jayega), wapas aakar HTML paste karein aur Generate se file download kar lein. 📋"
-      },
-      {
-        id: "aspect_ratio",
-        keywords: ["aspect ratio", "16:9", "9:16", "reels", "shorts", "portrait", "landscape", "ratio"],
-        en: "Pick 16:9 for YouTube, 9:16 for Reels/Shorts, 1:1 for square posts, or 4:5 for portrait feeds right below the prompt box. 📐",
-        hi: "YouTube ke liye 16:9, Reels/Shorts ke liye 9:16, square ke liye 1:1, aur portrait ke liye 4:5 prompt box ke neeche select kar sakte hain. 📐"
-      },
-      {
-        id: "plans_pricing",
-        keywords: ["plan", "price", "pricing", "cost", "rate", "monthly", "yearly", "lifetime", "kitne ka", "fees"],
-        en: "We offer Monthly (₹100), Yearly (₹1,000), and Lifetime (₹1,500) plans in the Subscription tab. 💎",
-        hi: "Subscription tab mein Monthly (₹100), Yearly (₹1,000) aur Lifetime (₹1,500) plans available hain. 💎"
-      },
-      {
-        id: "how_to_buy",
-        keywords: ["buy", "purchase", "subscribe", "checkout", "qr", "kaise kharide", "lena hai", "upgrade"],
-        en: "Open Subscription, choose your plan, scan the QR code in UPI, and tap Confirm Payment to message our team for activation. 🚀",
-        hi: "Subscription tab mein plan chunein, UPI se QR scan karein, aur Confirm Payment dabaakar activation ke liye team se connect karein. 🚀"
-      },
-      {
-        id: "payment_methods",
-        keywords: ["upi", "gpay", "phonepe", "paytm", "card", "net banking", "payment method", "pay kaise"],
-        en: "Any UPI app (GPay, PhonePe, Paytm, BHIM) works with the checkout QR code. 💳",
-        hi: "Checkout QR code par koi bhi UPI app (GPay, PhonePe, Paytm, BHIM) kaam karti hai. 💳"
-      },
-      {
-        id: "payment_failed",
-        keywords: ["payment failed", "money deducted", "amount cut", "transaction failed", "paise kat", "kat gaye", "pending payment"],
-        en: "If money was deducted and not reflected, please share your payment screenshot with our Kineo team on Telegram @thekineo. 🙏",
-        hi: "Agar paise kat gaye hain aur plan update nahi hua, toh payment screenshot ke saath Telegram @thekineo par message karein. 🙏"
-      },
-      {
-        id: "activation_key",
-        keywords: ["activation key", "key", "unlock", "activate", "code nahi chala", "invalid key"],
-        en: "Tap 'Have an Activation Key?' at the bottom of the Subscription tab and paste your key to unlock access. 🔑",
-        hi: "Subscription tab ke neeche 'Have an Activation Key?' par tap karke apni key daalein. 🔑"
-      },
-      {
-        id: "sub_not_active",
-        keywords: ["not active", "still free", "locked", "plan nahi mila", "active nahi", "pro nahi"],
-        en: "Try refreshing once or logging out and back in. 🔄 If it's still locked, message @thekineo with your account email.",
-        hi: "Ek baar refresh ya logout-login karke dekhein. 🔄 Phir bhi active na ho toh email ke saath @thekineo par contact karein."
-      },
-      {
-        id: "refund_policy",
-        keywords: ["refund", "money back", "return", "paise wapas", "wapas chahiye", "7 day"],
-        en: "Refund requests (for accidental unused purchases within 7 days) can be sent to support@kineo.live or discussed with our team on @thekineo. 📩",
-        hi: "7-day refund policy ke tahat request ke liye support@kineo.live par mail karein ya @thekineo par team se baat karein. 📩"
-      },
-      {
-        id: "cancel_plan",
-        keywords: ["cancel", "unsubscribe", "stop plan", "auto renew", "band karna"],
-        en: "Plans don't auto-debit cards directly; if you need billing help or cancellation notes, reach out on @thekineo. ℹ️",
-        hi: "Direct card auto-debit nahi hota; billing ya plan se judi kisi bhi baat ke liye @thekineo par sampark karein. ℹ️"
-      },
-      {
-        id: "invoice_receipt",
-        keywords: ["invoice", "receipt", "bill", "gst", "proof"],
-        en: "Keep your UPI transaction receipt/UTR handy; for billing confirmation, message our team on @thekineo. 🧾",
-        hi: "Apni UPI receipt/UTR sambhal kar rakhein aur confirmation ke liye @thekineo par message karein. 🧾"
-      },
-      {
-        id: "login_issue",
-        keywords: ["login", "sign in", "log in", "cannot login", "login nahi", "account open"],
-        en: "Double-check your email spelling and password, or switch between Sign up and Log in on the welcome screen. 🔐",
-        hi: "Email aur password check karein, aur welcome screen par Sign up / Log in tab sahi chunein. 🔐"
-      },
-      {
-        id: "forgot_password",
-        keywords: ["forgot password", "reset password", "password bhul", "change password"],
-        en: "Tap 'Forgot password?' on the Log in screen to receive a reset link in your inbox or spam folder. 🔑",
-        hi: "Log in screen par 'Forgot password?' dabayein; reset link inbox ya spam folder mein aa jayega. 🔑"
-      },
-      {
-        id: "verification_captcha",
-        keywords: ["captcha", "turnstile", "verification", "human check", "bot check"],
-        en: "If verification doesn't appear, disable aggressive ad-blockers for this page and reload once. 🛡️",
-        hi: "Verification na dikhe toh ad-blocker pause karke page reload karein. 🛡️"
-      },
-      {
-        id: "profile_edit",
-        keywords: ["profile", "edit profile", "bio", "gender", "avatar"],
-        en: "Open the Profile tab and tap Edit Profile to update your gender or bio anytime. ✏️",
-        hi: "Profile tab mein jaakar Edit Profile se gender ya bio update kar sakte hain. ✏️"
-      },
-      {
-        id: "delete_account",
-        keywords: ["delete account", "remove account", "close account", "account delete"],
-        en: "To request account removal, contact support@kineo.live or @thekineo from your registered email. ⚠️",
-        hi: "Account delete request ke liye registered email se support@kineo.live ya @thekineo par sampark karein. ⚠️"
-      },
-      {
-        id: "bug_error",
-        keywords: ["bug", "error", "crash", "hang", "glitch", "slow", "kaam nahi", "stuck"],
-        en: "Sorry about that — try a hard refresh or reopening the tab. 🛠️ If it repeats, share a screenshot on @thekineo.",
-        hi: "Is dikkat ke liye khed hai — page refresh ya tab reopen karke dekhein. 🛠️ Repeat ho toh screenshot @thekineo par bhejein."
-      },
-      {
-        id: "commercial_rights",
-        keywords: ["commercial", "monetize", "youtube monetization", "copyright", "client work", "rights"],
-        en: "Yes, you keep full commercial usage rights for content you generate on Kineo, as long as your prompts respect third-party rights. ✅",
-        hi: "Haan, aapke banayenge content par commercial use rights rehte hain, bas prompts mein third-party copyright ka dhyan rakhein. ✅"
-      },
-      {
-        id: "watermark",
-        keywords: ["watermark", "logo watermark", "branding", "no watermark"],
-        en: "Kineo exports are built to stay clean without heavy watermarks. ✨",
-        hi: "Kineo exports bina heavy watermark ke clean rakhe jaate hain. ✨"
-      },
-      {
-        id: "video_length",
-        keywords: ["long video", "1 hour", "duration", "length", "episode", "kitna lamba"],
-        en: "You can plan long-form or multi-scene cartoon episodes up to 1 Hour+ using structured scene prompts. 🎞️",
-        hi: "Scene-by-scene prompts ke saath aap 1 Hour+ tak ke cartoon episodes plan kar sakte hain. 🎞️"
-      },
-      {
-        id: "privacy_safety",
-        keywords: ["privacy", "safe", "secure", "data", "trust", "fake", "scam", "legit"],
-        en: "We only store essential account and preference data needed to run your Kineo session. 🔒",
-        hi: "Hum sirf account aur zaroori session/preference data hi use karte hain. 🔒"
-      },
-      {
-        id: "languages_supported",
-        keywords: ["hindi", "hinglish", "language", "bhasha", "english", "multi language"],
-        en: "You can write prompts in English, Hindi, or Hinglish across Kineo. 🌐",
-        hi: "Aap Kineo mein English, Hindi aur Hinglish teeno mein kaam kar sakte hain. 🌐"
-      },
-      {
-        id: "feedback_suggestion",
-        keywords: ["feedback", "suggestion", "feature request", "improve", "idea"],
-        en: "We'd love to hear your ideas — drop your suggestions anytime on @thekineo. 💡",
-        hi: "Aapke suggestions ka swagat hai — ideas @thekineo par zaroor share karein. 💡"
-      },
-      {
-        id: "thanks_closing",
-        keywords: ["thank", "thanks", "thx", "shukriya", "dhanyavad", "helpful", "solved", "great", "awesome"],
-        en: "You're very welcome! 😊 Let me know if anything else comes up.",
-        hi: "Bilkul, anytime! 😊 Kuch aur puchna ho toh zaroor batayein."
-      },
-      {
-        id: "goodbye",
-        keywords: ["bye", "goodbye", "good bye", "see you", "tata", "alvida", "gn", "good night"],
-        en: "Bye! 👋 Take care and have a great time creating with Kineo.",
-        hi: "Bye! 👋 Dhyan rakhiyega, phir milte hain."
-      },
-      {
-        id: "greeting",
-        keywords: ["hi", "hello", "hey", "hlo", "namaste", "gm", "good morning", "good afternoon", "good evening", "yo", "sup"],
-        en: "Hello! 👋 How can I help you with Kineo today?",
-        hi: "Hello! 👋 Bataiye, Kineo mein aaj kya help chahiye?"
-      },
-      {
-        id: "human_support",
-        keywords: ["human", "agent", "telegram", "support team", "live chat", "contact", "talk to someone"],
-        en: `You can reach our Kineo support team directly on Telegram at ${TELEGRAM_HANDLE}. 💬`,
-        hi: `Aap hamari Kineo team se seedha Telegram ${TELEGRAM_HANDLE} par baat kar sakte hain. 💬`
-      }
+      { id: "video_download", keywords: ["video download", "download video", "save video", "video save", "export video", "mp4", "html download", "download nahi", "video nahi"], en: "Video output is delivered as a ready-to-open HTML animation file from the Create tab (paste the generated code and tap Generate to download). 🎬 If it didn't save, check your browser download permissions or try Chrome.", hi: "Video output Create tab se HTML file ke roop mein download hota hai (code paste karke Generate dabayein). 🎬 Agar download nahi ho raha toh browser permissions check karein ya Chrome try karein." },
+      { id: "image_download", keywords: ["image download", "download image", "save image", "photo download", "picture download", "img download", "image nahi", "photo nahi"], en: "Generated image scenes also download as a self-contained HTML file so you can view or capture them cleanly. 🖼️ Try refreshing the page once if the download didn't trigger.", hi: "Image output bhi HTML file ke roop mein download hota hai taaki quality crisp rahe. 🖼️ Agar save nahi hua toh page refresh karke dobara try karein." },
+      { id: "video_quality", keywords: ["video quality", "bad video", "blurry", "not good", "quality low", "8k", "4k", "1080p", "accha nahi", "video kharab", "blur"], en: "For cleaner results, use a clear scene prompt with character action, lighting, and camera angle, and pick 1080p/4K/8K in Video mode. ✨", hi: "Behtar output ke liye prompt mein scene, lighting aur action clear likhein, aur Video mode mein 1080p/4K/8K select karein. ✨" },
+      { id: "audio_download", keywords: ["audio download", "voice download", "mp3", "sound nahi", "voice nahi", "audio nahi", "tts"], en: "In Create > Audio, enter your script, choose Male or Female voice, and wait for the MP3 download to finish. 🎙️ Short, well-punctuated lines sound most natural.", hi: "Create > Audio mein script likhein, Male ya Female voice chunein, aur MP3 download poora hone dein. 🎙️ Saaf punctuation se voice aur natural aati hai." },
+      { id: "audio_unavailable", keywords: ["audio error", "voice error", "service temporarily unavailable", "audio failed", "voice failed", "proxy"], en: "Voice synthesis can occasionally hit a temporary server hiccup. 🎧 Wait a minute and try again, or shorten a very long script.", hi: "Voice generation mein kabhi-kabhi temporary server issue aa sakta hai. 🎧 Thodi der baad try karein ya bahut lambi script ko chhota karke bhejein." },
+      { id: "paste_workflow", keywords: ["paste html", "how to generate", "workflow", "gemini", "code paste", "step by step", "kaise banate"], en: "Enter your prompt in Create, tap Generate (which copies the formatted prompt), paste the returned HTML back into the box, and tap Generate to download. 📋", hi: "Create mein prompt daalein, Generate dabayein (prompt copy ho jayega), wapas aakar HTML paste karein aur Generate se file download kar lein. 📋" },
+      { id: "aspect_ratio", keywords: ["aspect ratio", "16:9", "9:16", "reels", "shorts", "portrait", "landscape", "ratio"], en: "Pick 16:9 for YouTube, 9:16 for Reels/Shorts, 1:1 for square posts, or 4:5 for portrait feeds right below the prompt box. 📐", hi: "YouTube ke liye 16:9, Reels/Shorts ke liye 9:16, square ke liye 1:1, aur portrait ke liye 4:5 prompt box ke neeche select kar sakte hain. 📐" },
+      { id: "plans_pricing", keywords: ["plan", "price", "pricing", "cost", "rate", "monthly", "yearly", "lifetime", "kitne ka", "fees"], en: "We offer Monthly (₹100), Yearly (₹1,000), and Lifetime (₹1,500) plans in the Subscription tab. 💎", hi: "Subscription tab mein Monthly (₹100), Yearly (₹1,000) aur Lifetime (₹1,500) plans available hain. 💎" },
+      { id: "how_to_buy", keywords: ["buy", "purchase", "subscribe", "checkout", "qr", "kaise kharide", "lena hai", "upgrade"], en: "Open Subscription, choose your plan, scan the QR code in UPI, and tap Confirm Payment to message our team for activation. 🚀", hi: "Subscription tab mein plan chunein, UPI se QR scan karein, aur Confirm Payment dabaakar activation ke liye team se connect karein. 🚀" },
+      { id: "payment_methods", keywords: ["upi", "gpay", "phonepe", "paytm", "card", "net banking", "payment method", "pay kaise"], en: "Any UPI app (GPay, PhonePe, Paytm, BHIM) works with the checkout QR code. 💳", hi: "Checkout QR code par koi bhi UPI app (GPay, PhonePe, Paytm, BHIM) kaam karti hai. 💳" },
+      { id: "payment_failed", keywords: ["payment failed", "money deducted", "amount cut", "transaction failed", "paise kat", "kat gaye", "pending payment"], en: "If money was deducted and not reflected, please share your payment screenshot with our Kineo team on Telegram @thekineo. 🙏", hi: "Agar paise kat gaye hain aur plan update nahi hua, toh payment screenshot ke saath Telegram @thekineo par message karein. 🙏" },
+      { id: "activation_key", keywords: ["activation key", "key", "unlock", "activate", "code nahi chala", "invalid key"], en: "Tap 'Have an Activation Key?' at the bottom of the Subscription tab and paste your key to unlock access. 🔑", hi: "Subscription tab ke neeche 'Have an Activation Key?' par tap karke apni key daalein. 🔑" },
+      { id: "sub_not_active", keywords: ["not active", "still free", "locked", "plan nahi mila", "active nahi", "pro nahi"], en: "Try refreshing once or logging out and back in. 🔄 If it's still locked, message @thekineo with your account email.", hi: "Ek baar refresh ya logout-login karke dekhein. 🔄 Phir bhi active na ho toh email ke saath @thekineo par contact karein." },
+      { id: "refund_policy", keywords: ["refund", "money back", "return", "paise wapas", "wapas chahiye", "7 day"], en: "Refund requests (for accidental unused purchases within 7 days) can be sent to support@kineo.live or discussed with our team on @thekineo. 📩", hi: "7-day refund policy ke tahat request ke liye support@kineo.live par mail karein ya @thekineo par team se baat karein. 📩" },
+      { id: "cancel_plan", keywords: ["cancel", "unsubscribe", "stop plan", "auto renew", "band karna"], en: "Plans don't auto-debit cards directly; if you need billing help or cancellation notes, reach out on @thekineo. ℹ️", hi: "Direct card auto-debit nahi hota; billing ya plan se judi kisi bhi baat ke liye @thekineo par sampark karein. ℹ️" },
+      { id: "invoice_receipt", keywords: ["invoice", "receipt", "bill", "gst", "proof"], en: "Keep your UPI transaction receipt/UTR handy; for billing confirmation, message our team on @thekineo. 🧾", hi: "Apni UPI receipt/UTR sambhal kar rakhein aur confirmation ke liye @thekineo par message karein. 🧾" },
+      { id: "login_issue", keywords: ["login", "sign in", "log in", "cannot login", "login nahi", "account open"], en: "Double-check your email spelling and password, or switch between Sign up and Log in on the welcome screen. 🔐", hi: "Email aur password check karein, aur welcome screen par Sign up / Log in tab sahi chunein. 🔐" },
+      { id: "forgot_password", keywords: ["forgot password", "reset password", "password bhul", "change password"], en: "Tap 'Forgot password?' on the Log in screen to receive a reset link in your inbox or spam folder. 🔑", hi: "Log in screen par 'Forgot password?' dabayein; reset link inbox ya spam folder mein aa jayega. 🔑" },
+      { id: "verification_captcha", keywords: ["captcha", "turnstile", "verification", "human check", "bot check"], en: "If verification doesn't appear, disable aggressive ad-blockers for this page and reload once. 🛡️", hi: "Verification na dikhe toh ad-blocker pause karke page reload karein. 🛡️" },
+      { id: "profile_edit", keywords: ["profile", "edit profile", "bio", "gender", "avatar"], en: "Open the Profile tab and tap Edit Profile to update your gender or bio anytime. ✏️", hi: "Profile tab mein jaakar Edit Profile se gender ya bio update kar sakte hain. ✏️" },
+      { id: "delete_account", keywords: ["delete account", "remove account", "close account", "account delete"], en: "To request account removal, contact support@kineo.live or @thekineo from your registered email. ⚠️", hi: "Account delete request ke liye registered email se support@kineo.live ya @thekineo par sampark karein. ⚠️" },
+      { id: "bug_error", keywords: ["bug", "error", "crash", "hang", "glitch", "slow", "kaam nahi", "stuck"], en: "Sorry about that — try a hard refresh or reopening the tab. 🛠️ If it repeats, share a screenshot on @thekineo.", hi: "Is dikkat ke liye khed hai — page refresh ya tab reopen karke dekhein. 🛠️ Repeat ho toh screenshot @thekineo par bhejein." },
+      { id: "commercial_rights", keywords: ["commercial", "monetize", "youtube monetization", "copyright", "client work", "rights"], en: "Yes, you keep full commercial usage rights for content you generate on Kineo, as long as your prompts respect third-party rights. ✅", hi: "Haan, aapke banayenge content par commercial use rights rehte hain, bas prompts mein third-party copyright ka dhyan rakhein. ✅" },
+      { id: "watermark", keywords: ["watermark", "logo watermark", "branding", "no watermark"], en: "Kineo exports are built to stay clean without heavy watermarks. ✨", hi: "Kineo exports bina heavy watermark ke clean rakhe jaate hain. ✨" },
+      { id: "video_length", keywords: ["long video", "1 hour", "duration", "length", "episode", "kitna lamba"], en: "You can plan long-form or multi-scene cartoon episodes up to 1 Hour+ using structured scene prompts. 🎞️", hi: "Scene-by-scene prompts ke saath aap 1 Hour+ tak ke cartoon episodes plan kar sakte hain. 🎞️" },
+      { id: "privacy_safety", keywords: ["privacy", "safe", "secure", "data", "trust", "fake", "scam", "legit"], en: "We only store essential account and preference data needed to run your Kineo session. 🔒", hi: "Hum sirf account aur zaroori session/preference data hi use karte hain. 🔒" },
+      { id: "languages_supported", keywords: ["hindi", "hinglish", "language", "bhasha", "english", "multi language"], en: "You can write prompts in English, Hindi, or Hinglish across Kineo. 🌐", hi: "Aap Kineo mein English, Hindi aur Hinglish teeno mein kaam kar sakte hain. 🌐" },
+      { id: "feedback_suggestion", keywords: ["feedback", "suggestion", "feature request", "improve", "idea"], en: "We'd love to hear your ideas — drop your suggestions anytime on @thekineo. 💡", hi: "Aapke suggestions ka swagat hai — ideas @thekineo par zaroor share karein. 💡" },
+      { id: "thanks_closing", keywords: ["thank", "thanks", "thx", "shukriya", "dhanyavad", "helpful", "solved", "great", "awesome"], en: "You're very welcome! 😊 Let me know if anything else comes up.", hi: "Bilkul, anytime! 😊 Kuch aur puchna ho toh zaroor batayein." },
+      { id: "goodbye", keywords: ["bye", "goodbye", "good bye", "see you", "tata", "alvida", "gn", "good night"], en: "Bye! 👋 Take care and have a great time creating with Kineo.", hi: "Bye! 👋 Dhyan rakhiyega, phir milte hain." },
+      { id: "greeting", keywords: ["hi", "hello", "hey", "hlo", "namaste", "gm", "good morning", "good afternoon", "good evening", "yo", "sup"], en: "Hello! 👋 How can I help you with Kineo today?", hi: "Hello! 👋 Bataiye, Kineo mein aaj kya help chahiye?" },
+      { id: "human_support", keywords: ["human", "agent", "telegram", "support team", "live chat", "contact", "talk to someone"], en: `You can reach our Kineo support team directly on Telegram at ${TELEGRAM_HANDLE}. 💬`, hi: `Aap hamari Kineo team se seedha Telegram ${TELEGRAM_HANDLE} par baat kar sakte hain. 💬` }
     ];
 
     function getHelpSessionState() {
-      const key = userScopedKey("help_session_state");
-      try {
-        const parsed = JSON.parse(safeStorageGet(key) || "null");
-        if (parsed && typeof parsed === "object") return parsed;
-      } catch (e) {}
+      try { const parsed = JSON.parse(safeStorageGet(userScopedKey("help_session_state")) || "null"); if (parsed && typeof parsed === "object") return parsed; } catch (e) {}
       return { greetedRecently: false, offTopicAfterGreet: 0 };
     }
 
-    function saveHelpSessionState(state, targetUid = currentUser && currentUser.uid) {
-      if (!targetUid) return;
-      safeStorageSet(`kineo_v1_${targetUid}_help_session_state`, JSON.stringify(state));
-    }
-
-    function isHinglishInput(text) {
-      const clean = String(text || "").trim();
-      if (/[\u0900-\u097F]/.test(clean)) return true;
-      return /\b(hai|hain|ho|kya|kyu|kyun|kaise|kaisa|kaisi|nahi|nahin|nhi|karo|karna|karte|mera|meri|mere|mujhe|aap|tum|bhai|yaar|paise|wapas|batao|bataiye|chal|chalta|khul|band|kya|abhi|baad|shukriya|dhanyavad|namaste|theek|thik|accha|achha|bhejo|dikhao|suno|dekho|kuch)\b/i.test(clean);
-    }
-
-    function tokenizeMessage(text) {
-      return String(text || "")
-        .toLowerCase()
-        .replace(/[^\p{L}\p{N}\s]+/gu, " ")
-        .split(/\s+/)
-        .filter(Boolean);
-    }
+    function saveHelpSessionState(state, targetUid = currentUser && currentUser.uid) { if (targetUid) safeStorageSet(`kineo_v1_${targetUid}_help_session_state`, JSON.stringify(state)); }
+    function isHinglishInput(text) { const clean = String(text || "").trim(); return /[\u0900-\u097F]/.test(clean) || /\b(hai|hain|ho|kya|kyu|kyun|kaise|kaisa|kaisi|nahi|nahin|nhi|karo|karna|karte|mera|meri|mere|mujhe|aap|tum|bhai|yaar|paise|wapas|batao|bataiye|chal|chalta|khul|band|abhi|baad|shukriya|dhanyavad|namaste|theek|thik|accha|achha|bhejo|dikhao|suno|dekho|kuch)\b/i.test(clean); }
+    function tokenizeMessage(text) { return String(text || "").toLowerCase().replace(/[^\p{L}\p{N}\s]+/gu, " ").split(/\s+/).filter(Boolean); }
 
     function scoreTopicMatch(rawLower, tokens, topic) {
       let score = 0;
       for (const kw of topic.keywords) {
         const kwLower = kw.toLowerCase();
-        if (kwLower.includes(" ")) {
-          if (rawLower.includes(kwLower)) score += 6;
-        } else {
-          const kwTokens = kwLower.split(/\s+/);
-          const exactHit = kwTokens.every((kt) => tokens.includes(kt));
-          if (exactHit) score += (tokens.length === 1 && topic.id === "greeting") ? 2 : 3;
-        }
+        if (kwLower.includes(" ")) { if (rawLower.includes(kwLower)) score += 6; }
+        else { const kwTokens = kwLower.split(/\s+/); if (kwTokens.every((kt) => tokens.includes(kt))) score += (tokens.length === 1 && topic.id === "greeting") ? 2 : 3; }
       }
       return score;
     }
 
     function buildTelegramFallbackMessage(isHinglish) {
-      if (isHinglish) {
-        return `We're connecting you with the Kineo Support Center! 🙏 Please message our team on Telegram (${TELEGRAM_HANDLE}) — humari team aapki jaldi help karegi.`;
-      }
-      return `We're connecting you with the Kineo Support Center! 🙏 Please reach out to our team on Telegram (${TELEGRAM_HANDLE}) so they can assist you directly.`;
+      return isHinglish
+        ? `We're connecting you with the Kineo Support Center! 🙏 Please message our team on Telegram (${TELEGRAM_HANDLE}) — humari team aapki jaldi help karegi.`
+        : `We're connecting you with the Kineo Support Center! 🙏 Please reach out to our team on Telegram (${TELEGRAM_HANDLE}) so they can assist you directly.`;
     }
 
     function generateHelpAutoReply(userText, targetUid) {
-      const clean = String(userText || "").trim();
-      const lower = clean.toLowerCase();
-      const tokens = tokenizeMessage(lower);
-      const hinglish = isHinglishInput(clean);
-      const state = getHelpSessionState();
-
-      let bestTopic = null;
-      let bestScore = 0;
-      for (const topic of HELP_TOPICS) {
-        const score = scoreTopicMatch(lower, tokens, topic);
-        if (score > bestScore) {
-          bestScore = score;
-          bestTopic = topic;
-        }
-      }
-
-      if (bestTopic && bestTopic.id === "goodbye") {
-        saveHelpSessionState({ greetedRecently: false, offTopicAfterGreet: 0 }, targetUid);
-        return hinglish ? bestTopic.hi : bestTopic.en;
-      }
-
-      if (bestTopic && bestTopic.id === "greeting") {
-        saveHelpSessionState({ greetedRecently: true, offTopicAfterGreet: 0 }, targetUid);
-        return hinglish ? bestTopic.hi : bestTopic.en;
-      }
-
-      if (bestTopic && bestScore >= 2) {
-        saveHelpSessionState({ greetedRecently: false, offTopicAfterGreet: 0 }, targetUid);
-        return hinglish ? bestTopic.hi : bestTopic.en;
-      }
-
-      if (state.greetedRecently) {
-        const nextCount = (state.offTopicAfterGreet || 0) + 1;
-        saveHelpSessionState({ greetedRecently: true, offTopicAfterGreet: nextCount }, targetUid);
-        return buildTelegramFallbackMessage(hinglish);
-      }
-
-      saveHelpSessionState({ greetedRecently: false, offTopicAfterGreet: 0 }, targetUid);
+      const clean = String(userText || "").trim(), lower = clean.toLowerCase(), tokens = tokenizeMessage(lower), hinglish = isHinglishInput(clean), state = getHelpSessionState();
+      let bestTopic = null, bestScore = 0;
+      for (const topic of HELP_TOPICS) { const score = scoreTopicMatch(lower, tokens, topic); if (score > bestScore) { bestScore = score; bestTopic = topic; } }
+      if (bestTopic && bestTopic.id === "goodbye") { saveHelpSessionState({ greetedRecently: false, offTopicAfterGreet: 0 }, targetUid); return hinglish ? bestTopic.hi : bestTopic.en; }
+      if (bestTopic && bestTopic.id === "greeting") { saveHelpSessionState({ greetedRecently: true, offTopicAfterGreet: 0 }, targetUid); return hinglish ? bestTopic.hi : bestTopic.en; }
+      if (bestTopic && bestScore >= 2) { saveHelpSessionState({ greetedRecently: false, offTopicAfterGreet: 0 }, targetUid); return hinglish ? bestTopic.hi : bestTopic.en; }
+      saveHelpSessionState({ greetedRecently: state.greetedRecently, offTopicAfterGreet: state.greetedRecently ? (state.offTopicAfterGreet || 0) + 1 : 0 }, targetUid);
       return buildTelegramFallbackMessage(hinglish);
     }
 
@@ -3810,10 +3280,7 @@
       const welcomeKey = userScopedKey("help_first_welcome");
       let savedWelcome = null;
       try { savedWelcome = JSON.parse(safeStorageGet(welcomeKey) || "null"); } catch (e) {}
-      if (!savedWelcome || !savedWelcome.text) {
-        savedWelcome = { sender: "ai", text: "How may I assist you today?", time: getFormattedIndianTime() };
-        safeStorageSet(welcomeKey, JSON.stringify(savedWelcome));
-      }
+      if (!savedWelcome || !savedWelcome.text) { savedWelcome = { sender: "ai", text: "How may I assist you today?", time: getFormattedIndianTime() }; safeStorageSet(welcomeKey, JSON.stringify(savedWelcome)); }
       return savedWelcome;
     }
 
@@ -3830,10 +3297,7 @@
       if (!targetUid) return;
       const historyKey = `kineo_v1_${targetUid}_help_user_messages`;
       let createdAt = getNormalizedNowMs();
-      try {
-        const existing = JSON.parse(safeStorageGet(historyKey) || "null");
-        if (existing && existing.createdAt && (getNormalizedNowMs() - existing.createdAt < TWENTY_FOUR_HOURS_MS)) createdAt = existing.createdAt;
-      } catch (e) {}
+      try { const existing = JSON.parse(safeStorageGet(historyKey) || "null"); if (existing && existing.createdAt && (getNormalizedNowMs() - existing.createdAt < TWENTY_FOUR_HOURS_MS)) createdAt = existing.createdAt; } catch (e) {}
       const payload = { createdAt, messages };
       safeStorageSet(historyKey, JSON.stringify(payload));
       db.collection("users").doc(targetUid).set({ chat: payload }, { merge: true }).catch(() => {});
@@ -3848,36 +3312,21 @@
     }
 
     function renderBubbleContent(bubbleEl, text) {
-      const raw = String(text || "");
-      const parts = raw.split(/(@thekineo|https:\/\/t\.me\/thekineo)/gi);
-      for (const part of parts) {
+      for (const part of String(text || "").split(/(@thekineo|https:\/\/t\.me\/thekineo)/gi)) {
         if (!part) continue;
-        if (/^@thekineo$/i.test(part) || /^https:\/\/t\.me\/thekineo$/i.test(part)) {
+        if (/^@thekineo$|^https:\/\/t\.me\/thekineo$/i.test(part)) {
           const link = document.createElement("a");
-          link.href = TELEGRAM_SUPPORT_URL;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.className = "tg-support-link";
-          link.textContent = part;
+          link.href = TELEGRAM_SUPPORT_URL; link.target = "_blank"; link.rel = "noopener noreferrer"; link.className = "tg-support-link"; link.textContent = part;
           bubbleEl.appendChild(link);
-        } else {
-          bubbleEl.appendChild(document.createTextNode(part));
-        }
+        } else bubbleEl.appendChild(document.createTextNode(part));
       }
     }
 
     function appendMessageNode(container, msg) {
-      const row = document.createElement("div");
-      row.className = `chat-bubble-row ${msg.sender === "user" ? "user" : "ai"}`;
-      const bubble = document.createElement("div");
-      bubble.className = "chat-bubble";
-      renderBubbleContent(bubble, msg.text);
-      const stamp = document.createElement("div");
-      stamp.className = "chat-time-stamp";
-      stamp.textContent = msg.time;
-      row.appendChild(bubble);
-      row.appendChild(stamp);
-      container.appendChild(row);
+      const row = document.createElement("div"); row.className = `chat-bubble-row ${msg.sender === "user" ? "user" : "ai"}`;
+      const bubble = document.createElement("div"); bubble.className = "chat-bubble"; renderBubbleContent(bubble, msg.text);
+      const stamp = document.createElement("div"); stamp.className = "chat-time-stamp"; stamp.textContent = msg.time;
+      row.appendChild(bubble); row.appendChild(stamp); container.appendChild(row);
     }
 
     function setHelpTypingState(isTyping) {
@@ -3897,16 +3346,13 @@
       appendMessageNode(area, userMsg); area.scrollTop = area.scrollHeight;
       helpInputEl.value = ""; helpSendBtn.classList.remove("ready"); setHelpTypingState(true);
       if (helpReplyTimer) clearTimeout(helpReplyTimer);
-      const replyDelayMs = Math.min(4200, Math.max(1200, 1100 + text.length * 25));
       helpReplyTimer = setTimeout(() => {
         helpReplyTimer = null;
         if (expectedEpoch !== authEpoch || !currentUser || currentUser.uid !== targetUid || activeHelpTab !== "help") { setHelpTypingState(false); return; }
-        const replyText = generateHelpAutoReply(text, targetUid);
-        const replyMsg = { sender: "ai", text: replyText, time: getFormattedIndianTime() };
+        const replyMsg = { sender: "ai", text: generateHelpAutoReply(text, targetUid), time: getFormattedIndianTime() };
         const updated = getUserChatHistory(); updated.push(replyMsg); saveUserChatHistory(updated, targetUid);
-        appendMessageNode(area, replyMsg); area.scrollTop = area.scrollHeight;
-        setHelpTypingState(false);
-      }, replyDelayMs);
+        appendMessageNode(area, replyMsg); area.scrollTop = area.scrollHeight; setHelpTypingState(false);
+      }, Math.min(4200, Math.max(1200, 1100 + text.length * 25)));
     }
 
     function getFirstCapitalLetterFromEmail(email) {
@@ -3920,7 +3366,7 @@
       const defaults = { gender: "Prefer not to say", bio: "Welcome to Kineo" };
       try {
         const saved = JSON.parse(safeStorageGet(userScopedKey("profile_data")) || "null");
-        return { email, gender: (saved && saved.gender) ? saved.gender : defaults.gender, bio: (saved && typeof saved.bio === "string" && saved.bio.trim() !== "") ? saved.bio : defaults.bio };
+        return { email, gender: (saved && saved.gender) || defaults.gender, bio: (saved && typeof saved.bio === "string" && saved.bio.trim() !== "") ? saved.bio : defaults.bio };
       } catch (e) { return { email, ...defaults }; }
     }
 
@@ -3943,24 +3389,18 @@
       document.getElementById("editProfileView").classList.add("active");
     }
 
-    function closeEditProfileView() {
-      document.getElementById("editProfileView").classList.remove("active");
-      document.getElementById("profileOverviewView").style.display = "block";
-    }
-
+    function closeEditProfileView() { document.getElementById("editProfileView").classList.remove("active"); document.getElementById("profileOverviewView").style.display = "block"; }
     function selectGenderPill(genderVal) { selectedEditGender = genderVal; renderGenderPills(); }
     function renderGenderPills() { document.querySelectorAll("#genderPillsContainer .gender-pill").forEach((btn) => btn.classList.toggle("selected", btn.dataset.gender === selectedEditGender)); }
     function updateBioCounter() { document.getElementById("bioCharCounter").textContent = `${document.getElementById("editBioTextarea").value.length} / 300`; }
 
     function saveProfileEdits() {
-      const bioVal = document.getElementById("editBioTextarea").value.trim() || "Welcome to Kineo";
-      const profilePayload = { gender: selectedEditGender, bio: bioVal };
+      const profilePayload = { gender: selectedEditGender, bio: document.getElementById("editBioTextarea").value.trim() || "Welcome to Kineo" };
       safeStorageSet(userScopedKey("profile_data"), JSON.stringify(profilePayload));
       if (currentUser && currentUser.uid) db.collection("users").doc(currentUser.uid).set({ email: currentUser.email || "", profile: profilePayload }, { merge: true }).catch(() => {});
       renderProfileData(); closeEditProfileView();
     }
 
-    /* ==================== SHOWCASE INTERACTIONS ==================== */
     function formatAudioTime(seconds) {
       if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
       return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
@@ -3976,39 +3416,21 @@
     }
 
     document.querySelectorAll(".audio-card").forEach((card) => {
-      const audio = card.querySelector("audio");
-      const playBtn = card.querySelector(".audio-play-btn");
-      const progressWrap = card.querySelector(".audio-progress-wrap");
-      const progressFill = card.querySelector(".audio-progress-fill");
-      const durationEl = card.querySelector(".audio-duration");
+      const audio = card.querySelector("audio"), playBtn = card.querySelector(".audio-play-btn"), progressWrap = card.querySelector(".audio-progress-wrap"), progressFill = card.querySelector(".audio-progress-fill"), durationEl = card.querySelector(".audio-duration");
       if (!audio || !playBtn) return;
-
-      audio.addEventListener("loadedmetadata", () => {
-        if (durationEl && Number.isFinite(audio.duration) && audio.duration > 0) durationEl.textContent = formatAudioTime(audio.duration);
-      });
-
+      audio.addEventListener("loadedmetadata", () => { if (durationEl && Number.isFinite(audio.duration) && audio.duration > 0) durationEl.textContent = formatAudioTime(audio.duration); });
       playBtn.addEventListener("click", () => {
-        if (audio.paused) {
-          pauseAllShowcaseAudio(card);
-          audio.play().then(() => card.classList.add("is-playing")).catch(() => {});
-        } else { audio.pause(); card.classList.remove("is-playing"); }
+        if (audio.paused) { pauseAllShowcaseAudio(card); audio.play().then(() => card.classList.add("is-playing")).catch(() => {}); }
+        else { audio.pause(); card.classList.remove("is-playing"); }
       });
-
       audio.addEventListener("timeupdate", () => {
         if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
         const pct = Math.min(100, Math.max(0, (audio.currentTime / audio.duration) * 100));
         if (progressFill) progressFill.style.width = `${pct}%`;
         if (progressWrap) progressWrap.setAttribute("aria-valuenow", String(Math.round(pct)));
       });
-
-      audio.addEventListener("ended", () => {
-        card.classList.remove("is-playing");
-        if (progressFill) progressFill.style.width = "0%";
-        if (progressWrap) progressWrap.setAttribute("aria-valuenow", "0");
-      });
-
+      audio.addEventListener("ended", () => { card.classList.remove("is-playing"); if (progressFill) progressFill.style.width = "0%"; if (progressWrap) progressWrap.setAttribute("aria-valuenow", "0"); });
       audio.addEventListener("pause", () => card.classList.remove("is-playing"));
-
       if (progressWrap) {
         progressWrap.addEventListener("click", (e) => {
           if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
@@ -4021,9 +3443,7 @@
     document.querySelectorAll(".audio-use-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const gender = btn.dataset.useVoice || "Male";
-        pauseAllShowcaseAudio();
-        switchTab("create");
-        setStudioMode("audio");
+        pauseAllShowcaseAudio(); switchTab("create"); setStudioMode("audio");
         const targetBtn = document.querySelector(`#audioGenderGrid .audio-option-btn[data-gender="${gender}"]`);
         if (targetBtn) selectAudioGender(gender, targetBtn);
       });
@@ -4041,25 +3461,21 @@
 
     function updateAllCarouselArrows() { updateCarouselArrows("videoTrack"); updateCarouselArrows("imageTrack"); }
 
-    document.querySelectorAll(".video-play-overlay").forEach((overlayBtn) => {
-      const card = overlayBtn.closest(".showcase-card");
-      const videoEl = card ? card.querySelector("video") : null;
-      if (!videoEl) return;
+    function scrollCarouselByDir(track, dir) {
+      const firstCard = track.querySelector(".showcase-card");
+      const step = firstCard ? firstCard.getBoundingClientRect().width + 12 : track.clientWidth * 0.6;
+      track.scrollBy({ left: dir * step, behavior: "smooth" });
+    }
 
+    document.querySelectorAll(".video-play-overlay").forEach((overlayBtn) => {
+      const card = overlayBtn.closest(".showcase-card"), videoEl = card ? card.querySelector("video") : null;
+      if (!videoEl) return;
       overlayBtn.addEventListener("click", () => {
         document.querySelectorAll("#videoTrack video").forEach((other) => {
-          if (other !== videoEl) {
-            other.pause();
-            other.removeAttribute("controls");
-            const otherOverlay = other.closest(".showcase-card").querySelector(".video-play-overlay");
-            if (otherOverlay) otherOverlay.classList.remove("hidden");
-          }
+          if (other !== videoEl) { other.pause(); other.removeAttribute("controls"); const otherOverlay = other.closest(".showcase-card").querySelector(".video-play-overlay"); if (otherOverlay) otherOverlay.classList.remove("hidden"); }
         });
-        overlayBtn.classList.add("hidden");
-        videoEl.setAttribute("controls", "controls");
-        videoEl.play().catch(() => {});
+        overlayBtn.classList.add("hidden"); videoEl.setAttribute("controls", "controls"); videoEl.play().catch(() => {});
       });
-
       videoEl.addEventListener("ended", () => { videoEl.removeAttribute("controls"); overlayBtn.classList.remove("hidden"); });
     });
 
@@ -4067,11 +3483,7 @@
       btn.addEventListener("click", () => {
         if (btn.disabled) return;
         const track = document.getElementById(btn.dataset.carouselTarget);
-        if (!track) return;
-        const dir = Number(btn.dataset.carouselDir) || 1;
-        const firstCard = track.querySelector(".showcase-card");
-        const step = firstCard ? firstCard.getBoundingClientRect().width + 12 : track.clientWidth * 0.6;
-        track.scrollBy({ left: dir * step, behavior: "smooth" });
+        if (track) scrollCarouselByDir(track, Number(btn.dataset.carouselDir) || 1);
       });
     });
 
@@ -4080,20 +3492,13 @@
       if (!track) return;
       track.addEventListener("scroll", () => updateCarouselArrows(trackId), { passive: true });
       track.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-          e.preventDefault();
-          const dir = e.key === "ArrowRight" ? 1 : -1;
-          const firstCard = track.querySelector(".showcase-card");
-          const step = firstCard ? firstCard.getBoundingClientRect().width + 12 : track.clientWidth * 0.6;
-          track.scrollBy({ left: dir * step, behavior: "smooth" });
-        }
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); scrollCarouselByDir(track, e.key === "ArrowRight" ? 1 : -1); }
       });
     });
     window.addEventListener("resize", updateAllCarouselArrows);
     window.addEventListener("load", updateAllCarouselArrows);
     updateAllCarouselArrows();
 
-    /* ==================== EVENT BINDINGS ==================== */
     document.getElementById("tryKineoBtn").addEventListener("click", () => switchTab("create"));
     document.getElementById("welcomeAuthTriggerBtn").addEventListener("click", () => openAuthFormInterface("signup"));
     document.getElementById("authBackBtn").addEventListener("click", backToWelcomeOverview);
@@ -4105,20 +3510,13 @@
     document.getElementById("signupTermsCheckbox").addEventListener("change", updateSignupAcceptBtnState);
     document.getElementById("signupAcceptTermsBtn").addEventListener("click", acceptSignupTermsGate);
 
-    document.querySelectorAll("[data-plan-btn]").forEach((btn) => {
-      btn.addEventListener("click", () => openPaymentModalForPlan(btn.dataset.planBtn));
-    });
+    document.querySelectorAll("[data-plan-btn]").forEach((btn) => btn.addEventListener("click", () => openPaymentModalForPlan(btn.dataset.planBtn)));
     document.getElementById("openActivationModalBtn").addEventListener("click", openActivationModal);
     document.getElementById("confirmPaymentBtn").addEventListener("click", confirmPaymentAndRedirectTelegram);
     document.getElementById("activateKeySubmitBtn").addEventListener("click", submitActivationKey);
     document.getElementById("activationKeyInput").addEventListener("input", clearActivationErrorState);
-    document.getElementById("activationKeyInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") { e.preventDefault(); submitActivationKey(); }
-    });
-    document.getElementById("goToSubBtn").addEventListener("click", () => {
-      closeModal("subRequiredModal");
-      switchTab("subscription");
-    });
+    document.getElementById("activationKeyInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); submitActivationKey(); } });
+    document.getElementById("goToSubBtn").addEventListener("click", () => { closeModal("subRequiredModal"); switchTab("subscription"); });
 
     document.querySelectorAll(".studio-mode-btn").forEach((btn) => btn.addEventListener("click", () => setStudioMode(btn.dataset.mode)));
     document.querySelectorAll(".ratio-btn").forEach((btn) => btn.addEventListener("click", () => selectRatio(btn.dataset.ratio, btn)));
