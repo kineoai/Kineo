@@ -583,7 +583,7 @@
       transform: scale(1.07);
     }
 
-    /* Audio Showcase */
+    /* ==================== CUSTOM AI AUDIO SHOWCASE ==================== */
     .audio-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -597,26 +597,123 @@
     }
 
     .audio-card {
-      background: var(--bg-subtle);
+      background: #f8f9fb;
       border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 14px 16px;
+      border-radius: 18px;
+      padding: 15px 16px;
       display: flex;
-      flex-direction: column;
-      gap: 10px;
+      align-items: center;
+      gap: 14px;
       box-shadow: var(--shadow-card);
     }
 
-    .audio-card-label {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-primary);
+    .audio-play-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent-black);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, transform 0.12s ease;
     }
 
-    .audio-card audio {
-      width: 100%;
-      height: 40px;
+    .audio-play-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .audio-play-btn:active {
+      transform: scale(0.95);
+    }
+
+    .audio-play-btn .icon-pause {
+      display: none;
+    }
+
+    .audio-card.is-playing .audio-play-btn .icon-play {
+      display: none;
+    }
+
+    .audio-card.is-playing .audio-play-btn .icon-pause {
       display: block;
+    }
+
+    .audio-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .audio-card-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .audio-card-sub {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .audio-progress-wrap {
+      margin-top: 6px;
+      padding: 4px 0;
+      cursor: pointer;
+    }
+
+    .audio-progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background: #e2e5ec;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .audio-progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: var(--accent-black);
+      transition: width 0.08s linear;
+    }
+
+    .audio-use-btn {
+      height: 36px;
+      padding: 0 18px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--accent-black);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .audio-use-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .audio-use-btn:active {
+      transform: scale(0.96);
     }
 
     /* Try Kineo Black Pill CTA */
@@ -1694,19 +1791,56 @@
         </div>
       </section>
 
-      <!-- AI Audio Showcase -->
+      <!-- AI Audio Showcase (Custom Modern Player) -->
       <section class="showcase-section" aria-label="AI Audio Showcase">
         <div class="showcase-header">
           <h2 class="showcase-tag">AI Audio Showcase</h2>
         </div>
         <div class="audio-grid">
-          <div class="audio-card">
-            <span class="audio-card-label">Male Voice</span>
-            <audio src="aud1.mp3" controls preload="metadata"></audio>
+          <div class="audio-card" data-voice-gender="Male">
+            <audio src="aud1.mp3" preload="metadata"></audio>
+            <button type="button" class="audio-play-btn" aria-label="Play Male Voice">
+              <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="7 5 19 12 7 19 7 5"></polygon>
+              </svg>
+              <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+                <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+              </svg>
+            </button>
+            <div class="audio-meta">
+              <span class="audio-card-label">Male Voice</span>
+              <span class="audio-card-sub">Deep &amp; natural • <span class="audio-duration">0:13</span></span>
+              <div class="audio-progress-wrap" role="slider" aria-label="Audio progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="audio-progress-track">
+                  <div class="audio-progress-fill"></div>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="audio-use-btn" data-use-voice="Male">USE</button>
           </div>
-          <div class="audio-card">
-            <span class="audio-card-label">Female Voice</span>
-            <audio src="aud2.mp3" controls preload="metadata"></audio>
+
+          <div class="audio-card" data-voice-gender="Female">
+            <audio src="aud2.mp3" preload="metadata"></audio>
+            <button type="button" class="audio-play-btn" aria-label="Play Female Voice">
+              <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="7 5 19 12 7 19 7 5"></polygon>
+              </svg>
+              <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+                <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+              </svg>
+            </button>
+            <div class="audio-meta">
+              <span class="audio-card-label">Female Voice</span>
+              <span class="audio-card-sub">Warm &amp; expressive • <span class="audio-duration">0:13</span></span>
+              <div class="audio-progress-wrap" role="slider" aria-label="Audio progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="audio-progress-track">
+                  <div class="audio-progress-fill"></div>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="audio-use-btn" data-use-voice="Female">USE</button>
           </div>
         </div>
       </section>
@@ -3529,6 +3663,88 @@
     }
 
     /* ==================== SHOWCASE INTERACTIONS ==================== */
+    function formatAudioTime(seconds) {
+      if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${mins}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function pauseAllShowcaseAudio(exceptCard = null) {
+      document.querySelectorAll(".audio-card").forEach((card) => {
+        if (card === exceptCard) return;
+        const audio = card.querySelector("audio");
+        if (audio && !audio.paused) audio.pause();
+        card.classList.remove("is-playing");
+      });
+    }
+
+    // Custom AI Audio Showcase controls
+    document.querySelectorAll(".audio-card").forEach((card) => {
+      const audio = card.querySelector("audio");
+      const playBtn = card.querySelector(".audio-play-btn");
+      const progressWrap = card.querySelector(".audio-progress-wrap");
+      const progressFill = card.querySelector(".audio-progress-fill");
+      const durationEl = card.querySelector(".audio-duration");
+      if (!audio || !playBtn) return;
+
+      audio.addEventListener("loadedmetadata", () => {
+        if (durationEl && Number.isFinite(audio.duration) && audio.duration > 0) {
+          durationEl.textContent = formatAudioTime(audio.duration);
+        }
+      });
+
+      playBtn.addEventListener("click", () => {
+        if (audio.paused) {
+          pauseAllShowcaseAudio(card);
+          audio.play().then(() => {
+            card.classList.add("is-playing");
+          }).catch(() => {});
+        } else {
+          audio.pause();
+          card.classList.remove("is-playing");
+        }
+      });
+
+      audio.addEventListener("timeupdate", () => {
+        if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+        const pct = Math.min(100, Math.max(0, (audio.currentTime / audio.duration) * 100));
+        if (progressFill) progressFill.style.width = `${pct}%`;
+        if (progressWrap) progressWrap.setAttribute("aria-valuenow", String(Math.round(pct)));
+      });
+
+      audio.addEventListener("ended", () => {
+        card.classList.remove("is-playing");
+        if (progressFill) progressFill.style.width = "0%";
+        if (progressWrap) progressWrap.setAttribute("aria-valuenow", "0");
+      });
+
+      audio.addEventListener("pause", () => {
+        card.classList.remove("is-playing");
+      });
+
+      if (progressWrap) {
+        progressWrap.addEventListener("click", (e) => {
+          if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+          const rect = progressWrap.getBoundingClientRect();
+          const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+          audio.currentTime = ratio * audio.duration;
+        });
+      }
+    });
+
+    // USE button redirects to Audio section with Male/Female pre-selected
+    document.querySelectorAll(".audio-use-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const gender = btn.dataset.useVoice || "Male";
+        pauseAllShowcaseAudio();
+        switchTab("create");
+        setStudioMode("audio");
+        const targetBtn = document.querySelector(`#audioGenderGrid .audio-option-btn[data-gender="${gender}"]`);
+        if (targetBtn) selectAudioGender(gender, targetBtn);
+      });
+    });
+
     function updateCarouselArrows(trackId) {
       const track = document.getElementById(trackId);
       if (!track) return;
