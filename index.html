@@ -1122,9 +1122,10 @@
     .chat-bubble-row.ai { align-self: flex-start; }
     .chat-bubble-row.user { align-self: flex-end; }
 
-    .chat-bubble { padding: 12px 15px; border-radius: 16px; font-size: 14.5px; line-height: 1.45; word-break: break-word; }
+    .chat-bubble { padding: 12px 15px; border-radius: 16px; font-size: 14.5px; line-height: 1.45; word-break: break-word; white-space: pre-line; }
     .chat-bubble-row.ai .chat-bubble { background: var(--bg-subtle); border-bottom-left-radius: 4px; }
     .chat-bubble-row.user .chat-bubble { background: var(--accent-black); color: #ffffff; border-bottom-right-radius: 4px; }
+    .chat-bubble a.tg-support-link { color: var(--accent-indigo); font-weight: 700; text-decoration: underline; word-break: break-all; }
     .chat-time-stamp { font-size: 11px; color: var(--text-tertiary); margin-top: 4px; padding: 0 4px; }
     .chat-bubble-row.user .chat-time-stamp { text-align: right; }
 
@@ -2269,6 +2270,8 @@
       L2I0F0E8: "lifetime"
     };
 
+    const TELEGRAM_HANDLE = "@thekineo";
+    const TELEGRAM_SUPPORT_URL = "https://t.me/thekineo";
     const TELEGRAM_CONFIRM_URL = "https://t.me/thekineo?text=I%20have%20purchased%20the%20subscription.%20Please%20activate%20my%20subscription.";
     const AUDIO_PROXY_WORKER_URL = "https://autumn-mountain-0cd3.kineoofficial.workers.dev/";
     const AUDIO_ALLOWED_ORIGINS = ["https://kineo.live", "https://www.kineo.live", "https://keno.live", "https://www.keno.live"];
@@ -3511,9 +3514,297 @@
       }, 110);
     }
 
+    // ==================== HELP CHAT (32 TOPICS + GREET/BYE + TELEGRAM FALLBACK) ====================
     const helpInputEl = document.getElementById("helpMessageInput");
     const helpSendBtn = document.getElementById("helpSendBtn");
     helpInputEl.addEventListener("input", () => helpSendBtn.classList.toggle("ready", helpInputEl.value.trim().length > 0));
+
+    const HELP_TOPICS = [
+      {
+        id: "video_download",
+        keywords: ["video download", "download video", "save video", "video save", "export video", "mp4", "html download", "download nahi", "video nahi"],
+        en: "Video output is delivered as a ready-to-open HTML animation file from the Create tab (paste the generated code and tap Generate to download). 🎬 If it didn't save, check your browser download permissions or try Chrome.",
+        hi: "Video output Create tab se HTML file ke roop mein download hota hai (code paste karke Generate dabayein). 🎬 Agar download nahi ho raha toh browser permissions check karein ya Chrome try karein."
+      },
+      {
+        id: "image_download",
+        keywords: ["image download", "download image", "save image", "photo download", "picture download", "img download", "image nahi", "photo nahi"],
+        en: "Generated image scenes also download as a self-contained HTML file so you can view or capture them cleanly. 🖼️ Try refreshing the page once if the download didn't trigger.",
+        hi: "Image output bhi HTML file ke roop mein download hota hai taaki quality crisp rahe. 🖼️ Agar save nahi hua toh page refresh karke dobara try karein."
+      },
+      {
+        id: "video_quality",
+        keywords: ["video quality", "bad video", "blurry", "not good", "quality low", "8k", "4k", "1080p", "accha nahi", "video kharab", "blur"],
+        en: "For cleaner results, use a clear scene prompt with character action, lighting, and camera angle, and pick 1080p/4K/8K in Video mode. ✨",
+        hi: "Behtar output ke liye prompt mein scene, lighting aur action clear likhein, aur Video mode mein 1080p/4K/8K select karein. ✨"
+      },
+      {
+        id: "audio_download",
+        keywords: ["audio download", "voice download", "mp3", "sound nahi", "voice nahi", "audio nahi", "tts"],
+        en: "In Create > Audio, enter your script, choose Male or Female voice, and wait for the MP3 download to finish. 🎙️ Short, well-punctuated lines sound most natural.",
+        hi: "Create > Audio mein script likhein, Male ya Female voice chunein, aur MP3 download poora hone dein. 🎙️ Saaf punctuation se voice aur natural aati hai."
+      },
+      {
+        id: "audio_unavailable",
+        keywords: ["audio error", "voice error", "service temporarily unavailable", "audio failed", "voice failed", "proxy"],
+        en: "Voice synthesis can occasionally hit a temporary server hiccup. 🎧 Wait a minute and try again, or shorten a very long script.",
+        hi: "Voice generation mein kabhi-kabhi temporary server issue aa sakta hai. 🎧 Thodi der baad try karein ya bahut lambi script ko chhota karke bhejein."
+      },
+      {
+        id: "paste_workflow",
+        keywords: ["paste html", "how to generate", "workflow", "gemini", "code paste", "step by step", "kaise banate"],
+        en: "Enter your prompt in Create, tap Generate (which copies the formatted prompt), paste the returned HTML back into the box, and tap Generate to download. 📋",
+        hi: "Create mein prompt daalein, Generate dabayein (prompt copy ho jayega), wapas aakar HTML paste karein aur Generate se file download kar lein. 📋"
+      },
+      {
+        id: "aspect_ratio",
+        keywords: ["aspect ratio", "16:9", "9:16", "reels", "shorts", "portrait", "landscape", "ratio"],
+        en: "Pick 16:9 for YouTube, 9:16 for Reels/Shorts, 1:1 for square posts, or 4:5 for portrait feeds right below the prompt box. 📐",
+        hi: "YouTube ke liye 16:9, Reels/Shorts ke liye 9:16, square ke liye 1:1, aur portrait ke liye 4:5 prompt box ke neeche select kar sakte hain. 📐"
+      },
+      {
+        id: "plans_pricing",
+        keywords: ["plan", "price", "pricing", "cost", "rate", "monthly", "yearly", "lifetime", "kitne ka", "fees"],
+        en: "We offer Monthly (₹100), Yearly (₹1,000), and Lifetime (₹1,500) plans in the Subscription tab. 💎",
+        hi: "Subscription tab mein Monthly (₹100), Yearly (₹1,000) aur Lifetime (₹1,500) plans available hain. 💎"
+      },
+      {
+        id: "how_to_buy",
+        keywords: ["buy", "purchase", "subscribe", "checkout", "qr", "kaise kharide", "lena hai", "upgrade"],
+        en: "Open Subscription, choose your plan, scan the QR code in UPI, and tap Confirm Payment to message our team for activation. 🚀",
+        hi: "Subscription tab mein plan chunein, UPI se QR scan karein, aur Confirm Payment dabaakar activation ke liye team se connect karein. 🚀"
+      },
+      {
+        id: "payment_methods",
+        keywords: ["upi", "gpay", "phonepe", "paytm", "card", "net banking", "payment method", "pay kaise"],
+        en: "Any UPI app (GPay, PhonePe, Paytm, BHIM) works with the checkout QR code. 💳",
+        hi: "Checkout QR code par koi bhi UPI app (GPay, PhonePe, Paytm, BHIM) kaam karti hai. 💳"
+      },
+      {
+        id: "payment_failed",
+        keywords: ["payment failed", "money deducted", "amount cut", "transaction failed", "paise kat", "kat gaye", "pending payment"],
+        en: "If money was deducted and not reflected, please share your payment screenshot with our Kineo team on Telegram @thekineo. 🙏",
+        hi: "Agar paise kat gaye hain aur plan update nahi hua, toh payment screenshot ke saath Telegram @thekineo par message karein. 🙏"
+      },
+      {
+        id: "activation_key",
+        keywords: ["activation key", "key", "unlock", "activate", "code nahi chala", "invalid key"],
+        en: "Tap 'Have an Activation Key?' at the bottom of the Subscription tab and paste your key to unlock access. 🔑",
+        hi: "Subscription tab ke neeche 'Have an Activation Key?' par tap karke apni key daalein. 🔑"
+      },
+      {
+        id: "sub_not_active",
+        keywords: ["not active", "still free", "locked", "plan nahi mila", "active nahi", "pro nahi"],
+        en: "Try refreshing once or logging out and back in. 🔄 If it's still locked, message @thekineo with your account email.",
+        hi: "Ek baar refresh ya logout-login karke dekhein. 🔄 Phir bhi active na ho toh email ke saath @thekineo par contact karein."
+      },
+      {
+        id: "refund_policy",
+        keywords: ["refund", "money back", "return", "paise wapas", "wapas chahiye", "7 day"],
+        en: "Refund requests (for accidental unused purchases within 7 days) can be sent to support@kineo.live or discussed with our team on @thekineo. 📩",
+        hi: "7-day refund policy ke tahat request ke liye support@kineo.live par mail karein ya @thekineo par team se baat karein. 📩"
+      },
+      {
+        id: "cancel_plan",
+        keywords: ["cancel", "unsubscribe", "stop plan", "auto renew", "band karna"],
+        en: "Plans don't auto-debit cards directly; if you need billing help or cancellation notes, reach out on @thekineo. ℹ️",
+        hi: "Direct card auto-debit nahi hota; billing ya plan se judi kisi bhi baat ke liye @thekineo par sampark karein. ℹ️"
+      },
+      {
+        id: "invoice_receipt",
+        keywords: ["invoice", "receipt", "bill", "gst", "proof"],
+        en: "Keep your UPI transaction receipt/UTR handy; for billing confirmation, message our team on @thekineo. 🧾",
+        hi: "Apni UPI receipt/UTR sambhal kar rakhein aur confirmation ke liye @thekineo par message karein. 🧾"
+      },
+      {
+        id: "login_issue",
+        keywords: ["login", "sign in", "log in", "cannot login", "login nahi", "account open"],
+        en: "Double-check your email spelling and password, or switch between Sign up and Log in on the welcome screen. 🔐",
+        hi: "Email aur password check karein, aur welcome screen par Sign up / Log in tab sahi chunein. 🔐"
+      },
+      {
+        id: "forgot_password",
+        keywords: ["forgot password", "reset password", "password bhul", "change password"],
+        en: "Tap 'Forgot password?' on the Log in screen to receive a reset link in your inbox or spam folder. 🔑",
+        hi: "Log in screen par 'Forgot password?' dabayein; reset link inbox ya spam folder mein aa jayega. 🔑"
+      },
+      {
+        id: "verification_captcha",
+        keywords: ["captcha", "turnstile", "verification", "human check", "bot check"],
+        en: "If verification doesn't appear, disable aggressive ad-blockers for this page and reload once. 🛡️",
+        hi: "Verification na dikhe toh ad-blocker pause karke page reload karein. 🛡️"
+      },
+      {
+        id: "profile_edit",
+        keywords: ["profile", "edit profile", "bio", "gender", "avatar"],
+        en: "Open the Profile tab and tap Edit Profile to update your gender or bio anytime. ✏️",
+        hi: "Profile tab mein jaakar Edit Profile se gender ya bio update kar sakte hain. ✏️"
+      },
+      {
+        id: "delete_account",
+        keywords: ["delete account", "remove account", "close account", "account delete"],
+        en: "To request account removal, contact support@kineo.live or @thekineo from your registered email. ⚠️",
+        hi: "Account delete request ke liye registered email se support@kineo.live ya @thekineo par sampark karein. ⚠️"
+      },
+      {
+        id: "bug_error",
+        keywords: ["bug", "error", "crash", "hang", "glitch", "slow", "kaam nahi", "stuck"],
+        en: "Sorry about that — try a hard refresh or reopening the tab. 🛠️ If it repeats, share a screenshot on @thekineo.",
+        hi: "Is dikkat ke liye khed hai — page refresh ya tab reopen karke dekhein. 🛠️ Repeat ho toh screenshot @thekineo par bhejein."
+      },
+      {
+        id: "commercial_rights",
+        keywords: ["commercial", "monetize", "youtube monetization", "copyright", "client work", "rights"],
+        en: "Yes, you keep full commercial usage rights for content you generate on Kineo, as long as your prompts respect third-party rights. ✅",
+        hi: "Haan, aapke banayenge content par commercial use rights rehte hain, bas prompts mein third-party copyright ka dhyan rakhein. ✅"
+      },
+      {
+        id: "watermark",
+        keywords: ["watermark", "logo watermark", "branding", "no watermark"],
+        en: "Kineo exports are built to stay clean without heavy watermarks. ✨",
+        hi: "Kineo exports bina heavy watermark ke clean rakhe jaate hain. ✨"
+      },
+      {
+        id: "video_length",
+        keywords: ["long video", "1 hour", "duration", "length", "episode", "kitna lamba"],
+        en: "You can plan long-form or multi-scene cartoon episodes up to 1 Hour+ using structured scene prompts. 🎞️",
+        hi: "Scene-by-scene prompts ke saath aap 1 Hour+ tak ke cartoon episodes plan kar sakte hain. 🎞️"
+      },
+      {
+        id: "privacy_safety",
+        keywords: ["privacy", "safe", "secure", "data", "trust", "fake", "scam", "legit"],
+        en: "We only store essential account and preference data needed to run your Kineo session. 🔒",
+        hi: "Hum sirf account aur zaroori session/preference data hi use karte hain. 🔒"
+      },
+      {
+        id: "languages_supported",
+        keywords: ["hindi", "hinglish", "language", "bhasha", "english", "multi language"],
+        en: "You can write prompts in English, Hindi, or Hinglish across Kineo. 🌐",
+        hi: "Aap Kineo mein English, Hindi aur Hinglish teeno mein kaam kar sakte hain. 🌐"
+      },
+      {
+        id: "feedback_suggestion",
+        keywords: ["feedback", "suggestion", "feature request", "improve", "idea"],
+        en: "We'd love to hear your ideas — drop your suggestions anytime on @thekineo. 💡",
+        hi: "Aapke suggestions ka swagat hai — ideas @thekineo par zaroor share karein. 💡"
+      },
+      {
+        id: "thanks_closing",
+        keywords: ["thank", "thanks", "thx", "shukriya", "dhanyavad", "helpful", "solved", "great", "awesome"],
+        en: "You're very welcome! 😊 Let me know if anything else comes up.",
+        hi: "Bilkul, anytime! 😊 Kuch aur puchna ho toh zaroor batayein."
+      },
+      {
+        id: "goodbye",
+        keywords: ["bye", "goodbye", "good bye", "see you", "tata", "alvida", "gn", "good night"],
+        en: "Bye! 👋 Take care and have a great time creating with Kineo.",
+        hi: "Bye! 👋 Dhyan rakhiyega, phir milte hain."
+      },
+      {
+        id: "greeting",
+        keywords: ["hi", "hello", "hey", "hlo", "namaste", "gm", "good morning", "good afternoon", "good evening", "yo", "sup"],
+        en: "Hello! 👋 How can I help you with Kineo today?",
+        hi: "Hello! 👋 Bataiye, Kineo mein aaj kya help chahiye?"
+      },
+      {
+        id: "human_support",
+        keywords: ["human", "agent", "telegram", "support team", "live chat", "contact", "talk to someone"],
+        en: `You can reach our Kineo support team directly on Telegram at ${TELEGRAM_HANDLE}. 💬`,
+        hi: `Aap hamari Kineo team se seedha Telegram ${TELEGRAM_HANDLE} par baat kar sakte hain. 💬`
+      }
+    ];
+
+    function getHelpSessionState() {
+      const key = userScopedKey("help_session_state");
+      try {
+        const parsed = JSON.parse(safeStorageGet(key) || "null");
+        if (parsed && typeof parsed === "object") return parsed;
+      } catch (e) {}
+      return { greetedRecently: false, offTopicAfterGreet: 0 };
+    }
+
+    function saveHelpSessionState(state, targetUid = currentUser && currentUser.uid) {
+      if (!targetUid) return;
+      safeStorageSet(`kineo_v1_${targetUid}_help_session_state`, JSON.stringify(state));
+    }
+
+    function isHinglishInput(text) {
+      const clean = String(text || "").trim();
+      if (/[\u0900-\u097F]/.test(clean)) return true;
+      return /\b(hai|hain|ho|kya|kyu|kyun|kaise|kaisa|kaisi|nahi|nahin|nhi|karo|karna|karte|mera|meri|mere|mujhe|aap|tum|bhai|yaar|paise|wapas|batao|bataiye|chal|chalta|khul|band|kya|abhi|baad|shukriya|dhanyavad|namaste|theek|thik|accha|achha|bhejo|dikhao|suno|dekho|kuch)\b/i.test(clean);
+    }
+
+    function tokenizeMessage(text) {
+      return String(text || "")
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}\s]+/gu, " ")
+        .split(/\s+/)
+        .filter(Boolean);
+    }
+
+    function scoreTopicMatch(rawLower, tokens, topic) {
+      let score = 0;
+      for (const kw of topic.keywords) {
+        const kwLower = kw.toLowerCase();
+        if (kwLower.includes(" ")) {
+          if (rawLower.includes(kwLower)) score += 6;
+        } else {
+          const kwTokens = kwLower.split(/\s+/);
+          const exactHit = kwTokens.every((kt) => tokens.includes(kt));
+          if (exactHit) score += (tokens.length === 1 && topic.id === "greeting") ? 2 : 3;
+        }
+      }
+      return score;
+    }
+
+    function buildTelegramFallbackMessage(isHinglish) {
+      if (isHinglish) {
+        return `We're connecting you with the Kineo Support Center! 🙏 Please message our team on Telegram (${TELEGRAM_HANDLE}) — humari team aapki jaldi help karegi.`;
+      }
+      return `We're connecting you with the Kineo Support Center! 🙏 Please reach out to our team on Telegram (${TELEGRAM_HANDLE}) so they can assist you directly.`;
+    }
+
+    function generateHelpAutoReply(userText, targetUid) {
+      const clean = String(userText || "").trim();
+      const lower = clean.toLowerCase();
+      const tokens = tokenizeMessage(lower);
+      const hinglish = isHinglishInput(clean);
+      const state = getHelpSessionState();
+
+      let bestTopic = null;
+      let bestScore = 0;
+      for (const topic of HELP_TOPICS) {
+        const score = scoreTopicMatch(lower, tokens, topic);
+        if (score > bestScore) {
+          bestScore = score;
+          bestTopic = topic;
+        }
+      }
+
+      if (bestTopic && bestTopic.id === "goodbye") {
+        saveHelpSessionState({ greetedRecently: false, offTopicAfterGreet: 0 }, targetUid);
+        return hinglish ? bestTopic.hi : bestTopic.en;
+      }
+
+      if (bestTopic && bestTopic.id === "greeting") {
+        saveHelpSessionState({ greetedRecently: true, offTopicAfterGreet: 0 }, targetUid);
+        return hinglish ? bestTopic.hi : bestTopic.en;
+      }
+
+      if (bestTopic && bestScore >= 2) {
+        saveHelpSessionState({ greetedRecently: false, offTopicAfterGreet: 0 }, targetUid);
+        return hinglish ? bestTopic.hi : bestTopic.en;
+      }
+
+      if (state.greetedRecently) {
+        const nextCount = (state.offTopicAfterGreet || 0) + 1;
+        saveHelpSessionState({ greetedRecently: true, offTopicAfterGreet: nextCount }, targetUid);
+        return buildTelegramFallbackMessage(hinglish);
+      }
+
+      saveHelpSessionState({ greetedRecently: false, offTopicAfterGreet: 0 }, targetUid);
+      return buildTelegramFallbackMessage(hinglish);
+    }
 
     function getFirstWelcomeMessage() {
       const welcomeKey = userScopedKey("help_first_welcome");
@@ -3556,12 +3847,37 @@
       requestAnimationFrame(() => { area.scrollTop = area.scrollHeight; });
     }
 
+    function renderBubbleContent(bubbleEl, text) {
+      const raw = String(text || "");
+      const parts = raw.split(/(@thekineo|https:\/\/t\.me\/thekineo)/gi);
+      for (const part of parts) {
+        if (!part) continue;
+        if (/^@thekineo$/i.test(part) || /^https:\/\/t\.me\/thekineo$/i.test(part)) {
+          const link = document.createElement("a");
+          link.href = TELEGRAM_SUPPORT_URL;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.className = "tg-support-link";
+          link.textContent = part;
+          bubbleEl.appendChild(link);
+        } else {
+          bubbleEl.appendChild(document.createTextNode(part));
+        }
+      }
+    }
+
     function appendMessageNode(container, msg) {
       const row = document.createElement("div");
       row.className = `chat-bubble-row ${msg.sender === "user" ? "user" : "ai"}`;
-      const bubble = document.createElement("div"); bubble.className = "chat-bubble"; bubble.textContent = msg.text;
-      const stamp = document.createElement("div"); stamp.className = "chat-time-stamp"; stamp.textContent = msg.time;
-      row.appendChild(bubble); row.appendChild(stamp); container.appendChild(row);
+      const bubble = document.createElement("div");
+      bubble.className = "chat-bubble";
+      renderBubbleContent(bubble, msg.text);
+      const stamp = document.createElement("div");
+      stamp.className = "chat-time-stamp";
+      stamp.textContent = msg.time;
+      row.appendChild(bubble);
+      row.appendChild(stamp);
+      container.appendChild(row);
     }
 
     function setHelpTypingState(isTyping) {
@@ -3581,14 +3897,16 @@
       appendMessageNode(area, userMsg); area.scrollTop = area.scrollHeight;
       helpInputEl.value = ""; helpSendBtn.classList.remove("ready"); setHelpTypingState(true);
       if (helpReplyTimer) clearTimeout(helpReplyTimer);
+      const replyDelayMs = Math.min(4200, Math.max(1200, 1100 + text.length * 25));
       helpReplyTimer = setTimeout(() => {
         helpReplyTimer = null;
         if (expectedEpoch !== authEpoch || !currentUser || currentUser.uid !== targetUid || activeHelpTab !== "help") { setHelpTypingState(false); return; }
-        const replyMsg = { sender: "ai", text: "Live chat support is currently unavailable. We apologize for the inconvenience—please try again later.", time: getFormattedIndianTime() };
+        const replyText = generateHelpAutoReply(text, targetUid);
+        const replyMsg = { sender: "ai", text: replyText, time: getFormattedIndianTime() };
         const updated = getUserChatHistory(); updated.push(replyMsg); saveUserChatHistory(updated, targetUid);
         appendMessageNode(area, replyMsg); area.scrollTop = area.scrollHeight;
         setHelpTypingState(false);
-      }, 5000);
+      }, replyDelayMs);
     }
 
     function getFirstCapitalLetterFromEmail(email) {
