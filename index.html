@@ -1217,7 +1217,7 @@
     .detail-value { font-size: 15px; font-weight: 700; color: var(--text-primary); word-break: break-word; }
 
     .logout-action-btn {
-      margin: 18px auto 20px;
+      margin: 18px auto 14px;
       background: none;
       border: none;
       font-family: inherit;
@@ -1232,6 +1232,79 @@
       width: fit-content;
       padding: 4px 6px;
     }
+
+    /* Profile Legal Links: Mobile (T&C & Contact side-by-side, Privacy below centered) | PC (all 3 in one centered line) */
+    .profile-legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      column-gap: 20px;
+      row-gap: 10px;
+      margin: 6px auto 24px;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .profile-legal-link-btn,
+    .profile-legal-link-anchor {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f1115;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 4px 6px;
+      white-space: nowrap;
+      transition: opacity 0.15s ease;
+    }
+
+    .profile-legal-link-privacy {
+      flex-basis: 100%;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .profile-legal-links {
+        max-width: none;
+        flex-wrap: nowrap;
+        column-gap: 28px;
+      }
+      .profile-legal-link-privacy {
+        flex-basis: auto;
+      }
+    }
+
+    .profile-legal-link-btn:hover,
+    .profile-legal-link-anchor:hover {
+      opacity: 0.7;
+      text-decoration: underline;
+    }
+
+    .legal-doc-box {
+      background: #f6f7f9;
+      border: 1px solid #e5e8ef;
+      border-radius: 14px;
+      padding: 14px 16px;
+      max-height: 62dvh;
+      overflow-y: auto;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #0f1115;
+      text-align: left;
+    }
+
+    .legal-doc-box h4 {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f1115;
+      margin: 12px 0 4px;
+    }
+
+    .legal-doc-box h4:first-child { margin-top: 0; }
+    .legal-doc-box p { margin: 0 0 8px; color: #2b303a; }
 
     .kineo-terms-gate {
       width: 100%;
@@ -1452,8 +1525,10 @@
       flex-direction: column;
     }
 
+    .modal-card.legal-modal-card { max-width: 560px; }
+
     .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .modal-title { font-size: 18px; font-weight: 800; }
+    .modal-title { font-size: 18px; font-weight: 800; color: #0f1115; }
 
     .modal-close-btn {
       width: 34px;
@@ -1640,7 +1715,7 @@
           <p>Refunds are eligible only for Yearly and Lifetime plans; Monthly plans are strictly non-refundable.</p>
 
           <h4>13. Accidental Purchase Refunds</h4>
-          <p>Accidental purchases may be requested within 24 hours via support@kineo.live or @thekineo for verification; non-accidental requests carry a high risk of rejection.</p>
+          <p>Accidental purchases may be requested within 7 days via support@kineo.live or @thekineo for verification; non-accidental requests carry a high risk of rejection.</p>
 
           <h4>14. Chargeback & Dispute Resolution</h4>
           <p>Users agree to contact support@kineo.live or @thekineo before initiating any bank dispute or chargeback.</p>
@@ -2100,6 +2175,12 @@
           </svg>
           <span>Log out</span>
         </button>
+
+        <div class="profile-legal-links" aria-label="Legal and Support Links">
+          <button id="profileTermsBtn" type="button" class="profile-legal-link-btn">Terms & Conditions</button>
+          <a id="profileContactUsLink" href="https://t.me/TheKineo" target="_blank" rel="noopener noreferrer" class="profile-legal-link-anchor">Contact Us</a>
+          <button id="profilePrivacyBtn" type="button" class="profile-legal-link-btn profile-legal-link-privacy">Privacy Policy</button>
+        </div>
       </div>
 
       <div id="editProfileView" class="edit-profile-view">
@@ -2270,8 +2351,8 @@
 
     const ACTIVATION_KEYS_MAP = { D2H0A2N7: "monthly", D0H0A8N2: "yearly", L2I0F0E8: "lifetime" };
     const TELEGRAM_HANDLE = "@thekineo";
-    const TELEGRAM_SUPPORT_URL = "https://t.me/thekineo";
-    const TELEGRAM_CONFIRM_URL = "https://t.me/thekineo?text=I%20have%20purchased%20the%20subscription.%20Please%20activate%20my%20subscription.";
+    const TELEGRAM_SUPPORT_URL = "https://t.me/TheKineo";
+    const TELEGRAM_CONFIRM_URL = "https://t.me/TheKineo?text=I%20have%20purchased%20the%20subscription.%20Please%20activate%20my%20subscription.";
     const AUDIO_PROXY_WORKER_URL = "https://autumn-mountain-0cd3.kineoofficial.workers.dev/";
     const AUDIO_ALLOWED_ORIGINS = ["https://kineo.live", "https://www.kineo.live"];
     const AUDIO_REQUEST_TIMEOUT_MS = 12000;
@@ -2295,6 +2376,98 @@
       icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline>',
       centered: false
     };
+
+    const TERMS_PAGE_CONTENT = `
+      <p><strong>Introduction:</strong> Kineo is an AI-powered cartoon video, image, and voice generator that lets you create custom animated videos, images, and voices directly from text prompts.</p>
+      <h4>1. Legal Entity & Registration</h4><p>Kineo (kineo.live) is operated as a sole proprietorship registered under Udyam in Uttar Pradesh, India.</p>
+      <h4>2. Jurisdiction & Governing Law</h4><p>These Terms are governed by the laws of India, with exclusive jurisdiction in the courts of Uttar Pradesh, India.</p>
+      <h4>3. Official Support Contact</h4><p>For general, billing, or refund support, contact support@kineo.live.</p>
+      <h4>4. Direct Assistance Channel</h4><p>For direct or urgent assistance, users can contact @thekineo on Telegram.</p>
+      <h4>5. Minimum Age & Supervision</h4><p>Users aged 18+ may use Kineo independently; users aged 13–17 may use it only under direct parental or guardian supervision and consent.</p>
+      <h4>6. Single-User Account Rule</h4><p>Subscriptions are strictly single-user. Sharing logins, multi-device usage, or concurrent team access on one subscription is not allowed.</p>
+      <h4>7. Target Region</h4><p>Kineo is currently designed and priced for users in India.</p>
+      <h4>8. Transparent Pricing & GST</h4><p>Listed prices (Monthly ₹5,000, Yearly ₹15,000, Lifetime ₹30,000) are inclusive of applicable GST with no hidden fees.</p>
+      <h4>9. No Auto-Pay or Hidden Charges</h4><p>There is no autopay, auto-renewal, or surprise recurring billing unless explicitly introduced with prior consent.</p>
+      <h4>10. Payment Gateway Compliance</h4><p>Payments are processed through authorized payment gateways and UPI channels; users must comply with gateway rules and applicable laws.</p>
+      <h4>11. Prohibited Payment Categories</h4><p>Users may not use Kineo or its checkout flows for unlawful acts, fraud, gambling, malware, or restricted gateway categories.</p>
+      <h4>12. Refund Eligibility</h4><p>Refunds are eligible only for Yearly and Lifetime plans; Monthly plans are strictly non-refundable.</p>
+      <h4>13. Accidental Purchase Refunds</h4><p>Accidental purchases may be requested within 7 days via support@kineo.live or @thekineo for verification; non-accidental requests carry a high risk of rejection.</p>
+      <h4>14. Chargeback & Dispute Resolution</h4><p>Users agree to contact support@kineo.live or @thekineo before initiating any bank dispute or chargeback.</p>
+      <h4>15. Chargeback Consequences</h4><p>Unwarranted chargebacks may result in immediate account suspension and retention of payment/transaction logs for dispute defense.</p>
+      <h4>16. Unlimited Generation & Fair Use</h4><p>Paid plans offer 100% unlimited generation with no plan-level caps, subject to anti-abuse controls and infrastructure stability.</p>
+      <h4>17. Output Format & Workflow</h4><p>Video, image, and voice outputs depend on prompts, browser/device capabilities, and generation steps; exact file formats are not guaranteed.</p>
+      <h4>18. Prompt Ownership</h4><p>Users retain full rights over their text prompts, subject to applicable laws.</p>
+      <h4>19. Commercial Rights (Images & Video)</h4><p>Active subscribers receive commercial usage rights for generated cartoon videos and images.</p>
+      <h4>20. AI Voice Commercial Use</h4><p>Generated AI voices and text-to-speech (TTS) outputs are allowed for commercial projects, including YouTube and ads, within policy limits.</p>
+      <h4>21. Voice Cloning & Likeness Ban</h4><p>Unauthorized voice cloning, impersonation, or non-consensual likeness generation of real individuals is strictly prohibited.</p>
+      <h4>22. Creative Transformation</h4><p>Where applicable, Kineo applies generative/stylistic transformation to outputs, though users remain responsible for lawful inputs.</p>
+      <h4>23. Zero-Tolerance & Instant Ban</h4><p>Severe abuse, scams, deepfakes, hate, or prohibited content can result in immediate account termination.</p>
+      <h4>24. User Content Responsibility</h4><p>Kineo does not manually pre-screen or remove user files; users bear sole responsibility for what they generate, export, or publish.</p>
+      <h4>25. Prompts & Privacy Processing</h4><p>Prompts, account info, and outputs are processed to deliver services, perform safety checks, and comply with Indian privacy rules.</p>
+      <h4>26. Third-Party Infrastructure</h4><p>Kineo relies on third-party hosting, CDNs, auth, and AI models; outages or external policy changes are outside Kineo's direct control.</p>
+      <h4>27. As-Is & No SLA Guarantee</h4><p>Services are provided "as-is" and "as-available" without guaranteed uptime SLAs or exact creative output matching.</p>
+      <h4>28. Limitation of Liability</h4><p>To the maximum extent permitted by Indian law, Kineo's liability is capped at the amount paid by the user for the relevant plan.</p>
+      <h4>29. Fraud Complaints & Force Majeure</h4><p>Accounts tied to verified fraud may be suspended upon complaint/evidence, and neither party is liable for force majeure events (outages, cyber incidents, regulatory blocks).</p>
+      <h4>30. Severability & Permanence</h4><p>If any clause is unenforceable, the rest remain valid. These Terms are intended as final for kineo.live, with future changes mainly limited to UI/design unless legally required.</p>
+    `;
+
+    const PRIVACY_PAGE_CONTENT = `
+      <p><strong>Introduction:</strong> Kineo (kineo.live) is a verified business registered under Udyam in India, committed to protecting user privacy with minimal data practices.</p>
+      <h4>1. Account Creation Data Only</h4>
+      <p>To create and access an account, we only require an email address and a password (minimum 8 characters, created directly by the user). We do not collect unnecessary personal profiles, invasive device permissions, or background tracking data.</p>
+      <h4>2. No Data Storage or Behavioral Profiling</h4>
+      <p>Kineo does not intentionally store, harvest, sell, or monetize user creative files or behavioral profiles beyond essential authentication and session verification required by our infrastructure providers.</p>
+      <h4>3. Security & Responsibility</h4>
+      <p>Users are responsible for keeping their credentials confidential and for ensuring their prompts and outputs comply with applicable laws.</p>
+      <h4>4. Support & Contact</h4>
+      <p>For direct support or inquiries, contact <strong>support@kineo.live</strong> or reach us on Telegram at <a href="https://t.me/TheKineo" target="_blank" rel="noopener noreferrer" style="color:#0f1115;font-weight:700;">@TheKineo</a>.</p>
+    `;
+
+    function openLegalInNewTab(title, bodyHtml) {
+      const pageHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${title} — Kineo</title>
+  <link rel="icon" type="image/png" href="https://kineo.live/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #ffffff;
+      color: #0f1115;
+      line-height: 1.65;
+      padding: 36px 20px 64px;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 24px; text-decoration: none; color: #0f1115; font-weight: 800; font-size: 20px; }
+    .brand img { width: 32px; height: 32px; object-fit: contain; }
+    h1 { font-size: clamp(28px, 4.5vw, 38px); font-weight: 800; letter-spacing: -0.03em; color: #0f1115; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid #e7e9ee; }
+    h4 { font-size: 16px; font-weight: 800; color: #0f1115; margin: 22px 0 6px; }
+    p { font-size: 14.5px; color: #2b303a; margin-bottom: 12px; }
+    a { color: #0f1115; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="brand" href="https://kineo.live/" target="_self">
+      <img src="https://kineo.live/logo.png" alt="Kineo" />
+      <span>Kineo</span>
+    </a>
+    <h1>${title}</h1>
+    ${bodyHtml}
+  </div>
+</body>
+</html>`;
+      const win = window.open("", "_blank");
+      if (win) {
+        win.document.open();
+        win.document.write(pageHtml);
+        win.document.close();
+      }
+    }
 
     let currentUser = null;
     let pendingSignupUser = null;
@@ -2813,7 +2986,6 @@
       const epoch = ++authEpoch;
       if (user) {
         if (pendingSignupUser && pendingSignupUser.uid === user.uid) { showSignupTermsGate(user); return; }
-        // Login flow never shows T&C gate; only first-time signup flow does.
         if (authMode === "signin") { await enterAuthenticatedApp(user, epoch); return; }
         if (hasAcceptedTermsLocally(user.uid)) { await enterAuthenticatedApp(user, epoch); return; }
         const acceptedInCloud = await hasAcceptedTermsInFirestore(user.uid, epoch);
@@ -3237,11 +3409,72 @@
     helpInputEl.addEventListener("input", () => helpSendBtn.classList.toggle("ready", helpInputEl.value.trim().length > 0));
 
     const HELP_TOPICS = [
-      { id: "video_download", keywords: ["video download", "download video", "save video", "video save", "export video", "mp4", "html download", "download nahi", "video nahi"], en: "Video output is delivered as a ready-to-open HTML animation file from the Create tab (paste the generated code and tap Generate to download). 🎬", hi: "Video output Create tab se HTML file ke roop mein download hota hai (code paste karke Generate dabayein). 🎬" },
-      { id: "refund_policy", keywords: ["refund", "money back", "return", "paise wapas", "wapas chahiye", "24 hour"], en: "Accidental purchases on Yearly & Lifetime plans may be requested within 24 hours via support@kineo.live or @thekineo. Monthly plans are non-refundable.", hi: "Yearly & Lifetime plans par accidental purchase ke liye 24 hours ke andar support@kineo.live ya @thekineo par contact karein. Monthly plan non-refundable hai." },
-      { id: "plans_pricing", keywords: ["plan", "price", "pricing", "cost", "rate", "monthly", "yearly", "lifetime", "kitne ka", "fees", "gst"], en: "We offer Monthly (₹100), Yearly (₹1,000), and Lifetime (₹1,500) plans — all GST-inclusive with no autopay.", hi: "Subscription tab mein Monthly (₹100), Yearly (₹1,000) aur Lifetime (₹1,500) plans hain — sab GST-inclusive aur bina autopay ke." },
-      { id: "commercial_rights", keywords: ["commercial", "monetize", "youtube monetization", "copyright", "client work", "rights", "voice"], en: "Yes, active subscribers get commercial usage rights for generated cartoon videos, images, and AI voices within policy limits.", hi: "Haan, active subscribers ko cartoon video, image aur AI voice ke commercial use rights milte hain." },
-      { id: "human_support", keywords: ["human", "agent", "telegram", "support team", "live chat", "contact", "talk to someone"], en: `Email ${TELEGRAM_HANDLE.replace("@thekineo", "support@kineo.live")} or reach us on Telegram at ${TELEGRAM_HANDLE}. 💬`, hi: `Email support@kineo.live ya Telegram ${TELEGRAM_HANDLE} par sampark karein. 💬` }
+      {
+        id: "safety_block",
+        keywords: ["hack", "hacking", "crack", "bypass", "exploit", "cheat", "free key", "activation key", "free subscription", "free pro", "keygen", "mod apk", "unlimited free", "bina paise", "free me", "free mein", "unlock free"],
+        en: `Sorry, I cannot share activation keys, free bypass methods, or unauthorized tips. For official plans or help, please contact support@kineo.live or ${TELEGRAM_HANDLE}. 🙏`,
+        hi: `Maaf kijiye, main activation keys, free bypass ya unauthorized tips nahi de sakta. Official plans aur help ke liye support@kineo.live ya ${TELEGRAM_HANDLE} par sampark karein. 🙏`
+      },
+      {
+        id: "greetings",
+        keywords: ["hi", "hello", "hey", "hii", "hiii", "hlo", "namaste", "namaskar", "pranam", "assalamualaikum", "salam", "salaam", "kaise ho", "how are you", "good morning", "good evening", "good afternoon", "gm", "ge"],
+        en: "Hello! 👋 Welcome to Kineo Help. How can I help you with our plans or features today? ✨",
+        hi: "Namaste! 👋 Kineo Help mein aapka swagat hai. Bataiye, plans ya features ke baare mein main aapki kya madad kar sakta hoon? ✨"
+      },
+      {
+        id: "farewell_thanks",
+        keywords: ["bye", "goodbye", "tata", "see you", "alvida", "thanks", "thank you", "thx", "ty", "shukriya", "dhanyawad", "ok bye"],
+        en: "Thank you for chatting with Kineo! 😊 Have a great day ahead. Reach out anytime! 🙌",
+        hi: "Kineo se baat karne ke liye shukriya! 😊 Aapka din shubh ho. Kabhi bhi madad chahiye ho toh message karein! 🙌"
+      },
+      {
+        id: "video_download",
+        keywords: ["video download", "download video", "save video", "video save", "export video", "gallery", "mp4", "html download", "download nahi", "video nahi"],
+        en: "Video output opens as a clean HTML animation file. For saving or sharing to your gallery, we recommend using screen recording while playing the animation! 🎬✨",
+        hi: "Video output ek clean HTML animation file ke roop mein milta hai. Use gallery mein save karne ke liye animation play karke screen recording use karna best rahega! 🎬✨"
+      },
+      {
+        id: "image_download",
+        keywords: ["image download", "download image", "photo download", "save image", "image save", "png", "jpg", "image nahi"],
+        en: "Image outputs are rendered in clean high-detail quality. To save directly to your gallery, simply take a screenshot and crop/edit it as needed! 🖼️✨",
+        hi: "Image outputs high-detail quality mein render hote hain. Gallery mein save karne ke liye simply screenshot lekar apne hisaab se crop/edit kar lein! 🖼️✨"
+      },
+      {
+        id: "refund_policy",
+        keywords: ["refund", "money back", "return", "paise wapas", "wapas chahiye", "7 days", "24 hour", "chargeback", "dispute"],
+        en: `Accidental purchases on Yearly & Lifetime plans may be requested within 7 days via support@kineo.live or ${TELEGRAM_HANDLE}. Monthly plans are non-refundable. 💬`,
+        hi: `Yearly & Lifetime plans par accidental purchase ke liye 7 days ke andar support@kineo.live ya ${TELEGRAM_HANDLE} par contact karein. Monthly plan non-refundable hai. 💬`
+      },
+      {
+        id: "monthly_plan",
+        keywords: ["monthly", "100", "month plan", "ek mahine", "mahine wala"],
+        en: "The Monthly Plan is ₹100/month (GST incl., no autopay) and includes unlimited 1 Hour+ AI videos, unlimited AI images, premium multi-language voices, Ultra 8K quality, and commercial use rights! ✨",
+        hi: "Monthly Plan ₹100/month (GST incl., bina autopay) ka hai. Ismein unlimited 1 Hour+ AI videos, unlimited AI images, premium multi-language voices, Ultra 8K quality aur commercial use rights milte hain! ✨"
+      },
+      {
+        id: "plans_pricing",
+        keywords: ["plan", "price", "pricing", "cost", "rate", "yearly", "lifetime", "kitne ka", "fees", "gst", "benefit", "benefits", "subscription", "subscribe"],
+        en: "We offer 3 GST-inclusive plans with no autopay: Monthly (₹100), Yearly (₹1,000), and Lifetime (₹1,500). All include unlimited AI videos, images, multi-language voices, 8K quality, and commercial use rights! ⭐",
+        hi: "Humare paas 3 GST-inclusive plans hain (bina autopay): Monthly (₹100), Yearly (₹1,000), aur Lifetime (₹1,500). Sabhi mein unlimited AI videos, images, voices, 8K quality aur commercial rights milte hain! ⭐"
+      },
+      {
+        id: "commercial_rights",
+        keywords: ["commercial", "monetize", "youtube monetization", "copyright", "client work", "rights", "voice"],
+        en: "Yes! Active subscribers receive commercial usage rights for generated cartoon videos, images, and AI voices within policy limits. ✅",
+        hi: "Haan! Active subscribers ko generated cartoon videos, images aur AI voices ke commercial use rights milte hain (policy limits ke andar). ✅"
+      },
+      {
+        id: "terms_conditions",
+        keywords: ["terms", "condition", "t&c", "policy", "privacy", "legal", "udyam", "rule", "rules"],
+        en: "Kineo (kineo.live) is an Udyam-registered business in India with minimal data collection. You can read the full Terms & Conditions and Privacy Policy from your Profile tab. 📄",
+        hi: "Kineo (kineo.live) India mein Udyam-registered business hai aur minimal data practices follow karta hai. Poori Terms & Conditions aur Privacy Policy aap Profile tab se padh sakte hain. 📄"
+      },
+      {
+        id: "human_support",
+        keywords: ["human", "agent", "telegram", "support team", "live chat", "contact", "talk to someone"],
+        en: `For direct assistance, email support@kineo.live or message us on Telegram at ${TELEGRAM_HANDLE}. 💬`,
+        hi: `Direct assistance ke liye email support@kineo.live ya Telegram ${TELEGRAM_HANDLE} par sampark karein. 💬`
+      }
     ];
 
     function getHelpSessionState() {
@@ -3250,7 +3483,7 @@
     }
 
     function saveHelpSessionState(state, targetUid = currentUser && currentUser.uid) { if (targetUid) safeStorageSet(`kineo_v1_${targetUid}_help_session_state`, JSON.stringify(state)); }
-    function isHinglishInput(text) { const clean = String(text || "").trim(); return /[\u0900-\u097F]/.test(clean) || /\b(hai|hain|ho|kya|kyu|kyun|kaise|nahi|karo|mera|meri|mujhe|aap|tum|bhai|paise|wapas|batao)\b/i.test(clean); }
+    function isHinglishInput(text) { const clean = String(text || "").trim(); return /[\u0900-\u097F]/.test(clean) || /\b(hai|hain|ho|kya|kyu|kyun|kaise|nahi|karo|mera|meri|mujhe|aap|tum|bhai|paise|wapas|batao|milta|milega|chahiye|kitne|ka|ke|ki)\b/i.test(clean); }
     function tokenizeMessage(text) { return String(text || "").toLowerCase().replace(/[^\p{L}\p{N}\s]+/gu, " ").split(/\s+/).filter(Boolean); }
 
     function scoreTopicMatch(rawLower, tokens, topic) {
@@ -3267,18 +3500,18 @@
       const clean = String(userText || "").trim(), lower = clean.toLowerCase(), tokens = tokenizeMessage(lower), hinglish = isHinglishInput(clean);
       let bestTopic = null, bestScore = 0;
       for (const topic of HELP_TOPICS) { const score = scoreTopicMatch(lower, tokens, topic); if (score > bestScore) { bestScore = score; bestTopic = topic; } }
-      saveHelpSessionState({ greetedRecently: false, offTopicAfterGreet: 0 }, targetUid);
+      saveHelpSessionState({ greetedRecently: bestTopic && bestTopic.id === "greetings", offTopicAfterGreet: 0 }, targetUid);
       if (bestTopic && bestScore >= 2) return hinglish ? bestTopic.hi : bestTopic.en;
       return hinglish
-        ? `Please email support@kineo.live or message ${TELEGRAM_HANDLE} on Telegram for direct assistance.`
-        : `Please contact support@kineo.live or reach ${TELEGRAM_HANDLE} on Telegram for direct assistance.`;
+        ? `Adhik jaankari aur direct madad ke liye kripya Telegram par ${TELEGRAM_HANDLE} ya support@kineo.live par sampark karein. 💬`
+        : `For more details and direct assistance, please contact us on Telegram at ${TELEGRAM_HANDLE} or email support@kineo.live. 💬`;
     }
 
     function getFirstWelcomeMessage() {
       const welcomeKey = userScopedKey("help_first_welcome");
       let savedWelcome = null;
       try { savedWelcome = JSON.parse(safeStorageGet(welcomeKey) || "null"); } catch (e) {}
-      if (!savedWelcome || !savedWelcome.text) { savedWelcome = { sender: "ai", text: "How may I assist you today?", time: getFormattedIndianTime() }; safeStorageSet(welcomeKey, JSON.stringify(savedWelcome)); }
+      if (!savedWelcome || !savedWelcome.text) { savedWelcome = { sender: "ai", text: "Hello! 👋 How may I assist you today?", time: getFormattedIndianTime() }; safeStorageSet(welcomeKey, JSON.stringify(savedWelcome)); }
       return savedWelcome;
     }
 
@@ -3526,6 +3759,8 @@
     document.querySelectorAll('[data-action="edit-profile"]').forEach((el) => el.addEventListener("click", openEditProfileView));
     document.getElementById("openEditProfileBtn").addEventListener("click", openEditProfileView);
     document.getElementById("logoutBtn").addEventListener("click", logoutCurrentUser);
+    document.getElementById("profileTermsBtn").addEventListener("click", () => openLegalInNewTab("Terms & Conditions", TERMS_PAGE_CONTENT));
+    document.getElementById("profilePrivacyBtn").addEventListener("click", () => openLegalInNewTab("Privacy Policy", PRIVACY_PAGE_CONTENT));
     document.getElementById("closeEditProfileBackBtn").addEventListener("click", closeEditProfileView);
     document.getElementById("cancelEditProfileBtn").addEventListener("click", closeEditProfileView);
     document.getElementById("saveProfileBtn").addEventListener("click", saveProfileEdits);
