@@ -393,6 +393,10 @@
       flex: 1;
     }
 
+    #tabSubscription {
+      max-width: 980px;
+    }
+
     .tab-container.active { display: block; animation: fadeInTab 0.18s ease-out; }
 
     .tab-container.help-full-bleed {
@@ -447,9 +451,7 @@
     }
 
     /* ==================== SHOWCASE SECTIONS ==================== */
-    .showcase-section {
-      margin-bottom: 30px;
-    }
+    .showcase-section { margin-bottom: 30px; }
 
     .showcase-header {
       display: flex;
@@ -466,11 +468,7 @@
       color: var(--text-primary);
     }
 
-    .showcase-nav-group {
-      display: none;
-      align-items: center;
-      gap: 6px;
-    }
+    .showcase-nav-group { display: none; align-items: center; gap: 6px; }
 
     @media (min-width: 768px) {
       .showcase-nav-group { display: inline-flex; }
@@ -491,16 +489,8 @@
       transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
     }
 
-    .carousel-arrow-btn:hover:not(:disabled) {
-      background: var(--bg-subtle);
-      border-color: var(--border-medium);
-    }
-
-    .carousel-arrow-btn:disabled {
-      opacity: 0.32;
-      cursor: not-allowed;
-      color: var(--text-tertiary);
-    }
+    .carousel-arrow-btn:hover:not(:disabled) { background: var(--bg-subtle); border-color: var(--border-medium); }
+    .carousel-arrow-btn:disabled { opacity: 0.32; cursor: not-allowed; color: var(--text-tertiary); }
 
     .showcase-track {
       display: flex;
@@ -516,7 +506,6 @@
 
     .showcase-track::-webkit-scrollbar { display: none; }
 
-    /* Mobile: 2 items per view, natural aspect ratio */
     .showcase-card {
       flex: 0 0 calc((100% - 12px) / 2);
       border-radius: 14px;
@@ -528,21 +517,12 @@
       scroll-snap-align: start;
     }
 
-    /* Desktop: 3 items per view */
     @media (min-width: 768px) {
-      .showcase-card {
-        flex: 0 0 calc((100% - 24px) / 3);
-      }
+      .showcase-card { flex: 0 0 calc((100% - 24px) / 3); }
     }
 
-    .showcase-card video,
-    .showcase-card img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
+    .showcase-card video, .showcase-card img { width: 100%; height: auto; display: block; }
 
-    /* Centered Play Button Overlay */
     .video-play-overlay {
       position: absolute;
       inset: 0;
@@ -558,13 +538,8 @@
       transition: background-color 0.15s ease;
     }
 
-    .video-play-overlay:hover {
-      background: rgba(15, 17, 21, 0.34);
-    }
-
-    .video-play-overlay.hidden {
-      display: none;
-    }
+    .video-play-overlay:hover { background: rgba(15, 17, 21, 0.34); }
+    .video-play-overlay.hidden { display: none; }
 
     .play-circle-icon {
       width: 44px;
@@ -579,22 +554,11 @@
       transition: transform 0.15s ease;
     }
 
-    .video-play-overlay:hover .play-circle-icon {
-      transform: scale(1.07);
-    }
+    .video-play-overlay:hover .play-circle-icon { transform: scale(1.07); }
 
     /* ==================== CUSTOM AI AUDIO SHOWCASE ==================== */
-    .audio-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 640px) {
-      .audio-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
+    .audio-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .audio-grid { grid-template-columns: repeat(2, 1fr); } }
 
     .audio-card {
       background: #f8f9fb;
@@ -622,74 +586,18 @@
       transition: background-color 0.15s ease, transform 0.12s ease;
     }
 
-    .audio-play-btn:hover {
-      background: var(--accent-hover);
-    }
+    .audio-play-btn:hover { background: var(--accent-hover); }
+    .audio-play-btn:active { transform: scale(0.95); }
+    .audio-play-btn .icon-pause { display: none; }
+    .audio-card.is-playing .audio-play-btn .icon-play { display: none; }
+    .audio-card.is-playing .audio-play-btn .icon-pause { display: block; }
 
-    .audio-play-btn:active {
-      transform: scale(0.95);
-    }
-
-    .audio-play-btn .icon-pause {
-      display: none;
-    }
-
-    .audio-card.is-playing .audio-play-btn .icon-play {
-      display: none;
-    }
-
-    .audio-card.is-playing .audio-play-btn .icon-pause {
-      display: block;
-    }
-
-    .audio-meta {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .audio-card-label {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text-primary);
-      line-height: 1.2;
-      letter-spacing: -0.01em;
-    }
-
-    .audio-card-sub {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .audio-progress-wrap {
-      margin-top: 6px;
-      padding: 4px 0;
-      cursor: pointer;
-    }
-
-    .audio-progress-track {
-      width: 100%;
-      height: 6px;
-      border-radius: var(--radius-pill);
-      background: #e2e5ec;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .audio-progress-fill {
-      width: 0%;
-      height: 100%;
-      border-radius: var(--radius-pill);
-      background: var(--accent-black);
-      transition: width 0.08s linear;
-    }
+    .audio-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .audio-card-label { font-size: 15px; font-weight: 800; color: var(--text-primary); line-height: 1.2; letter-spacing: -0.01em; }
+    .audio-card-sub { font-size: 12.5px; font-weight: 500; color: var(--text-secondary); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .audio-progress-wrap { margin-top: 6px; padding: 4px 0; cursor: pointer; }
+    .audio-progress-track { width: 100%; height: 6px; border-radius: var(--radius-pill); background: #e2e5ec; position: relative; overflow: hidden; }
+    .audio-progress-fill { width: 0%; height: 100%; border-radius: var(--radius-pill); background: var(--accent-black); transition: width 0.08s linear; }
 
     .audio-use-btn {
       height: 36px;
@@ -708,20 +616,10 @@
       transition: background-color 0.15s ease, transform 0.12s ease;
     }
 
-    .audio-use-btn:hover {
-      background: var(--accent-hover);
-    }
+    .audio-use-btn:hover { background: var(--accent-hover); }
+    .audio-use-btn:active { transform: scale(0.96); }
 
-    .audio-use-btn:active {
-      transform: scale(0.96);
-    }
-
-    /* Try Kineo Black Pill CTA */
-    .try-kineo-wrap {
-      display: flex;
-      justify-content: center;
-      margin: 8px 0 12px;
-    }
+    .try-kineo-wrap { display: flex; justify-content: center; margin: 8px 0 12px; }
 
     .try-kineo-pill-btn {
       height: 48px;
@@ -743,16 +641,76 @@
       transition: background-color 0.15s ease, transform 0.12s ease;
     }
 
-    .try-kineo-pill-btn:hover {
-      background: var(--accent-hover);
+    .try-kineo-pill-btn:hover { background: var(--accent-hover); }
+    .try-kineo-pill-btn:active { transform: scale(0.98); }
+
+    /* ==================== SUBSCRIPTION SECTION (3-TIER) ==================== */
+    .loop-timer-banner.hidden, .pricing-section-wrap.hidden { display: none; }
+
+    .loop-timer-banner {
+      background: #f6f7fa;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-pill);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 22px;
+      max-width: 360px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
-    .try-kineo-pill-btn:active {
-      transform: scale(0.98);
+    .timer-digits { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--accent-indigo); }
+
+    .sub-hero-wrap { text-align: center; margin-bottom: 26px; }
+
+    .sub-hero-title {
+      font-size: clamp(28px, 4.5vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
     }
 
-    /* ==================== EXISTING APP STYLES ==================== */
-    .benefits-list { display: grid; grid-template-columns: 1fr; gap: 11px; }
+    .sub-hero-sub { font-size: 15.5px; color: var(--text-secondary); }
+
+    .active-plan-banner {
+      display: none;
+      background: #f5f7ff;
+      border: 1px solid #dfe5ff;
+      border-radius: var(--radius-card);
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .active-plan-banner.visible { display: block; }
+    .active-plan-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+
+    .pro-pill-badge {
+      background: var(--accent-indigo);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .live-dot-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--success-green);
+    }
+
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success-green); }
+
+    .benefits-list { display: grid; grid-template-columns: 1fr; gap: 11px; margin-bottom: 24px; }
 
     @media (min-width: 640px) {
       .benefits-list { grid-template-columns: repeat(2, 1fr); }
@@ -788,90 +746,156 @@
 
     .benefit-title { font-size: 15px; font-weight: 700; line-height: 1.3; }
     .benefit-sub { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
-    .loop-timer-banner.hidden, .pricing-offer-card.hidden { display: none; }
 
-    .loop-timer-banner {
-      background: #f6f7fa;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-pill);
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 18px;
+    /* 3-Column Pricing Grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: stretch;
+      margin-top: 12px;
     }
 
-    .timer-digits { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--accent-indigo); }
-
-    .sub-hero-title {
-      font-size: clamp(24px, 4vw, 32px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 6px;
+    @media (min-width: 820px) {
+      .pricing-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        align-items: center;
+      }
     }
 
-    .sub-hero-sub { font-size: 15px; color: var(--text-secondary); margin-bottom: 18px; }
-
-    .active-plan-banner {
-      display: none;
-      background: #f5f7ff;
-      border: 1px solid #dfe5ff;
-      border-radius: var(--radius-card);
-      padding: 18px;
-      margin-bottom: 20px;
-    }
-
-    .active-plan-banner.visible { display: block; }
-    .active-plan-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
-
-    .pro-pill-badge {
-      background: var(--accent-indigo);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-    }
-
-    .live-dot-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--success-green);
-    }
-
-    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success-green); }
-
-    .pricing-offer-card {
+    .plan-card {
+      position: relative;
       background: #ffffff;
       border: 1px solid var(--border-light);
       border-radius: 22px;
-      padding: 22px 20px;
-      margin-top: 20px;
+      padding: 28px 22px 24px;
       box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
       text-align: center;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .offer-tag {
+    .plan-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-float);
+    }
+
+    .plan-card.recommended {
+      border: 2px solid var(--accent-indigo);
+      background: linear-gradient(180deg, #f8f9ff 0%, #ffffff 34%);
+      box-shadow: 0 12px 30px rgba(79, 70, 229, 0.12);
+    }
+
+    @media (min-width: 820px) {
+      .plan-card.recommended {
+        padding: 34px 24px 28px;
+        transform: scale(1.03);
+      }
+      .plan-card.recommended:hover {
+        transform: scale(1.03) translateY(-3px);
+      }
+    }
+
+    .recommended-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent-indigo);
+      color: #ffffff;
       font-size: 11.5px;
       font-weight: 800;
-      letter-spacing: 0.08em;
-      color: var(--text-tertiary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .discount-pill {
+      display: inline-block;
+      align-self: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 12px;
+    }
+
+    .plan-name {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       margin-bottom: 10px;
     }
 
-    .price-row { display: flex; align-items: baseline; justify-content: center; gap: 12px; margin-bottom: 18px; }
-    .price-strike { font-size: 20px; font-weight: 600; color: var(--text-tertiary); text-decoration: line-through; }
-    .price-current { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; }
+    .plan-price-strike {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      text-decoration: line-through;
+      margin-bottom: 2px;
+    }
+
+    .plan-price-current {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    .plan-price-period {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      margin-bottom: 18px;
+    }
+
+    .plan-divider {
+      height: 1px;
+      background: var(--border-light);
+      margin-bottom: 16px;
+    }
+
+    .plan-features-list {
+      list-style: none;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+      flex: 1;
+    }
+
+    .plan-features-list li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .plan-features-list li svg {
+      flex-shrink: 0;
+      color: var(--accent-black);
+    }
+
+    .activation-link-wrap {
+      text-align: center;
+      margin-top: 22px;
+    }
 
     .activation-link-btn {
-      margin-top: 14px;
       background: none;
       border: none;
       font-family: inherit;
@@ -881,11 +905,12 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
 
     .activation-link-btn:hover { color: var(--text-primary); }
 
+    /* ==================== STUDIO ==================== */
     .studio-mode-switch-wrap {
       width: 100%;
       display: flex;
@@ -919,10 +944,7 @@
       transition: all 0.15s ease;
     }
 
-    .studio-mode-btn.active {
-      background: var(--accent-black);
-      color: #ffffff;
-    }
+    .studio-mode-btn.active { background: var(--accent-black); color: #ffffff; }
 
     .studio-heading { font-size: clamp(22px, 3.6vw, 28px); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 4px; }
     .studio-sub { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 16px; }
@@ -960,11 +982,7 @@
       tab-size: 2;
     }
 
-    .prompt-textarea:focus, .prompt-textarea:focus-visible {
-      background: #ffffff;
-      border-color: var(--border-light);
-      outline: none;
-    }
+    .prompt-textarea:focus, .prompt-textarea:focus-visible { background: #ffffff; border-color: var(--border-light); outline: none; }
 
     .section-mini-label { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); margin: 14px 0 8px; display: block; }
 
@@ -984,11 +1002,7 @@
       text-align: left;
     }
 
-    .ratio-btn.active, .quality-btn.active, .audio-option-btn.active {
-      background: #f2f4f7;
-      border-color: var(--accent-black);
-    }
-
+    .ratio-btn.active, .quality-btn.active, .audio-option-btn.active { background: #f2f4f7; border-color: var(--accent-black); }
     .ratio-box-inner { border: 1.5px solid var(--text-primary); border-radius: 3px; display: block; }
     .ratio-text-main { font-size: 13px; font-weight: 700; }
     .ratio-text-sub { font-size: 11px; color: var(--text-secondary); }
@@ -1012,11 +1026,7 @@
     .quality-btn-main { font-size: 13.5px; font-weight: 800; }
     .quality-btn-sub { font-size: 10.5px; font-weight: 600; color: var(--text-secondary); }
 
-    .audio-options-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
+    .audio-options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 
     .audio-option-btn {
       background: #ffffff;
@@ -1031,13 +1041,7 @@
       text-align: center;
     }
 
-    .studio-feedback {
-      display: none;
-      margin-top: 10px;
-      font-size: 13.5px;
-      font-weight: 600;
-      word-break: break-word;
-    }
+    .studio-feedback { display: none; margin-top: 10px; font-size: 13.5px; font-weight: 600; word-break: break-word; }
     .studio-feedback.error { display: block; color: var(--danger-red); }
 
     .audio-unavailable-notice {
@@ -1071,6 +1075,7 @@
     .progress-fill { width: 0%; height: 100%; background: var(--accent-black); transition: width 0.25s ease; }
     .progress-subnote { font-size: 12.5px; font-weight: 600; color: var(--text-secondary); margin-top: 8px; }
 
+    /* ==================== HELP CHAT ==================== */
     .help-header {
       padding: 12px 18px;
       background: #ffffff;
@@ -1148,11 +1153,7 @@
       font-size: 14.5px;
     }
 
-    .help-input-field:focus, .help-input-field:focus-visible {
-      background: #ffffff;
-      border-color: var(--border-medium);
-      outline: none;
-    }
+    .help-input-field:focus, .help-input-field:focus-visible { background: #ffffff; border-color: var(--border-medium); outline: none; }
 
     .help-send-btn {
       width: 44px;
@@ -1170,6 +1171,7 @@
 
     .help-send-btn.ready { background: var(--accent-black); color: #ffffff; }
 
+    /* ==================== PROFILE ==================== */
     .profile-page-title { font-size: clamp(24px, 4vw, 30px); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 2px; }
     .profile-page-sub { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 20px; }
     .profile-avatar-block { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 20px; }
@@ -1376,6 +1378,7 @@
     .bio-textarea:focus, .bio-textarea:focus-visible { border-color: var(--border-medium); outline: none; }
     .bio-textarea::-webkit-resizer { display: none; }
 
+    /* ==================== BOTTOM NAV ==================== */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -1428,6 +1431,7 @@
 
     .nav-plus-btn.active, .nav-plus-btn:hover { background: var(--accent-black); color: #ffffff; }
 
+    /* ==================== MODALS ==================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1611,8 +1615,8 @@
           <p>You must be at least 13 years old to use Kineo. Users aged 13–17 require parent or legal guardian consent and supervision.</p>
           <h4>2. Account Access &amp; Authentication</h4>
           <p>Kineo is a 100% paid platform; aside from email and an 8-character password for login, no extra personal data is collected. You are responsible for keeping your credentials secure. Report any unauthorized access to support@kineo.live.</p>
-          <h4>3. Services and Lifetime Access</h4>
-          <p>Kineo provides AI tools for text-to-cartoon video generation, AI image generation workflows, and text-to-voice audio synthesis. There is no credit system or recurring usage cap; a single one-time lifetime subscription grants unlimited access to Kineo's included services at the price displayed at checkout.</p>
+          <h4>3. Services and Subscriptions</h4>
+          <p>Kineo provides AI tools for text-to-cartoon video generation, AI image generation workflows, and text-to-voice audio synthesis. Users may choose between Monthly, Yearly, or Lifetime access plans at the prices displayed at checkout.</p>
           <h4>4. Acceptable Use</h4>
           <p>Use Kineo lawfully and responsibly. You must not generate, upload, or distribute content that is unlawful, abusive, defamatory, or infringes on the rights of others.</p>
           <h4>5. Ownership and Commercial Use Rights</h4>
@@ -1632,41 +1636,15 @@
           <h4>12. Refund &amp; Cancellation Policy</h4>
           <p>You may request a refund within 7 days of purchase by emailing support@kineo.live. Refunds are granted strictly for accidental/mistaken purchases only, and are not applicable if the account has already been used to generate content. Once approved, refunds are processed within 5 to 7 working days to the original payment method.</p>
           <h4>13. Digital Delivery &amp; Shipping</h4>
-          <p>Kineo is a 100% digital service; there is no physical shipping or delivery. Upon successful payment confirmation, lifetime digital access is activated immediately on your account.</p>
-          <h4>14. Pricing &amp; Currency</h4>
-          <p>Kineo charges a one-time fee for lifetime access. The price is ₹100 (INR) for users in India and $10 USD (or equivalent local currency based on your region) for international users.</p>
-          <h4>15. Business Identity &amp; Contact Information</h4>
+          <p>Kineo is a 100% digital service; there is no physical shipping or delivery. Upon successful payment confirmation, digital access is activated immediately on your account.</p>
+          <h4>14. Business Identity &amp; Contact Information</h4>
           <p>Kineo is operated from Prayagraj, Uttar Pradesh, India. For support, queries, or legal matters, contact us at support@kineo.live or +91 8467894654.</p>
-          <h4>16. AI Generation &amp; Output Delivery</h4>
-          <p>Kineo delivers text-to-cartoon video, AI image, and text-to-voice outputs directly from user prompts so creators can review, edit, and publish their media as needed.</p>
-          <h4>17. Infrastructure &amp; General Privacy</h4>
-          <p>Kineo relies on standard external infrastructure to maintain authentication, security, and content delivery. Only essential account information is processed to run the service, without selling user data or running intrusive advertising trackers.</p>
-          <h4>18. Pricing Inclusivity &amp; No Auto-Debit</h4>
-          <p>All listed prices (₹100 INR for India and $10 USD or equivalent internationally) are inclusive of applicable taxes and represent strictly one-time lifetime payments with zero recurring billing, auto-debit, or hidden renewals.</p>
-          <h4>19. Chargebacks &amp; Payment Disputes</h4>
+          <h4>15. Chargebacks &amp; Payment Disputes</h4>
           <p>If a duplicate payment or checkout issue occurs, contact support@kineo.live before filing a bank chargeback so we can resolve it directly. Unverified or fraudulent disputes may result in account suspension.</p>
-          <h4>20. Intellectual Property &amp; Prompt Compliance</h4>
-          <p>Users must ensure their prompts and inputs respect third-party copyrights, trademarks, and publicity rights. Rights or takedown notices can be submitted to support@kineo.live.</p>
-          <h4>21. Fair Use &amp; Platform Integrity</h4>
-          <p>Unlimited access is intended for normal individual creator use. Automated scraping, bot abuse, unauthorized account sharing or resale, and actions that disrupt platform stability are prohibited.</p>
-          <h4>22. Service Continuity &amp; Upgrades</h4>
-          <p>Kineo is actively maintained for ongoing availability, with routine upgrades, maintenance, and feature enhancements applied over time.</p>
-          <h4>23. Independent Operator &amp; Grievance Redressal</h4>
-          <p>Kineo is independently owned and operated by an individual creator based in Prayagraj, Uttar Pradesh, India. Valid support, billing, and grievance requests are typically addressed within 24 to 72 working hours via support@kineo.live or +91 8467894654.</p>
-          <h4>24. Security &amp; Account Protection</h4>
-          <p>Users are encouraged to use strong, unique credentials and notify Kineo immediately upon noticing any unauthorized login attempts or account anomalies.</p>
-          <h4>25. Third-Party Links &amp; Integrations</h4>
-          <p>Payment gateways and external links referenced during checkout operate under their own terms and policies, independent of Kineo's core platform rules.</p>
-          <h4>26. Prohibited Automation &amp; Reverse Engineering</h4>
-          <p>Attempting to bypass access controls, extract internal workflows, or reverse-engineer platform interfaces is strictly prohibited.</p>
-          <h4>27. Notices &amp; Communications</h4>
-          <p>Official notices, policy updates, and account responses may be sent to the email address registered with your Kineo account or published on Kineo.live.</p>
-          <h4>28. Waiver &amp; Non-Transferability</h4>
-          <p>Failure to enforce any provision immediately does not waive Kineo's future rights. Lifetime access granted to an account is non-transferable unless explicitly approved in writing.</p>
-          <h4>29. Amendments &amp; Severability</h4>
-          <p>Kineo may update these Terms and Conditions periodically to reflect platform growth or legal requirements; continued use indicates acceptance. If any clause is held unenforceable, the remaining terms remain in full effect.</p>
-          <h4>30. Entire Agreement</h4>
-          <p>These Terms and Conditions constitute the complete agreement between you and Kineo regarding platform usage, superseding prior informal discussions or understandings.</p>
+          <h4>16. Intellectual Property &amp; Fair Use</h4>
+          <p>Users must ensure their prompts and inputs respect third-party copyrights, trademarks, and publicity rights. Unlimited access is intended for normal individual creator use. Automated scraping, bot abuse, or unauthorized account sharing/resale are prohibited.</p>
+          <h4>17. Amendments &amp; Entire Agreement</h4>
+          <p>Kineo may update these Terms and Conditions periodically to reflect platform growth or legal requirements; continued use indicates acceptance.</p>
         </div>
 
         <label class="kineo-terms-check" for="signupTermsCheckbox">
@@ -1719,41 +1697,31 @@
           <div class="showcase-card">
             <video src="https://github.com/kineoai/Kineo/releases/download/v1.0/vid1.mp4" preload="metadata" playsinline></video>
             <button type="button" class="video-play-overlay" aria-label="Play video 1">
-              <span class="play-circle-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-              </span>
+              <span class="play-circle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>
             </button>
           </div>
           <div class="showcase-card">
             <video src="https://github.com/kineoai/Kineo/releases/download/v1.0/vid2.mp4" preload="metadata" playsinline></video>
             <button type="button" class="video-play-overlay" aria-label="Play video 2">
-              <span class="play-circle-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-              </span>
+              <span class="play-circle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>
             </button>
           </div>
           <div class="showcase-card">
             <video src="https://github.com/kineoai/Kineo/releases/download/v1.0/vid3.mp4" preload="metadata" playsinline></video>
             <button type="button" class="video-play-overlay" aria-label="Play video 3">
-              <span class="play-circle-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-              </span>
+              <span class="play-circle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>
             </button>
           </div>
           <div class="showcase-card">
             <video src="https://github.com/kineoai/Kineo/releases/download/v1.0/vid4.mp4" preload="metadata" playsinline></video>
             <button type="button" class="video-play-overlay" aria-label="Play video 4">
-              <span class="play-circle-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-              </span>
+              <span class="play-circle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>
             </button>
           </div>
           <div class="showcase-card">
             <video src="https://github.com/kineoai/Kineo/releases/download/v1.0/vid5.mp4" preload="metadata" playsinline></video>
             <button type="button" class="video-play-overlay" aria-label="Play video 5">
-              <span class="play-circle-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-              </span>
+              <span class="play-circle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>
             </button>
           </div>
         </div>
@@ -1773,25 +1741,15 @@
           </div>
         </div>
         <div id="imageTrack" class="showcase-track" tabindex="0">
-          <div class="showcase-card">
-            <img src="img1.png" alt="AI Image 1" loading="lazy" />
-          </div>
-          <div class="showcase-card">
-            <img src="img2.png" alt="AI Image 2" loading="lazy" />
-          </div>
-          <div class="showcase-card">
-            <img src="img3.png" alt="AI Image 3" loading="lazy" />
-          </div>
-          <div class="showcase-card">
-            <img src="img4.png" alt="AI Image 4" loading="lazy" />
-          </div>
-          <div class="showcase-card">
-            <img src="img5.png" alt="AI Image 5" loading="lazy" />
-          </div>
+          <div class="showcase-card"><img src="img1.png" alt="AI Image 1" loading="lazy" /></div>
+          <div class="showcase-card"><img src="img2.png" alt="AI Image 2" loading="lazy" /></div>
+          <div class="showcase-card"><img src="img3.png" alt="AI Image 3" loading="lazy" /></div>
+          <div class="showcase-card"><img src="img4.png" alt="AI Image 4" loading="lazy" /></div>
+          <div class="showcase-card"><img src="img5.png" alt="AI Image 5" loading="lazy" /></div>
         </div>
       </section>
 
-      <!-- AI Audio Showcase (Custom Modern Player) -->
+      <!-- AI Audio Showcase -->
       <section class="showcase-section" aria-label="AI Audio Showcase">
         <div class="showcase-header">
           <h2 class="showcase-tag">AI Audio Showcase</h2>
@@ -1800,21 +1758,14 @@
           <div class="audio-card" data-voice-gender="Male">
             <audio src="aud1.mp3" preload="metadata"></audio>
             <button type="button" class="audio-play-btn" aria-label="Play Male Voice">
-              <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <polygon points="7 5 19 12 7 19 7 5"></polygon>
-              </svg>
-              <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <rect x="6" y="5" width="4" height="14" rx="1"></rect>
-                <rect x="14" y="5" width="4" height="14" rx="1"></rect>
-              </svg>
+              <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 5 19 12 7 19 7 5"></polygon></svg>
+              <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
             </button>
             <div class="audio-meta">
               <span class="audio-card-label">Male Voice</span>
               <span class="audio-card-sub">Deep &amp; natural • <span class="audio-duration">0:13</span></span>
               <div class="audio-progress-wrap" role="slider" aria-label="Audio progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                <div class="audio-progress-track">
-                  <div class="audio-progress-fill"></div>
-                </div>
+                <div class="audio-progress-track"><div class="audio-progress-fill"></div></div>
               </div>
             </div>
             <button type="button" class="audio-use-btn" data-use-voice="Male">USE</button>
@@ -1823,21 +1774,14 @@
           <div class="audio-card" data-voice-gender="Female">
             <audio src="aud2.mp3" preload="metadata"></audio>
             <button type="button" class="audio-play-btn" aria-label="Play Female Voice">
-              <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <polygon points="7 5 19 12 7 19 7 5"></polygon>
-              </svg>
-              <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <rect x="6" y="5" width="4" height="14" rx="1"></rect>
-                <rect x="14" y="5" width="4" height="14" rx="1"></rect>
-              </svg>
+              <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 5 19 12 7 19 7 5"></polygon></svg>
+              <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
             </button>
             <div class="audio-meta">
               <span class="audio-card-label">Female Voice</span>
               <span class="audio-card-sub">Warm &amp; expressive • <span class="audio-duration">0:13</span></span>
               <div class="audio-progress-wrap" role="slider" aria-label="Audio progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                <div class="audio-progress-track">
-                  <div class="audio-progress-fill"></div>
-                </div>
+                <div class="audio-progress-track"><div class="audio-progress-fill"></div></div>
               </div>
             </div>
             <button type="button" class="audio-use-btn" data-use-voice="Female">USE</button>
@@ -1845,14 +1789,12 @@
         </div>
       </section>
 
-      <!-- Try Kineo Pill Button -->
       <div class="try-kineo-wrap">
-        <button id="tryKineoBtn" type="button" class="try-kineo-pill-btn">
-          <span>Try Kineo</span>
-        </button>
+        <button id="tryKineoBtn" type="button" class="try-kineo-pill-btn"><span>Try Kineo</span></button>
       </div>
     </main>
 
+    <!-- ==================== SUBSCRIPTION TAB (NEW 3-TIER) ==================== -->
     <section id="tabSubscription" class="tab-container" role="tabpanel">
       <div id="offerLoopBanner" class="loop-timer-banner">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -1864,26 +1806,81 @@
 
       <div id="activePlanBanner" class="active-plan-banner">
         <div class="active-plan-top">
-          <span class="pro-pill-badge">PRO PLAN</span>
+          <span id="activePlanBadge" class="pro-pill-badge">PRO PLAN</span>
           <span class="live-dot-status"><span class="live-dot"></span> Plan Active</span>
         </div>
         <div style="font-size:18px;font-weight:800;">Kineo Pro is active</div>
-        <div style="font-size:13.5px;color:var(--text-secondary);margin-top:2px;">Lifetime access to all cartoon video, AI image, and voice tools is unlocked.</div>
+        <div id="activePlanSubDesc" style="font-size:13.5px;color:var(--text-secondary);margin-top:2px;">Full access to all cartoon video, AI image, and voice tools is unlocked.</div>
       </div>
 
-      <h2 id="subSectionHeading" class="sub-hero-title">Become a Lifetime Member</h2>
-      <p id="subSectionSubheading" class="sub-hero-sub">Everything included in the Kineo Lifetime Subscription:</p>
+      <div class="sub-hero-wrap">
+        <h2 id="subSectionHeading" class="sub-hero-title">Become a Member</h2>
+        <p id="subSectionSubheading" class="sub-hero-sub">Everything included with your Kineo Subscription:</p>
+      </div>
 
-      <div id="subBenefitsContainer" class="benefits-list"></div>
+      <div id="subBenefitsContainer" class="benefits-list" style="display:none;"></div>
 
-      <div id="pricingOfferCard" class="pricing-offer-card">
-        <div class="offer-tag">LIFETIME MEMBERSHIP OFFER</div>
-        <div class="price-row">
-          <span class="price-strike">₹10,000</span>
-          <span class="price-current">₹100</span>
+      <div id="pricingSectionWrap" class="pricing-section-wrap">
+        <div class="pricing-grid">
+          <!-- Monthly Plan -->
+          <div class="plan-card">
+            <span class="discount-pill">98% OFF</span>
+            <h3 class="plan-name">Monthly Plan</h3>
+            <div class="plan-price-strike">₹5,000</div>
+            <div class="plan-price-current">₹100</div>
+            <div class="plan-price-period">/ month</div>
+            <div class="plan-divider"></div>
+            <ul class="plan-features-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Unlimited 1 Hour+ AI Videos</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Unlimited AI Images</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Premium Multi-language Voices</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Ultra 8K Video Quality</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Commercial Use Rights</span></li>
+            </ul>
+            <button type="button" class="btn-primary-pill" data-plan-btn="monthly">Subscribe Now</button>
+          </div>
+
+          <!-- Lifetime Plan (Recommended) -->
+          <div class="plan-card recommended">
+            <div class="recommended-badge">★ RECOMMENDED</div>
+            <span class="discount-pill">95% OFF</span>
+            <h3 class="plan-name">Lifetime Plan</h3>
+            <div class="plan-price-strike">₹30,000</div>
+            <div class="plan-price-current">₹1,500</div>
+            <div class="plan-price-period">one-time payment</div>
+            <div class="plan-divider"></div>
+            <ul class="plan-features-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Unlimited 1 Hour+ AI Videos</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Unlimited AI Images</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Premium Multi-language Voices</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Ultra 8K Video Quality</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Commercial Use Rights</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>7-Day Refund Guarantee</span></li>
+            </ul>
+            <button type="button" class="btn-primary-pill" data-plan-btn="lifetime">Subscribe Now</button>
+          </div>
+
+          <!-- Yearly Plan -->
+          <div class="plan-card">
+            <span class="discount-pill">93% OFF</span>
+            <h3 class="plan-name">Yearly Plan</h3>
+            <div class="plan-price-strike">₹15,000</div>
+            <div class="plan-price-current">₹1,000</div>
+            <div class="plan-price-period">/ year</div>
+            <div class="plan-divider"></div>
+            <ul class="plan-features-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Unlimited 1 Hour+ AI Videos</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Unlimited AI Images</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Premium Multi-language Voices</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Ultra 8K Video Quality</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Commercial Use Rights</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>7-Day Refund Guarantee</span></li>
+            </ul>
+            <button type="button" class="btn-primary-pill" data-plan-btn="yearly">Subscribe Now</button>
+          </div>
         </div>
-        <button id="openPaymentModalBtn" type="button" class="btn-primary-pill">Get Lifetime Access</button>
-        <div>
+
+        <div class="activation-link-wrap">
           <button id="openActivationModalBtn" type="button" class="activation-link-btn">
             <span>Have an Activation Key?</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1895,6 +1892,7 @@
       </div>
     </section>
 
+    <!-- ==================== CREATE TAB ==================== -->
     <section id="tabCreate" class="tab-container" role="tabpanel">
       <div class="brand-topbar">
         <div class="brand-left">
@@ -1922,61 +1920,31 @@
           <div class="ratio-grid" id="aspectRatioGrid">
             <button type="button" class="ratio-btn active" data-ratio="16:9">
               <span class="ratio-box-inner" style="width:22px;height:13px;"></span>
-              <span>
-                <div class="ratio-text-main">16:9</div>
-                <div class="ratio-text-sub">Landscape</div>
-              </span>
+              <span><div class="ratio-text-main">16:9</div><div class="ratio-text-sub">Landscape</div></span>
             </button>
             <button type="button" class="ratio-btn" data-ratio="9:16">
               <span class="ratio-box-inner" style="width:13px;height:22px;"></span>
-              <span>
-                <div class="ratio-text-main">9:16</div>
-                <div class="ratio-text-sub">Reels / Shorts</div>
-              </span>
+              <span><div class="ratio-text-main">9:16</div><div class="ratio-text-sub">Reels / Shorts</div></span>
             </button>
             <button type="button" class="ratio-btn" data-ratio="1:1">
               <span class="ratio-box-inner" style="width:17px;height:17px;"></span>
-              <span>
-                <div class="ratio-text-main">1:1</div>
-                <div class="ratio-text-sub">Square</div>
-              </span>
+              <span><div class="ratio-text-main">1:1</div><div class="ratio-text-sub">Square</div></span>
             </button>
             <button type="button" class="ratio-btn" data-ratio="4:5">
               <span class="ratio-box-inner" style="width:15px;height:19px;"></span>
-              <span>
-                <div class="ratio-text-main">4:5</div>
-                <div class="ratio-text-sub">Portrait</div>
-              </span>
+              <span><div class="ratio-text-main">4:5</div><div class="ratio-text-sub">Portrait</div></span>
             </button>
           </div>
 
           <div id="videoQualitySection">
             <span class="section-mini-label">Select Video Quality</span>
             <div class="quality-grid" id="videoQualityGrid">
-              <button type="button" class="quality-btn" data-quality="480p">
-                <span class="quality-btn-main">480p</span>
-                <span class="quality-btn-sub">SD</span>
-              </button>
-              <button type="button" class="quality-btn" data-quality="720p">
-                <span class="quality-btn-main">720p</span>
-                <span class="quality-btn-sub">HD</span>
-              </button>
-              <button type="button" class="quality-btn active" data-quality="1080p">
-                <span class="quality-btn-main">1080p</span>
-                <span class="quality-btn-sub">Full HD</span>
-              </button>
-              <button type="button" class="quality-btn" data-quality="1440p">
-                <span class="quality-btn-main">1440p</span>
-                <span class="quality-btn-sub">2K QHD</span>
-              </button>
-              <button type="button" class="quality-btn" data-quality="4K">
-                <span class="quality-btn-main">4K</span>
-                <span class="quality-btn-sub">Ultra HD</span>
-              </button>
-              <button type="button" class="quality-btn" data-quality="8K">
-                <span class="quality-btn-main">8K</span>
-                <span class="quality-btn-sub">Master</span>
-              </button>
+              <button type="button" class="quality-btn" data-quality="480p"><span class="quality-btn-main">480p</span><span class="quality-btn-sub">SD</span></button>
+              <button type="button" class="quality-btn" data-quality="720p"><span class="quality-btn-main">720p</span><span class="quality-btn-sub">HD</span></button>
+              <button type="button" class="quality-btn active" data-quality="1080p"><span class="quality-btn-main">1080p</span><span class="quality-btn-sub">Full HD</span></button>
+              <button type="button" class="quality-btn" data-quality="1440p"><span class="quality-btn-main">1440p</span><span class="quality-btn-sub">2K QHD</span></button>
+              <button type="button" class="quality-btn" data-quality="4K"><span class="quality-btn-main">4K</span><span class="quality-btn-sub">Ultra HD</span></button>
+              <button type="button" class="quality-btn" data-quality="8K"><span class="quality-btn-main">8K</span><span class="quality-btn-sub">Master</span></button>
             </div>
           </div>
         </div>
@@ -1992,9 +1960,7 @@
         <button id="generateVideoBtn" type="button" class="btn-primary-pill" style="margin-top:16px;">Generate Video</button>
 
         <div id="audioErrorBox" class="audio-unavailable-notice" role="alert" aria-live="polite">
-          <svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
-            <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-          </svg>
+          <svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /></svg>
           <span>Service temporarily unavailable. Please try again later.</span>
         </div>
 
@@ -2005,14 +1971,13 @@
             <span id="progressStatusLabel">Preparing cartoon studio...</span>
             <span id="progressPercentText">0%</span>
           </div>
-          <div class="progress-track">
-            <div id="progressFillBar" class="progress-fill"></div>
-          </div>
+          <div class="progress-track"><div id="progressFillBar" class="progress-fill"></div></div>
           <div id="progressSubNote" class="progress-subnote">Initializing scene pipeline...</div>
         </div>
       </div>
     </section>
 
+    <!-- ==================== HELP TAB ==================== -->
     <section id="tabHelp" class="tab-container help-full-bleed" role="tabpanel">
       <div class="help-header">
         <div class="help-avatar-wrap" aria-hidden="true">
@@ -2036,10 +2001,7 @@
               <path fill="#FFFFFF" d="M10.5 16.2L6.8 12.5l1.4-1.4 2.3 2.3 5.3-5.3 1.4 1.4-6.7 7.6z"/>
             </svg>
           </div>
-          <div id="helpPresenceStatus" class="help-status-row">
-            <span class="live-dot"></span>
-            <span id="helpPresenceText">Online</span>
-          </div>
+          <div id="helpPresenceStatus" class="help-status-row"><span class="live-dot"></span><span id="helpPresenceText">Online</span></div>
         </div>
       </div>
 
@@ -2048,13 +2010,12 @@
       <form id="helpChatForm" class="help-input-bar">
         <input id="helpMessageInput" type="text" class="help-input-field" placeholder="Type a message..." autocomplete="off" aria-label="Chat message" />
         <button id="helpSendBtn" type="submit" class="help-send-btn" aria-label="Send message">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
-          </svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
         </button>
       </form>
     </section>
 
+    <!-- ==================== PROFILE TAB ==================== -->
     <section id="tabProfile" class="tab-container" role="tabpanel">
       <div id="profileOverviewView">
         <h2 class="profile-page-title">Profile</h2>
@@ -2067,26 +2028,17 @@
 
         <div class="profile-details-card">
           <button type="button" class="profile-detail-row" data-action="edit-profile">
-            <div>
-              <div class="detail-label">Email</div>
-              <div id="profileCardEmail" class="detail-value">user@gmail.com</div>
-            </div>
+            <div><div class="detail-label">Email</div><div id="profileCardEmail" class="detail-value">user@gmail.com</div></div>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </button>
 
           <button type="button" class="profile-detail-row" data-action="edit-profile">
-            <div>
-              <div class="detail-label">Gender</div>
-              <div id="profileCardGender" class="detail-value">Prefer not to say</div>
-            </div>
+            <div><div class="detail-label">Gender</div><div id="profileCardGender" class="detail-value">Prefer not to say</div></div>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </button>
 
           <button type="button" class="profile-detail-row" data-action="edit-profile">
-            <div>
-              <div class="detail-label">Bio</div>
-              <div id="profileCardBio" class="detail-value">Welcome to Kineo</div>
-            </div>
+            <div><div class="detail-label">Bio</div><div id="profileCardBio" class="detail-value">Welcome to Kineo</div></div>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </button>
         </div>
@@ -2193,11 +2145,11 @@
   <div id="paymentModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="paymentModalTitle" class="modal-title">Lifetime Plan — ₹100</h3>
+        <h3 id="paymentModalTitle" class="modal-title">Lifetime Plan — ₹1,500</h3>
         <button type="button" class="modal-close-btn" data-close-modal="paymentModal" aria-label="Close">×</button>
       </div>
       <div class="qr-preview-box">
-        <img src="https://kineo.live/qr.png" alt="Kineo Payment QR Code" class="qr-preview-img" />
+        <img id="paymentQrImg" src="qr3.png" alt="Kineo Payment QR Code" class="qr-preview-img" />
         <p class="qr-instruction-note">
           Scan this QR code using PhonePe, Paytm, GPay, or any UPI app (or take a screenshot to upload), then tap <strong>Confirm Payment</strong> to activate your access.
         </p>
@@ -2216,7 +2168,7 @@
       </div>
       <div id="activationFormState">
         <p class="activation-desc">
-          Enter your activation key to unlock Kineo Pro lifetime access.
+          Enter your activation key to unlock your Kineo Pro subscription.
         </p>
         <input
           id="activationKeyInput"
@@ -2238,8 +2190,8 @@
           </svg>
         </div>
         <div style="font-size:18px;font-weight:800;margin-bottom:4px;">Payment Verified</div>
-        <div style="font-size:13.5px;font-weight:600;color:var(--success-green);">
-          Kineo Pro lifetime access is now active.
+        <div id="activationSuccessSub" style="font-size:13.5px;font-weight:600;color:var(--success-green);">
+          Kineo Pro access is now active.
         </div>
       </div>
     </div>
@@ -2252,7 +2204,7 @@
       </div>
       <h3 id="subRequiredTitle" class="modal-title" style="margin-bottom:8px;">Subscription Required</h3>
       <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px;">
-        Please activate the Kineo Lifetime Subscription to generate content without limits, unlock AI voice generation, and use live chat support.
+        Please activate a Kineo Subscription to generate content without limits, unlock AI voice generation, and use live chat support.
       </p>
       <div class="modal-actions-stack">
         <button id="goToSubBtn" type="button" class="btn-primary-pill">Go to Subscription</button>
@@ -2280,7 +2232,43 @@
     const db = firebase.firestore();
     auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
 
-    const ACTIVATION_KEY_SECRET = "D2H0A2N7";
+    // ==================== PLAN CONFIG & KEYS ====================
+    const SUBSCRIPTION_PLANS = {
+      monthly: {
+        id: "monthly",
+        name: "Monthly Plan",
+        priceText: "₹100",
+        qr: "qr1.png",
+        key: "D2H0A2N7",
+        badge: "MONTHLY PLAN",
+        desc: "Your Monthly Plan is active with unlimited video, image, and voice generation."
+      },
+      yearly: {
+        id: "yearly",
+        name: "Yearly Plan",
+        priceText: "₹1,000",
+        qr: "qr2.png",
+        key: "D0H0A8N2",
+        badge: "YEARLY PLAN",
+        desc: "Your Yearly Plan is active with unlimited video, image, and voice generation."
+      },
+      lifetime: {
+        id: "lifetime",
+        name: "Lifetime Plan",
+        priceText: "₹1,500",
+        qr: "qr3.png",
+        key: "L2I0F0E8",
+        badge: "LIFETIME PRO",
+        desc: "Lifetime access to all cartoon video, AI image, and voice tools is unlocked."
+      }
+    };
+
+    const ACTIVATION_KEYS_MAP = {
+      D2H0A2N7: "monthly",
+      D0H0A8N2: "yearly",
+      L2I0F0E8: "lifetime"
+    };
+
     const TELEGRAM_CONFIRM_URL = "https://t.me/thekineo?text=I%20have%20purchased%20the%20subscription.%20Please%20activate%20my%20subscription.";
     const AUDIO_PROXY_WORKER_URL = "https://autumn-mountain-0cd3.kineoofficial.workers.dev/";
     const AUDIO_ALLOWED_ORIGINS = ["https://kineo.live", "https://www.kineo.live", "https://keno.live", "https://www.keno.live"];
@@ -2328,6 +2316,7 @@
     let activeHelpTab = "home";
     let selectedEditGender = "Prefer not to say";
     let cloudSubActive = false;
+    let cloudSubPlan = "lifetime";
     let cloudSubActivatedAtMs = null;
     let userCycleAnchorMs = null;
     let isActivatingKey = false;
@@ -2339,9 +2328,7 @@
     let serverSyncedUtcMs = Date.now();
 
     function getNormalizedNowMs() {
-      if (typeof performance !== "undefined") {
-        return serverSyncedUtcMs + (performance.now() - BOOT_PERF_NOW);
-      }
+      if (typeof performance !== "undefined") return serverSyncedUtcMs + (performance.now() - BOOT_PERF_NOW);
       return Date.now();
     }
 
@@ -2400,8 +2387,7 @@
       if (e.key === "Tab") {
         const focusables = getFocusableElements(activeModalEl);
         if (focusables.length === 0) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
+        const first = focusables[0], last = focusables[focusables.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
@@ -2459,6 +2445,13 @@
       return (getNormalizedNowMs() - activatedAtMs) < SEVEN_DAYS_MS;
     }
 
+    function getActivePlanId() {
+      const saved = safeStorageGet(userScopedKey("pro_plan"));
+      if (saved && SUBSCRIPTION_PLANS[saved]) return saved;
+      if (cloudSubPlan && SUBSCRIPTION_PLANS[cloudSubPlan]) return cloudSubPlan;
+      return "lifetime";
+    }
+
     function renderBenefitsLists() {
       const subContainer = document.getElementById("subBenefitsContainer");
       if (!subContainer) return;
@@ -2498,12 +2491,9 @@
           new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 3000))
         ]);
         if (expectedEpoch !== authEpoch) return false;
-        if (snap && snap.exists) {
-          const data = snap.data() || {};
-          if (data.termsAccepted === true) {
-            safeStorageSet(`kineo_v1_${uid}_profile_terms_accepted`, "true");
-            return true;
-          }
+        if (snap && snap.exists && (snap.data() || {}).termsAccepted === true) {
+          safeStorageSet(`kineo_v1_${uid}_profile_terms_accepted`, "true");
+          return true;
         }
       } catch (e) {}
       return false;
@@ -2585,10 +2575,7 @@
         document.getElementById("signupTermsGate").style.display = "none";
         await enterAuthenticatedApp(user, epoch);
       } finally {
-        if (epoch === authEpoch) {
-          isAcceptingTerms = false;
-          if (btnEl) btnEl.disabled = false;
-        }
+        if (epoch === authEpoch) { isAcceptingTerms = false; if (btnEl) btnEl.disabled = false; }
       }
     }
 
@@ -2599,16 +2586,20 @@
       return cloudSubActive === true;
     }
 
-    function setSubscribedActive() {
+    function setSubscribedActive(planId = "lifetime") {
       if (!currentUser || !currentUser.uid) return;
+      const validPlan = SUBSCRIPTION_PLANS[planId] ? planId : "lifetime";
       const nowMs = getNormalizedNowMs();
       cloudSubActive = true;
+      cloudSubPlan = validPlan;
       cloudSubActivatedAtMs = nowMs;
 
       safeStorageSet(userScopedKey("pro_active"), "true");
+      safeStorageSet(userScopedKey("pro_plan"), validPlan);
       safeStorageSet(userScopedKey("sub_activated_at_ms"), String(nowMs));
       safeStorageSet("kineo_v1_locked_pro_active", "true");
       safeStorageSet("kineo_v1_locked_pro_uid", currentUser.uid);
+      safeStorageSet("kineo_v1_locked_pro_plan", validPlan);
       safeStorageSet("kineo_v1_locked_sub_activated_at_ms", String(nowMs));
 
       syncSubscriptionUI();
@@ -2617,8 +2608,9 @@
         uid: currentUser.uid,
         email: currentUser.email || "",
         proActive: true,
+        subPlan: validPlan,
         subActivatedAtMs: nowMs,
-        subscription: { isActive: true, plan: "lifetime", activatedAtMs: nowMs, updatedAt: firebase.firestore.FieldValue.serverTimestamp() },
+        subscription: { isActive: true, plan: validPlan, activatedAtMs: nowMs, updatedAt: firebase.firestore.FieldValue.serverTimestamp() },
         activatedAt: firebase.firestore.FieldValue.serverTimestamp()
       }, { merge: true }).catch(() => {});
     }
@@ -2650,10 +2642,7 @@
     }
 
     function ensureSubscriptionTabAnchor() {
-      if (!currentUser || !currentUser.uid) {
-        userCycleAnchorMs = getUserTimerAnchorMs(null);
-        return;
-      }
+      if (!currentUser || !currentUser.uid) { userCycleAnchorMs = getUserTimerAnchorMs(null); return; }
       const anchorKey = userScopedKey("timer_anchor_ms");
       const existing = parseInt(safeStorageGet(anchorKey) || "0", 10);
       if (!existing || existing <= 0) {
@@ -2679,6 +2668,13 @@
         anchorMs = normalizeAnchorMs(data.timerAnchorMs, anchorMs);
         safeStorageSet(`kineo_v1_${user.uid}_timer_anchor_ms`, String(anchorMs));
       }
+
+      const planFromCloud = (data.subscription && data.subscription.plan) || data.subPlan;
+      if (planFromCloud && SUBSCRIPTION_PLANS[planFromCloud]) {
+        cloudSubPlan = planFromCloud;
+        safeStorageSet(`kineo_v1_${user.uid}_pro_plan`, planFromCloud);
+      }
+
       if (!localPro) {
         if (typeof data.subActivatedAtMs === "number" && data.subActivatedAtMs > 0) {
           cloudSubActivatedAtMs = data.subActivatedAtMs;
@@ -2738,9 +2734,7 @@
         (safeStorageGet("kineo_v1_locked_pro_active") === "true" && safeStorageGet("kineo_v1_locked_pro_uid") === user.uid);
       const localActivatedAt = parseInt(
         safeStorageGet(`kineo_v1_${user.uid}_sub_activated_at_ms`) ||
-        safeStorageGet("kineo_v1_locked_sub_activated_at_ms") ||
-        "0",
-        10
+        safeStorageGet("kineo_v1_locked_sub_activated_at_ms") || "0", 10
       );
       cloudSubActive = localPro;
       cloudSubActivatedAtMs = localActivatedAt > 0 ? localActivatedAt : null;
@@ -2759,17 +2753,20 @@
           }
           if (localPro && !(data.proActive === true || (data.subscription && data.subscription.isActive === true))) {
             const actMs = cloudSubActivatedAtMs || anchorMs;
-            docRef.set({ proActive: true, subActivatedAtMs: actMs, subscription: { isActive: true, plan: "lifetime", activatedAtMs: actMs }, email: user.email || "" }, { merge: true }).catch(() => {});
+            const planId = getActivePlanId();
+            docRef.set({ proActive: true, subPlan: planId, subActivatedAtMs: actMs, subscription: { isActive: true, plan: planId, activatedAtMs: actMs }, email: user.email || "" }, { merge: true }).catch(() => {});
           }
         } else {
           const profile = getUserProfileStore();
           const actMs = localPro ? (cloudSubActivatedAtMs || anchorMs) : null;
+          const planId = localPro ? getActivePlanId() : "free";
           await docRef.set({
             uid: user.uid,
             email: user.email || "",
             proActive: localPro,
+            subPlan: planId,
             subActivatedAtMs: actMs,
-            subscription: { isActive: localPro, plan: localPro ? "lifetime" : "free", activatedAtMs: actMs },
+            subscription: { isActive: localPro, plan: planId, activatedAtMs: actMs },
             timerAnchorMs: anchorMs,
             profile: { gender: profile.gender, bio: profile.bio },
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -2849,12 +2846,10 @@
       authMode = mode;
       setAuthMessage("");
       const isSignUp = mode === "signup";
-      const signUpTab = document.getElementById("modeSignUpTab");
-      const signInTab = document.getElementById("modeSignInTab");
-      signUpTab.classList.toggle("active", isSignUp);
-      signUpTab.setAttribute("aria-selected", String(isSignUp));
-      signInTab.classList.toggle("active", !isSignUp);
-      signInTab.setAttribute("aria-selected", String(!isSignUp));
+      document.getElementById("modeSignUpTab").classList.toggle("active", isSignUp);
+      document.getElementById("modeSignUpTab").setAttribute("aria-selected", String(isSignUp));
+      document.getElementById("modeSignInTab").classList.toggle("active", !isSignUp);
+      document.getElementById("modeSignInTab").setAttribute("aria-selected", String(!isSignUp));
 
       document.getElementById("authMainHeading").textContent = isSignUp ? "Create your account" : "Log in to Kineo";
       document.getElementById("authMainSubtitle").textContent = isSignUp
@@ -2880,10 +2875,8 @@
       event.preventDefault();
       if (isProcessingAuth) return;
       setAuthMessage("");
-
       const email = authEmailInput.value.trim();
       const password = authPasswordInput.value;
-
       if (!email) { setAuthMessage("Please enter a valid email address."); return; }
       if (password.length < 8) { setAuthMessage("Password must be at least 8 characters long."); return; }
 
@@ -2911,19 +2904,11 @@
         if (authMode === "signup") {
           const cred = await auth.createUserWithEmailAndPassword(email, password);
           if (epoch !== authEpoch) return;
-          if (cred && cred.user) {
-            pendingSignupUser = cred.user;
-            pendingSignupUid = cred.user.uid;
-            showSignupTermsGate(cred.user);
-          }
+          if (cred && cred.user) { pendingSignupUser = cred.user; pendingSignupUid = cred.user.uid; showSignupTermsGate(cred.user); }
         } else {
           const cred = await auth.signInWithEmailAndPassword(email, password);
           if (epoch !== authEpoch) return;
-          if (cred && cred.user) {
-            pendingSignupUser = null;
-            pendingSignupUid = null;
-            await enterAuthenticatedApp(cred.user, epoch);
-          }
+          if (cred && cred.user) { pendingSignupUser = null; pendingSignupUid = null; await enterAuthenticatedApp(cred.user, epoch); }
         }
       } catch (err) {
         if (authMode === "signup") resetTurnstileWidget();
@@ -2933,9 +2918,7 @@
         else if (code === "auth/weak-password") setAuthMessage("Password should be at least 8 characters.");
         else if (code === "auth/user-not-found" || code === "auth/wrong-password" || code === "auth/invalid-credential") {
           setAuthMessage("Account not found or incorrect password. Please check and try again.");
-        } else {
-          setAuthMessage((err && err.message) ? err.message : "Authentication failed. Please try again.");
-        }
+        } else setAuthMessage((err && err.message) ? err.message : "Authentication failed. Please try again.");
       } finally {
         isProcessingAuth = false;
         emailAuthSubmitBtn.disabled = false;
@@ -2981,11 +2964,8 @@
       renderProfileData();
       initHelpChat();
       switchTab("home");
-      try {
-        await syncUserCloudState(user, expectedEpoch);
-      } finally {
-        if (expectedEpoch === authEpoch) isHydratingUserState = false;
-      }
+      try { await syncUserCloudState(user, expectedEpoch); }
+      finally { if (expectedEpoch === authEpoch) isHydratingUserState = false; }
     }
 
     auth.onAuthStateChanged(async (user) => {
@@ -3064,14 +3044,22 @@
 
     function syncSubscriptionUI() {
       const active = isSubscribed();
+      const planInfo = SUBSCRIPTION_PLANS[getActivePlanId()] || SUBSCRIPTION_PLANS.lifetime;
       renderBenefitsLists();
       document.getElementById("offerLoopBanner").classList.toggle("hidden", active);
       document.getElementById("activePlanBanner").classList.toggle("visible", active);
-      document.getElementById("pricingOfferCard").classList.toggle("hidden", active);
-      document.getElementById("subSectionHeading").textContent = active ? "Your Premium Benefits" : "Become a Lifetime Member";
-      document.getElementById("subSectionSubheading").textContent = active
-        ? "Active benefits unlocked with your Kineo Lifetime Plan:"
-        : "Everything included in the Kineo Lifetime Subscription:";
+      document.getElementById("pricingSectionWrap").classList.toggle("hidden", active);
+      document.getElementById("subBenefitsContainer").style.display = active ? "grid" : "none";
+
+      if (active) {
+        document.getElementById("activePlanBadge").textContent = planInfo.badge;
+        document.getElementById("activePlanSubDesc").textContent = planInfo.desc;
+        document.getElementById("subSectionHeading").textContent = "Your Premium Benefits";
+        document.getElementById("subSectionSubheading").textContent = `Active benefits unlocked with your Kineo ${planInfo.name}:`;
+      } else {
+        document.getElementById("subSectionHeading").textContent = "Become a Member";
+        document.getElementById("subSectionSubheading").textContent = "Everything included with your Kineo Subscription:";
+      }
     }
 
     function updateOfferCountdownDisplay() {
@@ -3081,8 +3069,7 @@
       const anchor = normalizeAnchorMs(userCycleAnchorMs, getUserTimerAnchorMs(currentUser));
       userCycleAnchorMs = anchor;
       const elapsedMs = Math.max(0, nowMs - anchor);
-      const totalCycleMs = TWENTY_FOUR_HOURS_MS;
-      const remainingMs = totalCycleMs - (elapsedMs % totalCycleMs);
+      const remainingMs = TWENTY_FOUR_HOURS_MS - (elapsedMs % TWENTY_FOUR_HOURS_MS);
       const remainingSec = Math.max(0, Math.ceil(remainingMs / 1000) - 1);
       const hrs = String(Math.floor(remainingSec / 3600)).padStart(2, "0");
       const mins = String(Math.floor((remainingSec % 3600) / 60)).padStart(2, "0");
@@ -3096,20 +3083,14 @@
       const msToNextSecond = 1000 - (getNormalizedNowMs() % 1000);
       globalTickerTimeout = setTimeout(() => {
         updateOfferCountdownDisplay();
-        if (currentUser && isSubscribed()) {
-          const currentRefundState = isSevenDayRefundWindowActive();
-          if (currentRefundState !== lastRefundWindowState) renderBenefitsLists();
-        }
+        if (currentUser && isSubscribed() && isSevenDayRefundWindowActive() !== lastRefundWindowState) renderBenefitsLists();
         scheduleNextAlignedTick();
       }, Math.max(50, msToNextSecond));
     }
 
-    function startGlobalTimers() {
-      userCycleAnchorMs = getUserTimerAnchorMs(currentUser);
-      updateOfferCountdownDisplay();
-      scheduleNextAlignedTick();
-    }
-    startGlobalTimers();
+    userCycleAnchorMs = getUserTimerAnchorMs(currentUser);
+    updateOfferCountdownDisplay();
+    scheduleNextAlignedTick();
 
     ["visibilitychange", "pageshow", "focus"].forEach((evtName) => {
       window.addEventListener(evtName, () => {
@@ -3117,15 +3098,23 @@
         userCycleAnchorMs = normalizeAnchorMs(userCycleAnchorMs, getUserTimerAnchorMs(currentUser));
         updateOfferCountdownDisplay();
         scheduleNextAlignedTick();
-        if (currentUser && isSubscribed()) {
-          const currentRefundState = isSevenDayRefundWindowActive();
-          if (currentRefundState !== lastRefundWindowState) renderBenefitsLists();
-        }
+        if (currentUser && isSubscribed() && isSevenDayRefundWindowActive() !== lastRefundWindowState) renderBenefitsLists();
       });
     });
 
-    function openPaymentModal() { openModal("paymentModal"); }
-    function confirmPaymentAndRedirectTelegram() { closeModal("paymentModal"); window.open(TELEGRAM_CONFIRM_URL, "_blank", "noopener,noreferrer"); }
+    function openPaymentModalForPlan(planId) {
+      const plan = SUBSCRIPTION_PLANS[planId] || SUBSCRIPTION_PLANS.lifetime;
+      document.getElementById("paymentModalTitle").textContent = `${plan.name} — ${plan.priceText}`;
+      const qrEl = document.getElementById("paymentQrImg");
+      qrEl.src = plan.qr;
+      qrEl.alt = `${plan.name} QR Code`;
+      openModal("paymentModal");
+    }
+
+    function confirmPaymentAndRedirectTelegram() {
+      closeModal("paymentModal");
+      window.open(TELEGRAM_CONFIRM_URL, "_blank", "noopener,noreferrer");
+    }
 
     function openActivationModal() {
       isActivatingKey = false;
@@ -3149,11 +3138,19 @@
       const inputEl = document.getElementById("activationKeyInput");
       const errEl = document.getElementById("activationErrorMsg");
       const btnEl = document.getElementById("activateKeySubmitBtn");
-      if (inputEl.value.trim() === ACTIVATION_KEY_SECRET) {
+      const enteredKey = inputEl.value.trim().toUpperCase();
+      const matchedPlanId = ACTIVATION_KEYS_MAP[enteredKey];
+
+      if (matchedPlanId) {
+        const plan = SUBSCRIPTION_PLANS[matchedPlanId];
         isActivatingKey = true;
-        errEl.textContent = ""; inputEl.classList.remove("shake"); inputEl.disabled = true;
-        btnEl.disabled = true; btnEl.textContent = "Activating...";
-        setSubscribedActive();
+        errEl.textContent = "";
+        inputEl.classList.remove("shake");
+        inputEl.disabled = true;
+        btnEl.disabled = true;
+        btnEl.textContent = "Activating...";
+        setSubscribedActive(matchedPlanId);
+        document.getElementById("activationSuccessSub").textContent = `Kineo ${plan.name} is now active.`;
         setTimeout(() => {
           document.getElementById("activationFormState").style.display = "none";
           document.getElementById("activationSuccessPanel").classList.add("active");
@@ -3161,7 +3158,10 @@
         }, 250);
       } else {
         errEl.textContent = "Invalid activation key. Please check and try again.";
-        inputEl.classList.remove("shake"); void inputEl.offsetWidth; inputEl.classList.add("shake"); inputEl.focus();
+        inputEl.classList.remove("shake");
+        void inputEl.offsetWidth;
+        inputEl.classList.add("shake");
+        inputEl.focus();
       }
     }
 
@@ -3251,17 +3251,14 @@
       studioMode = (mode === "images" || mode === "audio") ? mode : "video";
       mediaWorkflowStage = "prompt";
       videoPromptInput.value = "";
+      const isVideo = studioMode === "video", isImages = studioMode === "images", isAudio = studioMode === "audio";
 
-      const isVideo = studioMode === "video";
-      const isImages = studioMode === "images";
-      const isAudio = studioMode === "audio";
-
-      const vBtn = document.getElementById("modeVideoBtn");
-      const iBtn = document.getElementById("modeImagesBtn");
-      const aBtn = document.getElementById("modeAudioBtn");
-      vBtn.classList.toggle("active", isVideo); vBtn.setAttribute("aria-selected", String(isVideo));
-      iBtn.classList.toggle("active", isImages); iBtn.setAttribute("aria-selected", String(isImages));
-      aBtn.classList.toggle("active", isAudio); aBtn.setAttribute("aria-selected", String(isAudio));
+      document.getElementById("modeVideoBtn").classList.toggle("active", isVideo);
+      document.getElementById("modeVideoBtn").setAttribute("aria-selected", String(isVideo));
+      document.getElementById("modeImagesBtn").classList.toggle("active", isImages);
+      document.getElementById("modeImagesBtn").setAttribute("aria-selected", String(isImages));
+      document.getElementById("modeAudioBtn").classList.toggle("active", isAudio);
+      document.getElementById("modeAudioBtn").setAttribute("aria-selected", String(isAudio));
 
       if (isImages) {
         document.getElementById("studioHeading").textContent = "Image Generation Model Kin v5";
@@ -3318,30 +3315,22 @@
     }
 
     function showAudioUnavailableError() {
-      const errBox = document.getElementById("audioErrorBox");
-      const progressBox = document.getElementById("generationProgressBox");
-      const progressFill = document.getElementById("progressFillBar");
-      const progressPctText = document.getElementById("progressPercentText");
-      const progressStatusLabel = document.getElementById("progressStatusLabel");
-      const progressSubNote = document.getElementById("progressSubNote");
       if (generationInterval) { clearInterval(generationInterval); generationInterval = null; }
-      if (progressFill) progressFill.style.width = "0%";
-      if (progressPctText) progressPctText.textContent = "0%";
-      if (progressStatusLabel) progressStatusLabel.textContent = "";
-      if (progressSubNote) progressSubNote.textContent = "";
-      if (progressBox) progressBox.classList.remove("active");
+      document.getElementById("progressFillBar").style.width = "0%";
+      document.getElementById("progressPercentText").textContent = "0%";
+      document.getElementById("progressStatusLabel").textContent = "";
+      document.getElementById("progressSubNote").textContent = "";
+      document.getElementById("generationProgressBox").classList.remove("active");
       setStudioFeedback("", "");
-      if (errBox) errBox.classList.add("visible");
+      document.getElementById("audioErrorBox").classList.add("visible");
     }
 
     function getAudioClientOrigin() {
-      if (AUDIO_ALLOWED_ORIGINS.includes(window.location.origin)) return window.location.origin;
-      return "https://kineo.live";
+      return AUDIO_ALLOWED_ORIGINS.includes(window.location.origin) ? window.location.origin : "https://kineo.live";
     }
 
     function slugifyPrompt(prompt) {
-      const cleaned = String(prompt || "animation").toLowerCase().replace(/[^a-z0-9\u0900-\u097F]+/g, "-").replace(/^-+|-+$/g, "");
-      return cleaned || "kineo-scene";
+      return String(prompt || "animation").toLowerCase().replace(/[^a-z0-9\u0900-\u097F]+/g, "-").replace(/^-+|-+$/g, "") || "kineo-scene";
     }
 
     function buildProfessionalEnglishSearchPrompt(userPrompt, ratio, quality) {
@@ -3443,12 +3432,7 @@
           const controller = new AbortController();
           const timer = setTimeout(() => controller.abort(), AUDIO_REQUEST_TIMEOUT_MS);
           try {
-            const res = await fetch(proxyUrl, {
-              headers: { "X-Client-Origin": clientOrigin },
-              mode: "cors",
-              cache: "no-store",
-              signal: controller.signal
-            });
+            const res = await fetch(proxyUrl, { headers: { "X-Client-Origin": clientOrigin }, mode: "cors", cache: "no-store", signal: controller.signal });
             clearTimeout(timer);
             if (!res.ok) continue;
             const blob = await res.blob();
@@ -3590,8 +3574,7 @@
       if (!isSubscribed()) { openModal("subRequiredModal"); return; }
       const text = helpInputEl.value.trim();
       if (!text || !currentUser || !currentUser.uid) return;
-      const targetUid = currentUser.uid;
-      const expectedEpoch = authEpoch;
+      const targetUid = currentUser.uid, expectedEpoch = authEpoch;
       const userMsg = { sender: "user", text, time: getFormattedIndianTime() };
       const history = getUserChatHistory(); history.push(userMsg); saveUserChatHistory(history, targetUid);
       const area = document.getElementById("chatMessagesArea");
@@ -3600,10 +3583,7 @@
       if (helpReplyTimer) clearTimeout(helpReplyTimer);
       helpReplyTimer = setTimeout(() => {
         helpReplyTimer = null;
-        if (expectedEpoch !== authEpoch || !currentUser || currentUser.uid !== targetUid || activeHelpTab !== "help") {
-          setHelpTypingState(false);
-          return;
-        }
+        if (expectedEpoch !== authEpoch || !currentUser || currentUser.uid !== targetUid || activeHelpTab !== "help") { setHelpTypingState(false); return; }
         const replyMsg = { sender: "ai", text: "Live chat support is currently unavailable. We apologize for the inconvenience—please try again later.", time: getFormattedIndianTime() };
         const updated = getUserChatHistory(); updated.push(replyMsg); saveUserChatHistory(updated, targetUid);
         appendMessageNode(area, replyMsg); area.scrollTop = area.scrollHeight;
@@ -3665,9 +3645,7 @@
     /* ==================== SHOWCASE INTERACTIONS ==================== */
     function formatAudioTime(seconds) {
       if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
-      const mins = Math.floor(seconds / 60);
-      const secs = Math.floor(seconds % 60);
-      return `${mins}:${String(secs).padStart(2, "0")}`;
+      return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
     }
 
     function pauseAllShowcaseAudio(exceptCard = null) {
@@ -3679,7 +3657,6 @@
       });
     }
 
-    // Custom AI Audio Showcase controls
     document.querySelectorAll(".audio-card").forEach((card) => {
       const audio = card.querySelector("audio");
       const playBtn = card.querySelector(".audio-play-btn");
@@ -3689,21 +3666,14 @@
       if (!audio || !playBtn) return;
 
       audio.addEventListener("loadedmetadata", () => {
-        if (durationEl && Number.isFinite(audio.duration) && audio.duration > 0) {
-          durationEl.textContent = formatAudioTime(audio.duration);
-        }
+        if (durationEl && Number.isFinite(audio.duration) && audio.duration > 0) durationEl.textContent = formatAudioTime(audio.duration);
       });
 
       playBtn.addEventListener("click", () => {
         if (audio.paused) {
           pauseAllShowcaseAudio(card);
-          audio.play().then(() => {
-            card.classList.add("is-playing");
-          }).catch(() => {});
-        } else {
-          audio.pause();
-          card.classList.remove("is-playing");
-        }
+          audio.play().then(() => card.classList.add("is-playing")).catch(() => {});
+        } else { audio.pause(); card.classList.remove("is-playing"); }
       });
 
       audio.addEventListener("timeupdate", () => {
@@ -3719,21 +3689,17 @@
         if (progressWrap) progressWrap.setAttribute("aria-valuenow", "0");
       });
 
-      audio.addEventListener("pause", () => {
-        card.classList.remove("is-playing");
-      });
+      audio.addEventListener("pause", () => card.classList.remove("is-playing"));
 
       if (progressWrap) {
         progressWrap.addEventListener("click", (e) => {
           if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
           const rect = progressWrap.getBoundingClientRect();
-          const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-          audio.currentTime = ratio * audio.duration;
+          audio.currentTime = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width)) * audio.duration;
         });
       }
     });
 
-    // USE button redirects to Audio section with Male/Female pre-selected
     document.querySelectorAll(".audio-use-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const gender = btn.dataset.useVoice || "Male";
@@ -3755,12 +3721,8 @@
       if (nextBtn) nextBtn.disabled = maxScroll <= 2 || track.scrollLeft >= maxScroll - 2;
     }
 
-    function updateAllCarouselArrows() {
-      updateCarouselArrows("videoTrack");
-      updateCarouselArrows("imageTrack");
-    }
+    function updateAllCarouselArrows() { updateCarouselArrows("videoTrack"); updateCarouselArrows("imageTrack"); }
 
-    // Custom centered play button for videos
     document.querySelectorAll(".video-play-overlay").forEach((overlayBtn) => {
       const card = overlayBtn.closest(".showcase-card");
       const videoEl = card ? card.querySelector("video") : null;
@@ -3780,13 +3742,9 @@
         videoEl.play().catch(() => {});
       });
 
-      videoEl.addEventListener("ended", () => {
-        videoEl.removeAttribute("controls");
-        overlayBtn.classList.remove("hidden");
-      });
+      videoEl.addEventListener("ended", () => { videoEl.removeAttribute("controls"); overlayBtn.classList.remove("hidden"); });
     });
 
-    // Carousel arrow buttons (Desktop)
     document.querySelectorAll(".carousel-arrow-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (btn.disabled) return;
@@ -3799,7 +3757,6 @@
       });
     });
 
-    // Track scroll & resize listeners to keep arrow disabled states synced
     ["videoTrack", "imageTrack"].forEach((trackId) => {
       const track = document.getElementById(trackId);
       if (!track) return;
@@ -3820,7 +3777,6 @@
 
     /* ==================== EVENT BINDINGS ==================== */
     document.getElementById("tryKineoBtn").addEventListener("click", () => switchTab("create"));
-
     document.getElementById("welcomeAuthTriggerBtn").addEventListener("click", () => openAuthFormInterface("signup"));
     document.getElementById("authBackBtn").addEventListener("click", backToWelcomeOverview);
     document.getElementById("modeSignUpTab").addEventListener("click", () => setAuthMode("signup"));
@@ -3831,7 +3787,9 @@
     document.getElementById("signupTermsCheckbox").addEventListener("change", updateSignupAcceptBtnState);
     document.getElementById("signupAcceptTermsBtn").addEventListener("click", acceptSignupTermsGate);
 
-    document.getElementById("openPaymentModalBtn").addEventListener("click", openPaymentModal);
+    document.querySelectorAll("[data-plan-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => openPaymentModalForPlan(btn.dataset.planBtn));
+    });
     document.getElementById("openActivationModalBtn").addEventListener("click", openActivationModal);
     document.getElementById("confirmPaymentBtn").addEventListener("click", confirmPaymentAndRedirectTelegram);
     document.getElementById("activateKeySubmitBtn").addEventListener("click", submitActivationKey);
@@ -3844,37 +3802,23 @@
       switchTab("subscription");
     });
 
-    document.querySelectorAll(".studio-mode-btn").forEach((btn) => {
-      btn.addEventListener("click", () => setStudioMode(btn.dataset.mode));
-    });
-    document.querySelectorAll(".ratio-btn").forEach((btn) => {
-      btn.addEventListener("click", () => selectRatio(btn.dataset.ratio, btn));
-    });
-    document.querySelectorAll(".quality-btn").forEach((btn) => {
-      btn.addEventListener("click", () => selectQuality(btn.dataset.quality, btn));
-    });
-    document.querySelectorAll("#audioGenderGrid .audio-option-btn").forEach((btn) => {
-      btn.addEventListener("click", () => selectAudioGender(btn.dataset.gender, btn));
-    });
+    document.querySelectorAll(".studio-mode-btn").forEach((btn) => btn.addEventListener("click", () => setStudioMode(btn.dataset.mode)));
+    document.querySelectorAll(".ratio-btn").forEach((btn) => btn.addEventListener("click", () => selectRatio(btn.dataset.ratio, btn)));
+    document.querySelectorAll(".quality-btn").forEach((btn) => btn.addEventListener("click", () => selectQuality(btn.dataset.quality, btn)));
+    document.querySelectorAll("#audioGenderGrid .audio-option-btn").forEach((btn) => btn.addEventListener("click", () => selectAudioGender(btn.dataset.gender, btn)));
     document.getElementById("generateVideoBtn").addEventListener("click", handlePrimaryStudioAction);
     document.getElementById("helpChatForm").addEventListener("submit", handleHelpMessageSubmit);
 
-    document.querySelectorAll('[data-action="edit-profile"]').forEach((el) => {
-      el.addEventListener("click", openEditProfileView);
-    });
+    document.querySelectorAll('[data-action="edit-profile"]').forEach((el) => el.addEventListener("click", openEditProfileView));
     document.getElementById("openEditProfileBtn").addEventListener("click", openEditProfileView);
     document.getElementById("logoutBtn").addEventListener("click", logoutCurrentUser);
     document.getElementById("closeEditProfileBackBtn").addEventListener("click", closeEditProfileView);
     document.getElementById("cancelEditProfileBtn").addEventListener("click", closeEditProfileView);
     document.getElementById("saveProfileBtn").addEventListener("click", saveProfileEdits);
     document.getElementById("editBioTextarea").addEventListener("input", updateBioCounter);
-    document.querySelectorAll("#genderPillsContainer .gender-pill").forEach((btn) => {
-      btn.addEventListener("click", () => selectGenderPill(btn.dataset.gender));
-    });
+    document.querySelectorAll("#genderPillsContainer .gender-pill").forEach((btn) => btn.addEventListener("click", () => selectGenderPill(btn.dataset.gender)));
 
-    document.querySelectorAll(".nav-item, #navCreateBtn").forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
+    document.querySelectorAll(".nav-item, #navCreateBtn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
   </script>
 </body>
 </html>
