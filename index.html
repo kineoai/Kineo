@@ -2916,10 +2916,10 @@
         try {
           data = rawText ? JSON.parse(rawText) : {};
         } catch (parseErr) {
-          data = { error: rawText || `Server error (${res.status})` };
+          data = { error: rawText ? `${rawText.slice(0, 180)} (HTTP ${res.status})` : `Server error (HTTP ${res.status})` };
         }
 
-        if (!res.ok || !data.ok) {
+        if (!res.ok || data.ok !== true) {
           const detailedError = data.error || data.message || `Activation failed (HTTP ${res.status})`;
           throw new Error(detailedError);
         }
