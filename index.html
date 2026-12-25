@@ -1990,7 +1990,7 @@
     const db = firebase.firestore();
     auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
 
-    const ACTIVATION_KEY_SECRET = "D2H0A2N7";
+    const ACTIVATION_WORKER_URL = "https://solitary-sun-3d4f.kineoofficial.workers.dev/";
     const TELEGRAM_CONFIRM_URL = "https://t.me/thekineo?text=I%20have%20purchased%20the%20subscription.%20Please%20activate%20my%20subscription.";
     const AUDIO_PROXY_WORKER_URL = "https://autumn-mountain-0cd3.kineoofficial.workers.dev/";
     const AUDIO_ALLOWED_ORIGINS = ["https://kineo.live", "https://www.kineo.live", "https://keno.live", "https://www.keno.live"];
@@ -2884,23 +2884,64 @@
       document.getElementById("activationErrorMsg").textContent = "";
     }
 
-    function submitActivationKey() {
+    async function submitActivationKey() {
       if (isActivatingKey) return;
       const inputEl = document.getElementById("activationKeyInput");
       const errEl = document.getElementById("activationErrorMsg");
       const btnEl = document.getElementById("activateKeySubmitBtn");
-      if (inputEl.value.trim() === ACTIVATION_KEY_SECRET) {
-        isActivatingKey = true;
-        errEl.textContent = ""; inputEl.classList.remove("shake"); inputEl.disabled = true;
-        btnEl.disabled = true; btnEl.textContent = "Activating...";
-        setSubscribedActive();
-        setTimeout(() => {
-          document.getElementById("activationFormState").style.display = "none";
-          document.getElementById("activationSuccessPanel").classList.add("active");
-          setTimeout(() => closeModal("activationModal"), 1100);
-        }, 250);
-      } else {
-        errEl.textContent = "Invalid activation key. Please check and try again.";
+      const enteredKey = inputEl.value.trim();
+
+      if (!enteredKey) {
+        errEl.textContent = "Please enter an activation key.";
+        inputEl.classList.remove("shake"); void inputEl.offsetWidth; inputEl.classList.add("shake"); inputEl.focus();
+        return;
+      }
+
+      isActivatingKey = true;
+      errEl.textContent = "";
+      inputEl.classList.remove("shake");
+      inputEl.disabled = true;
+      btnEl.disabled = true;
+      btnEl.textContent = "Verifying...";
+
+      try {
+        const res = await fetch(ACTIVATION_WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            key: enteredKey,
+            uid: currentUser && currentUser.uid ? currentUser.uid : "",
+            email: currentUser && currentUser.email ? currentUser.email : ""
+          })
+        });
+
+        let data = {};
+        try { data = await res.json(); } catch (e) { data = {}; }
+
+        const isValid = res.ok && (data.valid === true || data.ok === true || data.active === true);
+        if (isValid) {
+          setSubscribedActive();
+          btnEl.textContent = "Activating...";
+          setTimeout(() => {
+            document.getElementById("activationFormState").style.display = "none";
+            document.getElementById("activationSuccessPanel").classList.add("active");
+            setTimeout(() => closeModal("activationModal"), 1100);
+          }, 250);
+          return;
+        }
+
+        isActivatingKey = false;
+        inputEl.disabled = false;
+        btnEl.disabled = false;
+        btnEl.textContent = "Activate Access";
+        errEl.textContent = data.message || "Invalid activation key. Please check and try again.";
+        inputEl.classList.remove("shake"); void inputEl.offsetWidth; inputEl.classList.add("shake"); inputEl.focus();
+      } catch (e) {
+        isActivatingKey = false;
+        inputEl.disabled = false;
+        btnEl.disabled = false;
+        btnEl.textContent = "Activate Access";
+        errEl.textContent = "Could not verify activation key. Please try again.";
         inputEl.classList.remove("shake"); void inputEl.offsetWidth; inputEl.classList.add("shake"); inputEl.focus();
       }
     }
