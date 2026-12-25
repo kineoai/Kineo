@@ -886,7 +886,7 @@
     .chat-bubble-row.ai { align-self: flex-start; }
     .chat-bubble-row.user { align-self: flex-end; }
 
-    .chat-bubble { padding: 12px 15px; border-radius: 16px; font-size: 14.5px; line-height: 1.45; word-break: break-word; }
+    .chat-bubble { padding: 12px 15px; border-radius: 16px; font-size: 14.5px; line-height: 1.45; word-break: break-word; white-space: pre-line; }
     .chat-bubble-row.ai .chat-bubble { background: var(--bg-subtle); border-bottom-left-radius: 4px; }
     .chat-bubble-row.user .chat-bubble { background: var(--accent-black); color: #ffffff; border-bottom-right-radius: 4px; }
     .chat-time-stamp { font-size: 11px; color: var(--text-tertiary); margin-top: 4px; padding: 0 4px; }
@@ -3350,6 +3350,157 @@
       document.getElementById("helpPresenceText").textContent = isTyping ? "typing..." : "Online";
     }
 
+    function detectSupportLanguage(text) {
+      const clean = String(text || "").trim();
+      if (/[\u0900-\u097F]/.test(clean)) return "hi";
+      const hinglishRe = /\b(hai|hain|ho|kaise|kya|kyu|kyun|karu|karun|kare|banaye|banega|batao|bataiye|nahi|nahin|paise|wapas|refund|chahiye|kaam|nahi|kar|raha|rahi|liye|aur|bhi|please|sir|ji|dhanyavaad|shukriya|alvida|theek|thik)\b/i;
+      if (hinglishRe.test(clean)) return "hinglish";
+      return "en";
+    }
+
+    function sanitizeSupportEmojis(text) {
+      return String(text || "").replace(/[😂🤣]/g, "🙏");
+    }
+
+    function getKineoSupportReply(rawText, history = []) {
+      const raw = String(rawText || "").trim();
+      const norm = raw.toLowerCase().replace(/[^\p{L}\p{N}\s]+/gu, " ").replace(/\s+/g, " ").trim();
+      const lang = detectSupportLanguage(raw);
+      const lastAiMsg = [...history].reverse().find((m) => m && m.sender === "ai")?.text || "";
+      const awaitingRefundDays = /how many days ago|kitne din pehle|days ago you purchased/i.test(lastAiMsg);
+
+      // 21. Abusive or rude users
+      if (/\b(bc|mc|bhenchod|madarchod|chutiya|gaandu|bsdk|fuck|shit|idiot|stupid|bakwas|pagal|harami)\b/i.test(norm)) {
+        const prevAbuse = [...history].reverse().find((m) => m && m.sender === "ai" && /gaali mat dijiye|respectful language/i.test(m.text));
+        if (prevAbuse) {
+          return lang === "en"
+            ? "Sir, we want to help you, please use respectful language. 🙏"
+            : "Sir, hum aapki help karna chahte hain, lekin please respectful language use karein. 🙏";
+        }
+        return "Sir, gaali mat dijiye. Agar aapko gussa nikalna hai toh kahin aur nikaaliye. Hum yahan aapki problem solve karne ke liye hain. Please apni problem batayein, hum help karenge. 🙏";
+      }
+
+      // Refund purchase duration follow-up
+      if (awaitingRefundDays) {
+        const dayMatch = norm.match(/\b(\d+)\s*(din|day|days|week|weeks|hafte|month|months)\b/i);
+        const isTodayOrYesterday = /\b(aaj|today|kal|yesterday|just now|abhi)\b/i.test(norm);
+        if (isTodayOrYesterday) {
+          return "Sir, aapki purchase 7-day refund guarantee ke andar hai. 💳\n\nAapko refund request submit karne ke liye ek chhota sa kaam karna hoga.\n\nPlease @thekineo ko Telegram par message karein aur apna refund apply karein. Team aapki request check karegi.";
+        }
+        if (dayMatch) {
+          const count = parseInt(dayMatch[1], 10);
+          const unit = dayMatch[2].toLowerCase();
+          const days = unit.startsWith("week") || unit.startsWith("haft") ? count * 7 : unit.startsWith("month") ? count * 30 : count;
+          if (days < 7) {
+            return "Sir, aapki purchase 7-day refund guarantee ke andar hai. 💳\n\nAapko refund request submit karne ke liye ek chhota sa kaam karna hoga.\n\nPlease @thekineo ko Telegram par message karein aur apna refund apply karein. Team aapki request check karegi.";
+          }
+          if (days === 7) {
+            return "Sir, aapki purchase date ko verify karna zaroori hai. Please @thekineo ko Telegram par message karein, team aapki refund eligibility confirm karegi. 💳";
+          }
+          return "Sorry Sir. 🙏 Kineo ki refund policy ke according refund requests sirf purchase ke 7 days ke andar accept ki jaati hain.\n\n7 days complete hone ke baad refund possible nahi hai.";
+        }
+      }
+
+      // 3. Greetings & casual
+      if (/^(hi|hii|hlo|hello|hey|namaste|नमस्ते|हेलो|हाय)\b/i.test(norm)) {
+        return lang === "hi" ? "नमस्ते सर! 👋 Kineo AI में आपका स्वागत है, मैं आपकी क्या मदद कर सकता हूँ?" : "Hello Sir! 👋 Welcome to Kineo AI. How can I help you today?";
+      }
+      if (/\bgood morning\b/i.test(norm)) return "Good morning Sir! ☀️ Hope you're having a great day.";
+      if (/\bgood evening\b/i.test(norm)) return "Good evening Sir! 👋 How can I assist you?";
+      if (/\bgood night\b/i.test(norm)) return "Good night Sir! 🌙";
+      if (/^(thanks|thank you|ty|shukriya|dhanyavaad|धन्यवाद)\b/i.test(norm)) return "You're welcome Sir! ❤️ Happy to help.";
+      if (/^(bye|goodbye|alvida|बाय)\b/i.test(norm)) return "Goodbye Sir! 👋 Have a great day!";
+      if (/^(ok|okay|thik|theek|great|nice)\b/i.test(norm)) return "Sure Sir! ✅";
+
+      // 15. Refund policy
+      if (/\b(refund|paise wapas|paisa wapas|money back|cancel subscription)\b/i.test(norm)) {
+        return "Sorry Sir to hear that. 🙏 May I know how many days ago you purchased your Kineo subscription?";
+      }
+
+      // 16. Subscription / Payment issues
+      if (/\b(payment|deduct|pending|failed|transaction|receipt|not activated|subscription not|lifetime access)\b/i.test(norm)) {
+        if (/pending/i.test(norm)) {
+          return "Sir, agar payment abhi pending show ho raha hai, toh please payment status verify karein. Agar payment deduct ho gaya hai lekin subscription activate nahi hua, toh @thekineo ko Telegram par contact karein. 💳";
+        }
+        return "Sorry Sir for the inconvenience. 🙏 Please @thekineo ko Telegram par message karein with your payment details so the team can check your subscription activation.";
+      }
+
+      // 4 & 20 & 24. Subscription benefits / commercial / watermark
+      if (/\b(watermark|no watermark)\b/i.test(norm)) {
+        return "No Sir! Kineo supports zero-watermark video exports. ✅";
+      }
+      if (/\b(commercial|youtube|client project|monetize)\b/i.test(norm)) {
+        return "Yes Sir! Commercial use rights are included for client and channel content, subject to applicable laws and third-party rights. ✅";
+      }
+      if (/\b(lifetime|expire|unlimited|limit|8k|benefits|plan|subscription)\b/i.test(norm)) {
+        return "Sir, Kineo Lifetime Subscription includes unlimited AI videos, unlimited images, premium multilingual voices, Ultra 8K video quality, zero-watermark exports, commercial use rights and more. ✅";
+      }
+
+      // 11. Audio quality
+      if (/\b(voice|audio).*(bad|poor|robotic|unnatural|low|quality|bekar|kharab)\b|\b(robotic voice|bad voice)\b/i.test(norm)) {
+        return "Sorry Sir for the inconvenience. 🙏 We are currently working on improving the voice quality. An upcoming update will bring better voice options and improvements. Thank you for your patience.";
+      }
+
+      // 10. Video/Image quality
+      if (/\b(blur|blurry|low quality|poor quality|bad resolution|quality not good|quality is terrible)\b/i.test(norm)) {
+        return "Sorry Sir for the inconvenience. 🙏 Please ensure that you are using a clear and detailed prompt and that your device and browser are working properly.\n\nIf the issue continues, please contact @thekineo on Telegram so the team can check it.";
+      }
+
+      // 12, 13, 14. Download / Save
+      if (/\b(download|save|gallery)\b/i.test(norm) && /\b(audio|voice|narration)\b/i.test(norm)) {
+        return "Sir, agar audio player mein download option available hai, toh usse audio save karein. Agar download option available nahi hai, toh aap apne device ke screen recording feature ka use kar sakte hain. 🎙️";
+      }
+      if (/\b(download|save|gallery)\b/i.test(norm) && /\b(image|photo|pic|picture)\b/i.test(norm)) {
+        return "Sir, agar direct download option available nahi hai, toh aap image ka screenshot lekar apne phone mein save kar sakte hain. 📸\n\nAgar image download option available hai, toh uska use karein.";
+      }
+      if (/\b(download|save|gallery)\b/i.test(norm)) {
+        return "Sir, agar download option available nahi dikh raha hai, toh aap apne device ke according screen recording se video save kar sakte hain. 🎬\n\nAgar video player mein download option available hai, toh uska use karke directly save karein.";
+      }
+
+      // 9. Audio not generating / 7. Audio generation
+      if (/\b(audio|voice|narration|male voice|female voice)\b/i.test(norm) && /\b(not working|not generating|error|stuck|fail|nahi chal|nahi ban)\b/i.test(norm)) {
+        return "Sir, please Audio Creation section mein apna required text enter karein, Male ya Female voice select karein aur Generate par click karein. 🎙️\n\nAgar phir bhi audio generate nahi ho raha hai, toh @thekineo ko Telegram par message karein.";
+      }
+      if (/\b(audio|voice|narration|male voice|female voice)\b/i.test(norm) && /\b(kaise|how|create|generate|banaye|select)\b/i.test(norm)) {
+        return "Sir, Audio generate karna bahut simple hai. 🎙️\n\n1. Kineo ka Audio Creation section open karein.\n2. Jo dialogue ya narration chahiye, woh enter karein.\n3. Male ya Female voice select karein.\n4. Generate option par click karein.\n5. Aapka audio generate ho jayega.\n\nAap apni requirement ke according voice select kar sakte hain. ✅";
+      }
+
+      // 8 & 6. Image generation / not working
+      if (/\b(image|photo|artwork|pic)\b/i.test(norm) && /\b(not working|not generating|error|stuck|fail|nahi chal|nahi ban)\b/i.test(norm)) {
+        return "Sir, please apna image prompt properly enter karein aur Generate par click karein. 🎨\n\nGemini open hone par automatically copied ready-made message paste karein.\n\n1. Gemini se HTML code generate karwayein.\n2. HTML code copy karein.\n3. Kineo mein wapas aayein.\n4. HTML code paste karein.\n5. Generate par click karein.\n\nAgar code copy nahi ho raha hai, toh use chhote-chhote parts mein copy karein. Mobile clipboard limit bhi error ka reason ho sakti hai.";
+      }
+      if (/\b(image|photo|artwork|pic)\b/i.test(norm) && /\b(kaise|how|create|generate|banaye)\b/i.test(norm)) {
+        return "Sir, AI Image generate karne ke liye ye steps follow karein. 🎨\n\n1. Kineo ka Image Creation section open karein.\n2. Apna image prompt enter karein.\n3. Generate par click karein.\n4. Gemini open hoga.\n5. Aapke device mein ready-made message automatically copy hoga.\n6. Gemini mein message paste karein.\n7. Gemini se milne wala HTML code copy karein.\n8. Kineo mein wapas aakar HTML paste karein.\n9. Generate par click karein.\n\nAapki AI image generate hone lagegi. ✅";
+      }
+
+      // 8 & 5. Video generation / not working
+      if (/\b(video|cartoon|animation)\b/i.test(norm) && /\b(not working|not generating|error|stuck|fail|nahi chal|nahi ban)\b/i.test(norm)) {
+        return "Sir, please apna prompt properly enter karein aur Generate par click karein. 🎬\n\nUske baad Gemini open hoga. Aapke phone mein ek ready-made message automatically copy ho jayega.\n\n1. Gemini open hone par copied message paste karein.\n2. Gemini jo HTML code de, use copy karein.\n3. Kineo mein wapas aakar HTML paste karein.\n4. Generate par click karein.\n\nImportant: Agar HTML copy karte waqt error aa raha hai, toh use chhote-chhote parts mein copy karein. Mobile ki clipboard limit ki wajah se kabhi-kabhi poora code copy nahi hota.";
+      }
+      if (/\b(video|cartoon|animation)\b/i.test(norm) && /\b(kaise|how|create|generate|banaye|banega|work)\b/i.test(norm)) {
+        return "Sir, Kineo AI se video generate karne ke liye ye simple steps follow karein. 🎬\n\n1. Kineo mein Video Creation section open karein.\n2. Apna video prompt ya story enter karein.\n3. Generate option par click karein.\n4. Gemini open hoga.\n5. Aapke device mein ek ready-made message automatically copy ho jayega.\n6. Gemini mein woh message paste karein.\n7. Gemini aapko HTML code provide karega.\n8. HTML code copy karke Kineo mein wapas aayein.\n9. Kineo ke required box mein HTML paste karein aur Generate par click karein.\n\nAapka video generation process start ho jayega. ✅";
+      }
+
+      // 17. General technical issues
+      if (/\b(html|copy|paste|gemini|blank|loading|crash|refresh|website|internet|button)\b/i.test(norm)) {
+        if (/gemini/i.test(norm)) {
+          return "Sir, please check your internet connection and make sure Gemini is accessible on your device. Kineo ke Generate process ko complete karne ke liye Gemini step follow karna zaroori hai. ℹ️";
+        }
+        if (/html|copy|paste/i.test(norm)) {
+          return "Sir, please check whether the complete HTML code has been copied and pasted correctly. Mobile clipboard limit ki wajah se code incomplete copy ho sakta hai. Aap HTML ko chhote parts mein copy kar sakte hain. ⚙️";
+        }
+        return "Sir, please refresh the page and try again. Also check your internet connection and browser. Agar issue continue ho raha hai, toh @thekineo ko Telegram par message karein. 🙏";
+      }
+
+      // 18. Prompt questions
+      if (/\b(prompt|story|script|example)\b/i.test(norm)) {
+        return 'Sir, prompt ka matlab hai aap Kineo ko batate hain ki aapko kis tarah ka video ya image chahiye. Jitna clear aur detailed prompt hoga, output ko samajhna utna easy hoga. ✨\n\nExample video prompt:\n"Create a 3D animated cartoon story about a little boy exploring a magical forest, with expressive characters, beautiful backgrounds and natural narration."';
+      }
+
+      // 22. Unknown fallback
+      return "Sir, is issue mein aapko proper assistance dene ke liye please @thekineo ko Telegram par message karein. Wahan team aapki help karegi. 🙏";
+    }
+
     function handleHelpMessageSubmit(event) {
       event.preventDefault();
       if (!isSubscribed()) { openModal("subRequiredModal"); return; }
@@ -3369,11 +3520,13 @@
           setHelpTypingState(false);
           return;
         }
-        const replyMsg = { sender: "ai", text: "Live chat support is currently unavailable. We apologize for the inconvenience—please try again later.", time: getFormattedIndianTime() };
-        const updated = getUserChatHistory(); updated.push(replyMsg); saveUserChatHistory(updated, targetUid);
+        const updatedBefore = getUserChatHistory();
+        const replyText = sanitizeSupportEmojis(getKineoSupportReply(text, updatedBefore));
+        const replyMsg = { sender: "ai", text: replyText, time: getFormattedIndianTime() };
+        const updated = [...updatedBefore, replyMsg]; saveUserChatHistory(updated, targetUid);
         appendMessageNode(area, replyMsg); area.scrollTop = area.scrollHeight;
         setHelpTypingState(false);
-      }, 5000);
+      }, 1200);
     }
 
     function getFirstCapitalLetterFromEmail(email) {
