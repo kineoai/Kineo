@@ -436,7 +436,7 @@
     .brand-logo-sm { width: 34px; height: 34px; object-fit: contain; }
     .brand-wordmark { font-size: 21px; font-weight: 800; letter-spacing: -0.025em; }
 
-    .yt-verified-badge {
+    .gemini-verified-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -1441,12 +1441,19 @@
           <img src="https://kineo.live/logo.png" alt="Kineo" class="brand-logo-sm" />
           <span class="brand-wordmark">Kineo</span>
         </div>
-        <div class="yt-verified-badge">
-          <svg width="18" height="13" viewBox="0 0 24 17" fill="none" aria-hidden="true">
-            <rect width="24" height="17" rx="4.5" fill="#FF0000"/>
-            <path d="M9.8 4.8L15.6 8.5L9.8 12.2V4.8Z" fill="#FFFFFF"/>
+        <div class="gemini-verified-badge" aria-label="Verified by Gemini">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="geminiSparkleGrad" x1="2.5" y1="20.5" x2="21.5" y2="3.5" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3186FF"/>
+                <stop offset="48%" stop-color="#7A6FF0"/>
+                <stop offset="82%" stop-color="#D96570"/>
+                <stop offset="100%" stop-color="#F28B82"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 1.5C12.35 7.45 16.55 11.65 22.5 12C16.55 12.35 12.35 16.55 12 22.5C11.65 16.55 7.45 12.35 1.5 12C7.45 11.65 11.65 7.45 12 1.5Z" fill="url(#geminiSparkleGrad)"/>
           </svg>
-          <span>Verified by YouTube</span>
+          <span>Verified by Gemini</span>
         </div>
       </div>
 
@@ -2093,13 +2100,13 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeProfileMenu();
+        if (activeModalEl && activeModalEl.classList.contains("open")) {
+          e.preventDefault();
+          closeModal(activeModalEl.id);
+          return;
+        }
       }
       if (!activeModalEl || !activeModalEl.classList.contains("open")) return;
-      if (e.key === "Escape") {
-        e.preventDefault();
-        closeModal(activeModalEl.id);
-        return;
-      }
       if (e.key === "Tab") {
         const focusables = getFocusableElements(activeModalEl);
         if (focusables.length === 0) return;
