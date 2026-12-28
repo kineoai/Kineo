@@ -105,9 +105,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    :focus-visible {
-      outline: none;
-    }
+    :focus-visible { outline: none; }
 
     .login-screen {
       width: 100%;
@@ -322,11 +320,7 @@
 
     .auth-forgot-btn:hover { color: var(--text-primary); text-decoration: underline; }
 
-    .turnstile-signup-wrap {
-      display: flex;
-      justify-content: center;
-      margin-top: 2px;
-    }
+    .turnstile-signup-wrap { display: flex; justify-content: center; margin-top: 2px; }
 
     .auth-submit-btn, .btn-primary-pill {
       width: 100%;
@@ -436,33 +430,31 @@
     .brand-logo-sm { width: 34px; height: 34px; object-fit: contain; }
     .brand-wordmark { font-size: 21px; font-weight: 800; letter-spacing: -0.025em; }
 
-    /* Kineo VIP Flow Header Pill */
+    /* Balanced spacing between diamond icon and Upgrade/Ultra text */
     .kineo-plan-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 5px;
       height: 36px;
-      padding: 0 14px;
+      padding: 0 12px;
       border-radius: var(--radius-pill);
       background: #EBF4FF;
       color: #2B7FFF;
       border: none;
-      font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
       letter-spacing: -0.01em;
       cursor: pointer;
       flex-shrink: 0;
       transition: background-color 0.15s ease;
     }
 
-    .kineo-plan-pill:hover {
-      background: #dcebff;
-    }
+    .kineo-plan-pill:hover { background: #dcebff; }
 
     .kineo-diamond-svg {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       display: block;
       flex-shrink: 0;
     }
@@ -474,14 +466,8 @@
     }
 
     @keyframes kineoSparkleBreath {
-      0%, 100% {
-        opacity: 0.55;
-        transform: scale(0.84);
-      }
-      50% {
-        opacity: 1;
-        transform: scale(1.12);
-      }
+      0%, 100% { opacity: 0.55; transform: scale(0.84); }
+      50% { opacity: 1; transform: scale(1.12); }
     }
 
     .home-intro-heading {
@@ -711,10 +697,7 @@
       transition: all 0.15s ease;
     }
 
-    .studio-mode-btn.active {
-      background: var(--accent-black);
-      color: #ffffff;
-    }
+    .studio-mode-btn.active { background: var(--accent-black); color: #ffffff; }
 
     .studio-heading { font-size: clamp(22px, 3.6vw, 28px); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 4px; }
     .studio-sub { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 16px; }
@@ -759,6 +742,7 @@
       outline: none;
       outline-offset: 0;
     }
+
     .section-mini-label { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); margin: 14px 0 8px; display: block; }
 
     .ratio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
@@ -805,11 +789,7 @@
     .quality-btn-main { font-size: 13.5px; font-weight: 800; }
     .quality-btn-sub { font-size: 10.5px; font-weight: 600; color: var(--text-secondary); }
 
-    .audio-options-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
+    .audio-options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 
     .audio-option-btn {
       background: #ffffff;
@@ -847,13 +827,7 @@
       font-weight: 600;
     }
     .audio-unavailable-notice.visible { display: flex; }
-    .audio-unavailable-notice svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      stroke: currentColor;
-      fill: none;
-    }
+    .audio-unavailable-notice svg { width: 18px; height: 18px; flex-shrink: 0; stroke: currentColor; fill: none; }
 
     .generation-progress-box {
       display: none;
@@ -893,12 +867,20 @@
       height: 44px;
       border-radius: 50%;
       overflow: hidden;
-      background: #eef2ff;
+      background: #ffffff;
       border: 1px solid var(--border-light);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+    }
+
+    .help-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4px;
+      display: block;
     }
 
     .help-title-row { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 800; line-height: 1.25; }
@@ -984,13 +966,8 @@
       margin-bottom: 20px;
     }
 
-    .profile-menu-wrap {
-      position: relative;
-      flex-shrink: 0;
-      padding-top: 2px;
-    }
+    .profile-menu-wrap { position: relative; flex-shrink: 0; padding-top: 2px; }
 
-    /* Zupee-scale bold hamburger menu */
     .profile-three-line-btn {
       background: transparent;
       border: none;
@@ -1002,10 +979,7 @@
       justify-content: center;
     }
 
-    .profile-three-line-btn svg {
-      width: 34px;
-      height: 34px;
-    }
+    .profile-three-line-btn svg { width: 34px; height: 34px; }
 
     .profile-menu-dropdown {
       display: none;
@@ -1021,10 +995,7 @@
       z-index: 50;
     }
 
-    .profile-menu-dropdown.open {
-      display: flex;
-      flex-direction: column;
-    }
+    .profile-menu-dropdown.open { display: flex; flex-direction: column; }
 
     .profile-menu-item {
       width: 100%;
@@ -1040,23 +1011,11 @@
       cursor: pointer;
     }
 
-    .profile-menu-item:hover {
-      background: var(--bg-subtle);
-    }
+    .profile-menu-item:hover { background: var(--bg-subtle); }
 
-    .policy-page-view {
-      display: none;
-    }
-
-    .policy-page-view.active {
-      display: block;
-    }
-
-    .policy-top-bar {
-      display: flex;
-      align-items: center;
-      margin-bottom: 14px;
-    }
+    .policy-page-view { display: none; }
+    .policy-page-view.active { display: block; }
+    .policy-top-bar { display: flex; align-items: center; margin-bottom: 14px; }
 
     .policy-heading-center {
       font-size: clamp(28px, 5vw, 38px);
@@ -1078,27 +1037,8 @@
       line-height: 1.65;
     }
 
-    .policy-content-card p {
-      margin-bottom: 12px;
-    }
-
-    .policy-content-card p:last-child {
-      margin-bottom: 0;
-    }
-
-    .policy-content-card ul {
-      margin: 8px 0 12px 20px;
-    }
-
-    .policy-content-card li {
-      margin-bottom: 8px;
-    }
-
-    .policy-content-card a {
-      color: #0f1115;
-      font-weight: 700;
-      text-decoration: underline;
-    }
+    .policy-content-card p { margin-bottom: 12px; }
+    .policy-content-card p:last-child { margin-bottom: 0; }
 
     .profile-page-title { font-size: clamp(24px, 4vw, 30px); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 2px; }
     .profile-page-sub { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 0; }
@@ -1224,10 +1164,7 @@
     }
 
     .bio-textarea:focus,
-    .bio-textarea:focus-visible {
-      border-color: var(--border-medium);
-      outline: none;
-    }
+    .bio-textarea:focus-visible { border-color: var(--border-medium); outline: none; }
     .bio-textarea::-webkit-resizer { display: none; }
 
     .bottom-nav {
@@ -1337,12 +1274,7 @@
     .modal-actions-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
     #activationFormState .modal-actions-stack { margin-top: 10px; }
 
-    .activation-desc {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      margin-bottom: 10px;
-      line-height: 1.45;
-    }
+    .activation-desc { font-size: 13.5px; color: var(--text-secondary); margin-bottom: 10px; line-height: 1.45; }
 
     .key-input {
       width: 100%;
@@ -1353,14 +1285,9 @@
       font-family: inherit;
       font-size: 15px;
       font-weight: 600;
-      margin-bottom: 0;
     }
 
-    .key-input:focus,
-    .key-input:focus-visible {
-      border-color: var(--border-medium);
-      outline: none;
-    }
+    .key-input:focus, .key-input:focus-visible { border-color: var(--border-medium); outline: none; }
     .key-input.shake { border-color: var(--danger-red); animation: keyShake 0.28s ease; }
 
     @keyframes keyShake {
@@ -1369,20 +1296,14 @@
       75% { transform: translateX(5px); }
     }
 
-    .activation-error-msg {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--danger-red);
-      min-height: 0;
-      margin-bottom: 0;
-    }
+    .activation-error-msg { font-size: 13px; font-weight: 600; color: var(--danger-red); }
 
     .activation-success-panel {
       display: none;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 14px 10px 14px;
+      padding: 14px 10px;
     }
 
     .activation-success-panel.active { display: flex; }
@@ -1577,14 +1498,6 @@
           <img src="https://kineo.live/logo.png" alt="Kineo" class="brand-logo-sm" />
           <span class="brand-wordmark">Kineo</span>
         </div>
-
-        <button id="createPlanPillBtn" type="button" class="kineo-plan-pill" aria-label="Subscription status">
-          <svg class="kineo-diamond-svg" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#2B7FFF" d="M6.6 3.5h10.8L22 9.4l-9.2 11.1a1.05 1.05 0 0 1-1.6 0L2 9.4l4.6-5.9z"/>
-            <path class="kineo-diamond-sparkle" fill="#FFFFFF" d="M12 7.2l1.1 2.5L15.6 11l-2.5 1.1L12 14.6l-1.1-2.5L8.4 11l2.5-1.3L12 7.2z"/>
-          </svg>
-          <span id="createPlanPillLabel">Upgrade</span>
-        </button>
       </div>
 
       <div class="studio-mode-switch-wrap">
@@ -1700,16 +1613,7 @@
     <section id="tabHelp" class="tab-container help-full-bleed" role="tabpanel">
       <div class="help-header">
         <div class="help-avatar-wrap" aria-hidden="true">
-          <svg width="44" height="44" viewBox="0 0 64 64" fill="none">
-            <circle cx="32" cy="32" r="32" fill="#EEF2FF"/>
-            <path d="M16 58C17.5 48.5 24 44 32 44C40 44 46.5 48.5 48 58" fill="#4F46E5"/>
-            <path d="M18 32C18 22.5 24 16 32 16C40 16 46.5 22.5 46 32V41H18V32Z" fill="#1E1B4B"/>
-            <circle cx="32" cy="29" r="10.5" fill="#FDE68A"/>
-            <path d="M21.5 28C22 21 26.5 17 32 17C37.5 17 42 21 42.5 28C39.5 24.5 35.5 22.5 32 22.5C28.5 22.5 24.5 24.5 21.5 28Z" fill="#1E1B4B"/>
-            <circle cx="28.5" cy="29.5" r="1.4" fill="#111827"/>
-            <circle cx="35.5" cy="29.5" r="1.4" fill="#111827"/>
-            <path d="M29.2 33.8C30.4 35.1 33.6 35.1 34.8 33.8" stroke="#9F1239" stroke-width="1.6" stroke-linecap="round"/>
-          </svg>
+          <img src="https://kineo.live/logo.png" alt="Kineo Support Logo" class="help-avatar-img" />
         </div>
 
         <div class="help-header-meta">
@@ -1962,17 +1866,8 @@
         <button type="button" class="modal-close-btn" data-close-modal="activationModal" aria-label="Close">×</button>
       </div>
       <div id="activationFormState">
-        <p class="activation-desc">
-          Enter your activation key to unlock Kineo Ultra lifetime access.
-        </p>
-        <input
-          id="activationKeyInput"
-          type="text"
-          class="key-input"
-          placeholder="Enter activation key"
-          autocomplete="off"
-          aria-label="Activation Key"
-        />
+        <p class="activation-desc">Enter your activation key to unlock Kineo Ultra lifetime access.</p>
+        <input id="activationKeyInput" type="text" class="key-input" placeholder="Enter activation key" autocomplete="off" aria-label="Activation Key" />
         <div id="activationErrorMsg" class="activation-error-msg" aria-live="polite"></div>
         <div class="modal-actions-stack">
           <button id="activateKeySubmitBtn" type="button" class="btn-primary-pill">Activate Access</button>
@@ -1985,9 +1880,7 @@
           </svg>
         </div>
         <div style="font-size:18px;font-weight:800;margin-bottom:4px;">Payment Verified</div>
-        <div style="font-size:13.5px;font-weight:600;color:var(--success-green);">
-          Kineo Ultra lifetime access is now active.
-        </div>
+        <div style="font-size:13.5px;font-weight:600;color:var(--success-green);">Kineo Ultra lifetime access is now active.</div>
       </div>
     </div>
   </div>
@@ -2049,8 +1942,7 @@
     const REFUND_BENEFIT = {
       title: "7-Day Refund Guarantee",
       sub: "Easy refund within 7 days if unsatisfied",
-      icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline>',
-      centered: false
+      icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline>'
     };
 
     let currentUser = null;
@@ -2083,30 +1975,18 @@
     const serverSyncedUtcMs = Date.now();
 
     function getNormalizedNowMs() {
-      if (typeof performance !== "undefined") {
-        return serverSyncedUtcMs + (performance.now() - BOOT_PERF_NOW);
-      }
-      return Date.now();
+      return typeof performance !== "undefined" ? serverSyncedUtcMs + (performance.now() - BOOT_PERF_NOW) : Date.now();
     }
 
     function getFormattedIndianTime(dateObj = new Date(getNormalizedNowMs())) {
-      return dateObj.toLocaleTimeString("en-IN", {
-        timeZone: "Asia/Kolkata",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: true
-      }).toUpperCase();
+      return dateObj.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: true }).toUpperCase();
     }
 
     let activeModalEl = null;
     let lastFocusedElement = null;
 
     function getFocusableElements(container) {
-      return Array.from(
-        container.querySelectorAll(
-          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        )
-      ).filter((el) => el.offsetParent !== null);
+      return Array.from(container.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter((el) => el.offsetParent !== null);
     }
 
     function openModal(modalId) {
@@ -2116,9 +1996,7 @@
       activeModalEl = el;
       el.classList.add("open");
       const focusables = getFocusableElements(el);
-      if (focusables.length > 0) {
-        setTimeout(() => focusables[0].focus(), 30);
-      }
+      if (focusables.length > 0) setTimeout(() => focusables[0].focus(), 30);
     }
 
     function closeModal(modalId) {
@@ -2155,20 +2033,13 @@
         if (focusables.length === 0) return;
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
 
     document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
-      backdrop.addEventListener("click", (e) => {
-        if (e.target === backdrop) closeModal(backdrop.id);
-      });
+      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModal(backdrop.id); });
     });
 
     document.querySelectorAll("[data-close-modal]").forEach((btn) => {
@@ -2386,12 +2257,7 @@
 
       const localPro = safeStorageGet(`kineo_v1_${user.uid}_pro_active`) === "true" ||
         (safeStorageGet("kineo_v1_locked_pro_active") === "true" && safeStorageGet("kineo_v1_locked_pro_uid") === user.uid);
-      const localActivatedAt = parseInt(
-        safeStorageGet(`kineo_v1_${user.uid}_sub_activated_at_ms`) ||
-        safeStorageGet("kineo_v1_locked_sub_activated_at_ms") ||
-        "0",
-        10
-      );
+      const localActivatedAt = parseInt(safeStorageGet(`kineo_v1_${user.uid}_sub_activated_at_ms`) || safeStorageGet("kineo_v1_locked_sub_activated_at_ms") || "0", 10);
       cloudSubActive = localPro;
       cloudSubActivatedAtMs = localActivatedAt > 0 ? localActivatedAt : null;
       const anchorMs = getUserTimerAnchorMs(user);
@@ -2451,8 +2317,7 @@
     const turnstileSignupWrap = document.getElementById("turnstileSignupWrap");
 
     function getTurnstileWidgetEl() {
-      if (!turnstileSignupWrap) return null;
-      return turnstileSignupWrap.querySelector(".cf-turnstile") || turnstileSignupWrap;
+      return turnstileSignupWrap ? (turnstileSignupWrap.querySelector(".cf-turnstile") || turnstileSignupWrap) : null;
     }
 
     window.onTurnstileVerified = function (token) { turnstileToken = token || "verified"; if (authMode === "signup") setAuthMessage(""); };
@@ -2495,10 +2360,8 @@
       const isSignUp = mode === "signup";
       const signUpTab = document.getElementById("modeSignUpTab");
       const signInTab = document.getElementById("modeSignInTab");
-      signUpTab.classList.toggle("active", isSignUp);
-      signUpTab.setAttribute("aria-selected", String(isSignUp));
-      signInTab.classList.toggle("active", !isSignUp);
-      signInTab.setAttribute("aria-selected", String(!isSignUp));
+      signUpTab.classList.toggle("active", isSignUp); signUpTab.setAttribute("aria-selected", String(isSignUp));
+      signInTab.classList.toggle("active", !isSignUp); signInTab.setAttribute("aria-selected", String(!isSignUp));
 
       document.getElementById("authMainHeading").textContent = isSignUp ? "Create your account" : "Log in to Kineo";
       document.getElementById("authMainSubtitle").textContent = isSignUp
@@ -2552,19 +2415,11 @@
       emailAuthSubmitBtn.textContent = authMode === "signup" ? "Creating account..." : "Logging in...";
 
       try {
-        if (authMode === "signup") {
-          const cred = await auth.createUserWithEmailAndPassword(email, password);
-          if (epoch !== authEpoch) return;
-          if (cred && cred.user) {
-            await enterAuthenticatedApp(cred.user, epoch);
-          }
-        } else {
-          const cred = await auth.signInWithEmailAndPassword(email, password);
-          if (epoch !== authEpoch) return;
-          if (cred && cred.user) {
-            await enterAuthenticatedApp(cred.user, epoch);
-          }
-        }
+        const cred = authMode === "signup"
+          ? await auth.createUserWithEmailAndPassword(email, password)
+          : await auth.signInWithEmailAndPassword(email, password);
+        if (epoch !== authEpoch) return;
+        if (cred && cred.user) await enterAuthenticatedApp(cred.user, epoch);
       } catch (err) {
         if (authMode === "signup") resetTurnstileWidget();
         const code = err && err.code ? err.code : "";
@@ -2680,8 +2535,8 @@
       document.querySelectorAll(".nav-item").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === nextTab));
       document.getElementById("navCreateBtn").classList.toggle("active", nextTab === "create");
 
-      if (nextTab === "profile") { showProfileOverview(); renderProfileData(); }
-      else if (nextTab === "help") { initHelpChat(); }
+      if (nextTab === "profile") showProfileOverview();
+      else if (nextTab === "help") initHelpChat();
       else if (nextTab === "subscription") { ensureSubscriptionTabAnchor(); updateOfferCountdownDisplay(); syncSubscriptionUI(); }
 
       if (!isHelpTab) window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2699,9 +2554,7 @@
       renderBenefitsLists();
       const pillLabel = active ? "Ultra" : "Upgrade";
       const homePillLabel = document.getElementById("homePlanPillLabel");
-      const createPillLabel = document.getElementById("createPlanPillLabel");
       if (homePillLabel) homePillLabel.textContent = pillLabel;
-      if (createPillLabel) createPillLabel.textContent = pillLabel;
 
       document.getElementById("homePremiumHeading").textContent = active ? "YOUR PREMIUM BENEFITS" : "GO PRO / PREMIUM";
       document.getElementById("homeUpgradeBtnWrap").classList.toggle("hidden", active);
@@ -2721,8 +2574,7 @@
       const anchor = normalizeAnchorMs(userCycleAnchorMs, getUserTimerAnchorMs(currentUser));
       userCycleAnchorMs = anchor;
       const elapsedMs = Math.max(0, nowMs - anchor);
-      const totalCycleMs = TWENTY_FOUR_HOURS_MS;
-      const remainingMs = totalCycleMs - (elapsedMs % totalCycleMs);
+      const remainingMs = TWENTY_FOUR_HOURS_MS - (elapsedMs % TWENTY_FOUR_HOURS_MS);
       const remainingSec = Math.max(0, Math.ceil(remainingMs / 1000) - 1);
       const hrs = String(Math.floor(remainingSec / 3600)).padStart(2, "0");
       const mins = String(Math.floor((remainingSec % 3600) / 60)).padStart(2, "0");
@@ -2881,10 +2733,7 @@
       } else {
         videoPromptInput.classList.remove("html-paste-mode");
         videoPromptInput.placeholder = "Write your prompt here...";
-        videoPromptInput.setAttribute(
-          "aria-label",
-          studioMode === "images" ? "Image generation prompt" : "Video generation prompt"
-        );
+        videoPromptInput.setAttribute("aria-label", studioMode === "images" ? "Image generation prompt" : "Video generation prompt");
         genBtn.textContent = studioMode === "images" ? "Generate Image" : "Generate Video";
       }
     }
@@ -2978,10 +2827,7 @@
     }
 
     function getAudioClientOrigin() {
-      if (AUDIO_ALLOWED_ORIGINS.includes(window.location.origin)) {
-        return window.location.origin;
-      }
-      return "https://kineo.live";
+      return AUDIO_ALLOWED_ORIGINS.includes(window.location.origin) ? window.location.origin : "https://kineo.live";
     }
 
     function slugifyPrompt(prompt) {
@@ -3042,18 +2888,10 @@
 
     function handlePrimaryStudioAction() {
       if (mediaWorkflowStage === "prompt" && videoPromptInput.value.trim().length < 1) {
-        setStudioFeedback(
-          studioMode === "audio"
-            ? "Please enter text or a story to generate AI voice."
-            : "Please enter a prompt.",
-          "error"
-        );
+        setStudioFeedback(studioMode === "audio" ? "Please enter text or a story to generate AI voice." : "Please enter a prompt.", "error");
         return;
       }
-      if (!isSubscribed()) {
-        openModal("subRequiredModal");
-        return;
-      }
+      if (!isSubscribed()) { openModal("subRequiredModal"); return; }
       if (studioMode === "video" || studioMode === "images") {
         if (mediaWorkflowStage === "paste_html") handlePasteAndDirectDownload();
         else triggerSearchAndSwitchToPaste();
@@ -3096,12 +2934,7 @@
           const controller = new AbortController();
           const timer = setTimeout(() => controller.abort(), AUDIO_REQUEST_TIMEOUT_MS);
           try {
-            const res = await fetch(proxyUrl, {
-              headers: { "X-Client-Origin": clientOrigin },
-              mode: "cors",
-              cache: "no-store",
-              signal: controller.signal
-            });
+            const res = await fetch(proxyUrl, { headers: { "X-Client-Origin": clientOrigin }, mode: "cors", cache: "no-store", signal: controller.signal });
             clearTimeout(timer);
             if (!res.ok) continue;
             const blob = await res.blob();
@@ -3109,9 +2942,7 @@
             if (!((blob.type || "").startsWith("audio") || blob.type === "application/octet-stream" || !blob.type)) continue;
             chunkBlob = blob;
             break;
-          } catch (e) {
-            clearTimeout(timer);
-          }
+          } catch (e) { clearTimeout(timer); }
         }
         if (!chunkBlob) return null;
         blobs.push(chunkBlob);
@@ -3155,16 +2986,8 @@
       let percent = 0, isBackendReady = false, resolvedAudioBlob = null, audioFailed = false;
 
       fetchRealSpeechAudioBlob(promptText, selectedAudioGender, detectedLang)
-        .then((blob) => {
-          if (runId !== generationRunId) return;
-          resolvedAudioBlob = blob;
-          isBackendReady = true;
-        })
-        .catch(() => {
-          if (runId !== generationRunId) return;
-          audioFailed = true;
-          isBackendReady = true;
-        });
+        .then((blob) => { if (runId === generationRunId) { resolvedAudioBlob = blob; isBackendReady = true; } })
+        .catch(() => { if (runId === generationRunId) { audioFailed = true; isBackendReady = true; } });
 
       generationInterval = setInterval(() => {
         if (runId !== generationRunId) { clearInterval(generationInterval); generationInterval = null; return; }
@@ -3312,32 +3135,23 @@
       if (/\b(refund|paise wapas|paisa wapas|money back|cancel subscription)\b/i.test(norm)) {
         return "Sorry Sir to hear that. 🙏 May I know how many days ago you purchased your Kineo subscription?";
       }
-
       if (/\b(payment|deduct|pending|failed|transaction|receipt|not activated|subscription not|lifetime access)\b/i.test(norm)) {
         if (/pending/i.test(norm)) {
           return "Sir, agar payment abhi pending show ho raha hai, toh please payment status verify karein. Agar payment deduct ho gaya hai lekin subscription activate nahi hua, toh @thekineo ko Telegram par contact karein. 💳";
         }
         return "Sorry Sir for the inconvenience. 🙏 Please @thekineo ko Telegram par message karein with your payment details so the team can check your subscription activation.";
       }
-
-      if (/\b(watermark|no watermark)\b/i.test(norm)) {
-        return "No Sir! Kineo supports zero-watermark video exports. ✅";
-      }
-      if (/\b(commercial|youtube|client project|monetize)\b/i.test(norm)) {
-        return "Yes Sir! Commercial use rights are included for client and channel content, subject to applicable laws and third-party rights. ✅";
-      }
+      if (/\b(watermark|no watermark)\b/i.test(norm)) return "No Sir! Kineo supports zero-watermark video exports. ✅";
+      if (/\b(commercial|youtube|client project|monetize)\b/i.test(norm)) return "Yes Sir! Commercial use rights are included for client and channel content, subject to applicable laws and third-party rights. ✅";
       if (/\b(lifetime|expire|unlimited|limit|8k|benefits|plan|subscription)\b/i.test(norm)) {
         return "Sir, Kineo Lifetime Subscription includes unlimited AI videos, unlimited images, premium multilingual voices, Ultra 8K video quality, zero-watermark exports, commercial use rights and more. ✅";
       }
-
       if (/\b(voice|audio).*(bad|poor|robotic|unnatural|low|quality|bekar|kharab)\b|\b(robotic voice|bad voice)\b/i.test(norm)) {
         return "Sorry Sir for the inconvenience. 🙏 We are currently working on improving the voice quality. An upcoming update will bring better voice options and improvements. Thank you for your patience.";
       }
-
       if (/\b(blur|blurry|low quality|poor quality|bad resolution|quality not good|quality is terrible)\b/i.test(norm)) {
         return "Sorry Sir for the inconvenience. 🙏 Please ensure that you are using a clear and detailed prompt and that your device and browser are working properly.\n\nIf the issue continues, please contact @thekineo on Telegram so the team can check it.";
       }
-
       if (/\b(download|save|gallery)\b/i.test(norm) && /\b(audio|voice|narration)\b/i.test(norm)) {
         return "Sir, agar audio player mein download option available hai, toh usse audio save karein. Agar download option available nahi hai, toh aap apne device ke screen recording feature ka use kar sakte hain. 🎙️";
       }
@@ -3347,42 +3161,32 @@
       if (/\b(download|save|gallery)\b/i.test(norm)) {
         return "Sir, agar download option available nahi dikh raha hai, toh aap apne device ke according screen recording se video save kar sakte hain. 🎬\n\nAgar video player mein download option available hai, toh uska use karke directly save karein.";
       }
-
       if (/\b(audio|voice|narration|male voice|female voice)\b/i.test(norm) && /\b(not working|not generating|error|stuck|fail|nahi chal|nahi ban)\b/i.test(norm)) {
         return "Sir, please Audio Creation section mein apna required text enter karein, Male ya Female voice select karein aur Generate par click karein. 🎙️\n\nAgar phir bhi audio generate nahi ho raha hai, toh @thekineo ko Telegram par message karein.";
       }
       if (/\b(audio|voice|narration|male voice|female voice)\b/i.test(norm) && /\b(kaise|how|create|generate|banaye|select)\b/i.test(norm)) {
         return "Sir, Audio generate karna bahut simple hai. 🎙️\n\n1. Kineo ka Audio Creation section open karein.\n2. Jo dialogue ya narration chahiye, woh enter karein.\n3. Male ya Female voice select karein.\n4. Generate option par click karein.\n5. Aapka audio generate ho jayega.\n\nAap apni requirement ke according voice select kar sakte hain. ✅";
       }
-
       if (/\b(image|photo|artwork|pic)\b/i.test(norm) && /\b(not working|not generating|error|stuck|fail|nahi chal|nahi ban)\b/i.test(norm)) {
         return "Sir, please apna image prompt properly enter karein aur Generate par click karein. 🎨\n\nGemini open hone par automatically copied ready-made message paste karein.\n\n1. Gemini se HTML code generate karwayein.\n2. HTML code copy karein.\n3. Kineo mein wapas aayein.\n4. HTML code paste karein.\n5. Generate par click karein.\n\nAgar code copy nahi ho raha hai, toh use chhote-chhote parts mein copy karein. Mobile clipboard limit bhi error ka reason ho sakti hai.";
       }
       if (/\b(image|photo|artwork|pic)\b/i.test(norm) && /\b(kaise|how|create|generate|banaye)\b/i.test(norm)) {
         return "Sir, AI Image generate karne ke liye ye steps follow karein. 🎨\n\n1. Kineo ka Image Creation section open karein.\n2. Apna image prompt enter karein.\n3. Generate par click karein.\n4. Gemini open hoga.\n5. Aapke device mein ready-made message automatically copy hoga.\n6. Gemini mein message paste karein.\n7. Gemini se milne wala HTML code copy karein.\n8. Kineo mein wapas aakar HTML paste karein.\n9. Generate par click karein.\n\nAapki AI image generate hone lagegi. ✅";
       }
-
       if (/\b(video|cartoon|animation)\b/i.test(norm) && /\b(not working|not generating|error|stuck|fail|nahi chal|nahi ban)\b/i.test(norm)) {
         return "Sir, please apna prompt properly enter karein aur Generate par click karein. 🎬\n\nUske baad Gemini open hoga. Aapke phone mein ek ready-made message automatically copy ho jayega.\n\n1. Gemini open hone par copied message paste karein.\n2. Gemini jo HTML code de, use copy karein.\n3. Kineo mein wapas aakar HTML paste karein.\n4. Generate par click karein.\n\nImportant: Agar HTML copy karte waqt error aa raha hai, toh use chhote-chhote parts mein copy karein. Mobile ki clipboard limit ki wajah se kabhi-kabhi poora code copy nahi hota.";
       }
       if (/\b(video|cartoon|animation)\b/i.test(norm) && /\b(kaise|how|create|generate|banaye|banega|work)\b/i.test(norm)) {
         return "Sir, Kineo AI se video generate karne ke liye ye simple steps follow karein. 🎬\n\n1. Kineo mein Video Creation section open karein.\n2. Apna video prompt ya story enter karein.\n3. Generate option par click karein.\n4. Gemini open hoga.\n5. Aapke device mein ek ready-made message automatically copy ho jayega.\n6. Gemini mein woh message paste karein.\n7. Gemini aapko HTML code provide karega.\n8. HTML code copy karke Kineo mein wapas aayein.\n9. Kineo ke required box mein HTML paste karein aur Generate par click karein.\n\nAapka video generation process start ho jayega. ✅";
       }
-
       if (/\b(html|copy|paste|gemini|blank|loading|crash|refresh|website|internet|button)\b/i.test(norm)) {
-        if (/gemini/i.test(norm)) {
-          return "Sir, please check your internet connection and make sure Gemini is accessible on your device. Kineo ke Generate process ko complete karne ke liye Gemini step follow karna zaroori hai. ℹ️";
-        }
-        if (/html|copy|paste/i.test(norm)) {
-          return "Sir, please check whether the complete HTML code has been copied and pasted correctly. Mobile clipboard limit ki wajah se code incomplete copy ho sakta hai. Aap HTML ko chhote parts mein copy kar sakte hain. ⚙️";
-        }
+        if (/gemini/i.test(norm)) return "Sir, please check your internet connection and make sure Gemini is accessible on your device. Kineo ke Generate process ko complete karne ke liye Gemini step follow karna zaroori hai. ℹ️";
+        if (/html|copy|paste/i.test(norm)) return "Sir, please check whether the complete HTML code has been copied and pasted correctly. Mobile clipboard limit ki wajah se code incomplete copy ho sakta hai. Aap HTML ko chhote parts mein copy kar sakte hain. ⚙️";
         return "Sir, please refresh the page and try again. Also check your internet connection and browser. Agar issue continue ho raha hai, toh @thekineo ko Telegram par message karein. 🙏";
       }
-
       if (/\b(prompt|story|script|example)\b/i.test(norm)) {
         return 'Sir, prompt ka matlab hai aap Kineo ko batate hain ki aapko kis tarah ka video ya image chahiye. Jitna clear aur detailed prompt hoga, output ko samajhna utna easy hoga. ✨\n\nExample video prompt:\n"Create a 3D animated cartoon story about a little boy exploring a magical forest, with expressive characters, beautiful backgrounds and natural narration."';
       }
-
       return "Sir, is issue mein aapko proper assistance dene ke liye please @thekineo ko Telegram par message karein. Wahan team aapki help karegi. 🙏";
     }
 
@@ -3476,7 +3280,6 @@
     }
 
     function closeEditProfileView() { showProfileOverview(); }
-
     function selectGenderPill(genderVal) { selectedEditGender = genderVal; renderGenderPills(); }
     function renderGenderPills() { document.querySelectorAll("#genderPillsContainer .gender-pill").forEach((btn) => btn.classList.toggle("selected", btn.dataset.gender === selectedEditGender)); }
     function updateBioCounter() { document.getElementById("bioCharCounter").textContent = `${document.getElementById("editBioTextarea").value.length} / 300`; }
@@ -3502,7 +3305,6 @@
     }, { once: true });
     document.getElementById("videoPosterLayer").addEventListener("click", playTutorialVideo);
     document.getElementById("homePlanPillBtn").addEventListener("click", () => switchTab("subscription"));
-    document.getElementById("createPlanPillBtn").addEventListener("click", () => switchTab("subscription"));
     document.getElementById("homeUpgradeBtn").addEventListener("click", () => switchTab("subscription"));
     document.getElementById("openPaymentModalBtn").addEventListener("click", openPaymentModal);
     document.getElementById("openActivationModalBtn").addEventListener("click", openActivationModal);
@@ -3517,18 +3319,10 @@
       switchTab("subscription");
     });
 
-    document.querySelectorAll(".studio-mode-btn").forEach((btn) => {
-      btn.addEventListener("click", () => setStudioMode(btn.dataset.mode));
-    });
-    document.querySelectorAll(".ratio-btn").forEach((btn) => {
-      btn.addEventListener("click", () => selectRatio(btn.dataset.ratio, btn));
-    });
-    document.querySelectorAll(".quality-btn").forEach((btn) => {
-      btn.addEventListener("click", () => selectQuality(btn.dataset.quality, btn));
-    });
-    document.querySelectorAll("#audioGenderGrid .audio-option-btn").forEach((btn) => {
-      btn.addEventListener("click", () => selectAudioGender(btn.dataset.gender, btn));
-    });
+    document.querySelectorAll(".studio-mode-btn").forEach((btn) => { btn.addEventListener("click", () => setStudioMode(btn.dataset.mode)); });
+    document.querySelectorAll(".ratio-btn").forEach((btn) => { btn.addEventListener("click", () => selectRatio(btn.dataset.ratio, btn)); });
+    document.querySelectorAll(".quality-btn").forEach((btn) => { btn.addEventListener("click", () => selectQuality(btn.dataset.quality, btn)); });
+    document.querySelectorAll("#audioGenderGrid .audio-option-btn").forEach((btn) => { btn.addEventListener("click", () => selectAudioGender(btn.dataset.gender, btn)); });
     document.getElementById("generateVideoBtn").addEventListener("click", handlePrimaryStudioAction);
     document.getElementById("helpChatForm").addEventListener("submit", handleHelpMessageSubmit);
 
@@ -3543,29 +3337,19 @@
       const wrap = document.getElementById("profileMenuWrap");
       if (wrap && !wrap.contains(e.target)) closeProfileMenu();
     });
-    document.querySelectorAll("[data-policy-page]").forEach((btn) => {
-      btn.addEventListener("click", () => openPolicyPage(btn.dataset.policyPage));
-    });
-    document.querySelectorAll(".close-policy-btn").forEach((btn) => {
-      btn.addEventListener("click", showProfileOverview);
-    });
+    document.querySelectorAll("[data-policy-page]").forEach((btn) => { btn.addEventListener("click", () => openPolicyPage(btn.dataset.policyPage)); });
+    document.querySelectorAll(".close-policy-btn").forEach((btn) => { btn.addEventListener("click", showProfileOverview); });
 
-    document.querySelectorAll('[data-action="edit-profile"]').forEach((el) => {
-      el.addEventListener("click", openEditProfileView);
-    });
+    document.querySelectorAll('[data-action="edit-profile"]').forEach((el) => { el.addEventListener("click", openEditProfileView); });
     document.getElementById("openEditProfileBtn").addEventListener("click", openEditProfileView);
     document.getElementById("logoutBtn").addEventListener("click", logoutCurrentUser);
     document.getElementById("closeEditProfileBackBtn").addEventListener("click", closeEditProfileView);
     document.getElementById("cancelEditProfileBtn").addEventListener("click", closeEditProfileView);
     document.getElementById("saveProfileBtn").addEventListener("click", saveProfileEdits);
     document.getElementById("editBioTextarea").addEventListener("input", updateBioCounter);
-    document.querySelectorAll("#genderPillsContainer .gender-pill").forEach((btn) => {
-      btn.addEventListener("click", () => selectGenderPill(btn.dataset.gender));
-    });
+    document.querySelectorAll("#genderPillsContainer .gender-pill").forEach((btn) => { btn.addEventListener("click", () => selectGenderPill(btn.dataset.gender)); });
 
-    document.querySelectorAll(".nav-item, #navCreateBtn").forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
+    document.querySelectorAll(".nav-item, #navCreateBtn").forEach((btn) => { btn.addEventListener("click", () => switchTab(btn.dataset.tab)); });
   </script>
 </body>
 </html>
