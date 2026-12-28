@@ -844,43 +844,6 @@
     .progress-fill { width: 0%; height: 100%; background: var(--accent-black); transition: width 0.25s ease; }
     .progress-subnote { font-size: 12.5px; font-weight: 600; color: var(--text-secondary); margin-top: 8px; }
 
-    .help-header {
-      padding: 12px 18px;
-      background: #ffffff;
-      border-bottom: 1px solid var(--border-light);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-      z-index: 10;
-    }
-
-    .help-header-meta {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
-    }
-
-    /* Clean Geometric Spark icon without circular border/background */
-    .help-avatar-wrap {
-      width: 38px;
-      height: 38px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .help-spark-svg {
-      width: 36px;
-      height: 36px;
-      display: block;
-    }
-
-    .help-title-row { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 800; line-height: 1.25; }
-    .help-status-row { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--success-green); line-height: 1.25; }
-
     .chat-messages-area {
       flex: 1 1 auto;
       min-height: 0;
@@ -1414,7 +1377,7 @@
         <div class="video-poster-layer" id="videoPosterLayer">
           <img
             id="videoPosterImg"
-            src="https://img.youtube.com/vi/IU2V7rVs0ig/maxresdefault.jpg"
+            src="https://img.youtube.com/vi/5chSvhAKZAU/maxresdefault.jpg"
             alt="Kineo Tutorial Video Thumbnail"
             class="video-poster-img"
           />
@@ -1606,41 +1569,6 @@
     </section>
 
     <section id="tabHelp" class="tab-container help-full-bleed" role="tabpanel">
-      <div class="help-header">
-        <div class="help-avatar-wrap" aria-hidden="true">
-          <svg class="help-spark-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Kineo Support">
-            <defs>
-              <linearGradient id="kineoGeoSparkGrad" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#06B6D4" />
-                <stop offset="50%" stop-color="#4F46E5" />
-                <stop offset="100%" stop-color="#9333EA" />
-              </linearGradient>
-            </defs>
-            <path d="M24 5L29.1 18.9L43 24L29.1 29.1L24 43L18.9 29.1L5 24L18.9 18.9L24 5Z" stroke="url(#kineoGeoSparkGrad)" stroke-width="2.6" stroke-linejoin="round" fill="none" />
-            <path d="M12.5 12.5L17.2 14.3L14.3 17.2L12.5 12.5Z" fill="url(#kineoGeoSparkGrad)" opacity="0.9" />
-            <path d="M35.5 12.5L33.7 17.2L30.8 14.3L35.5 12.5Z" fill="url(#kineoGeoSparkGrad)" opacity="0.9" />
-            <path d="M35.5 35.5L30.8 33.7L33.7 30.8L35.5 35.5Z" fill="url(#kineoGeoSparkGrad)" opacity="0.9" />
-            <path d="M12.5 35.5L14.3 30.8L17.2 33.7L12.5 35.5Z" fill="url(#kineoGeoSparkGrad)" opacity="0.9" />
-            <path d="M24 15.5L26.5 21.5L32.5 24L26.5 26.5L24 32.5L21.5 26.5L15.5 24L21.5 21.5L24 15.5Z" fill="url(#kineoGeoSparkGrad)" opacity="0.22" />
-            <circle cx="24" cy="24" r="2.6" fill="url(#kineoGeoSparkGrad)" />
-          </svg>
-        </div>
-
-        <div class="help-header-meta">
-          <div class="help-title-row">
-            <span>Kineo</span>
-            <svg width="17" height="17" viewBox="0 0 24 24" aria-label="Verified">
-              <path fill="#F5B800" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34z"/>
-              <path fill="#FFFFFF" d="M10.5 16.2L6.8 12.5l1.4-1.4 2.3 2.3 5.3-5.3 1.4 1.4-6.7 7.6z"/>
-            </svg>
-          </div>
-          <div id="helpPresenceStatus" class="help-status-row">
-            <span class="live-dot"></span>
-            <span id="helpPresenceText">Online</span>
-          </div>
-        </div>
-      </div>
-
       <div id="chatMessagesArea" class="chat-messages-area" aria-live="polite"></div>
 
       <form id="helpChatForm" class="help-input-bar">
@@ -2555,7 +2483,7 @@
     function playTutorialVideo() {
       document.getElementById("videoPosterLayer").style.display = "none";
       const iframe = document.getElementById("tutorialIframe");
-      iframe.src = "https://www.youtube.com/embed/IU2V7rVs0ig?autoplay=1&rel=0&modestbranding=1";
+      iframe.src = "https://www.youtube.com/embed/5chSvhAKZAU?autoplay=1&rel=0&modestbranding=1";
       iframe.classList.add("active");
     }
 
@@ -3079,8 +3007,10 @@
     }
 
     function setHelpTypingState(isTyping) {
-      document.getElementById("helpPresenceStatus").classList.toggle("typing", isTyping);
-      document.getElementById("helpPresenceText").textContent = isTyping ? "typing..." : "Online";
+      const statusEl = document.getElementById("helpPresenceStatus");
+      const textEl = document.getElementById("helpPresenceText");
+      if (statusEl) statusEl.classList.toggle("typing", isTyping);
+      if (textEl) textEl.textContent = isTyping ? "typing..." : "Online";
     }
 
     function detectSupportLanguage(text) {
@@ -3311,7 +3241,7 @@
     document.getElementById("emailAuthForm").addEventListener("submit", handleEmailAuthSubmit);
 
     document.getElementById("videoPosterImg").addEventListener("error", function () {
-      this.src = "https://img.youtube.com/vi/IU2V7rVs0ig/hqdefault.jpg";
+      this.src = "https://img.youtube.com/vi/5chSvhAKZAU/hqdefault.jpg";
     }, { once: true });
     document.getElementById("videoPosterLayer").addEventListener("click", playTutorialVideo);
     document.getElementById("homePlanPillBtn").addEventListener("click", () => switchTab("subscription"));
