@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
   <meta name="color-scheme" content="light only" />
   <meta name="supported-color-schemes" content="light" />
   <meta name="theme-color" content="#ffffff" />
@@ -92,6 +92,15 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    *::-webkit-scrollbar,
+    *::-webkit-resizer {
+      display: none;
+      width: 0;
+      height: 0;
     }
 
     html, body {
@@ -102,6 +111,9 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       line-height: 1.5;
       overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: manipulation;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -405,7 +417,9 @@
       padding: 0;
       flex-direction: column;
       min-height: 0;
-      overflow: hidden;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
       background: #ffffff;
       z-index: 25;
       animation: none;
@@ -430,7 +444,6 @@
     .brand-logo-sm { width: 34px; height: 34px; object-fit: contain; }
     .brand-wordmark { font-size: 21px; font-weight: 800; letter-spacing: -0.025em; }
 
-    /* Balanced spacing between diamond icon and Upgrade/Ultra text */
     .kineo-plan-pill {
       display: inline-flex;
       align-items: center;
@@ -723,8 +736,6 @@
       font-size: 15px;
     }
 
-    .prompt-textarea::-webkit-resizer { display: none; }
-
     .prompt-textarea.html-paste-mode {
       min-height: 210px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
@@ -849,7 +860,6 @@
       min-height: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      touch-action: pan-y;
       overscroll-behavior: contain;
       padding: 16px;
       display: flex;
@@ -868,7 +878,8 @@
     .chat-bubble-row.user .chat-time-stamp { text-align: right; }
 
     .help-input-bar {
-      position: relative;
+      position: sticky;
+      bottom: 0;
       flex-shrink: 0;
       width: 100%;
       padding: 8px 12px;
@@ -1123,7 +1134,6 @@
 
     .bio-textarea:focus,
     .bio-textarea:focus-visible { border-color: var(--border-medium); outline: none; }
-    .bio-textarea::-webkit-resizer { display: none; }
 
     .bottom-nav {
       position: fixed;
@@ -1377,7 +1387,7 @@
         <div class="video-poster-layer" id="videoPosterLayer">
           <img
             id="videoPosterImg"
-            src="https://img.youtube.com/vi/5chSvhAKZAU/maxresdefault.jpg"
+            src="https://img.youtube.com/vi/fv3ldQmY3tg/maxresdefault.jpg"
             alt="Kineo Tutorial Video Thumbnail"
             class="video-poster-img"
           />
@@ -1858,6 +1868,7 @@
     const db = firebase.firestore();
     auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
 
+    const TUTORIAL_VIDEO_ID = "fv3ldQmY3tg";
     const ACTIVATION_KEY_SECRET = "D2H0A2N7";
     const TELEGRAM_CONFIRM_URL = "https://t.me/thekineo?text=I%20have%20purchased%20the%20subscription.%20Please%20activate%20my%20subscription.";
     const AUDIO_PROXY_WORKER_URL = "https://autumn-mountain-0cd3.kineoofficial.workers.dev/";
@@ -2464,8 +2475,6 @@
 
       const tabMap = { home: "tabHome", subscription: "tabSubscription", create: "tabCreate", help: "tabHelp", profile: "tabProfile" };
       const isHelpTab = nextTab === "help";
-      document.documentElement.style.overflow = isHelpTab ? "hidden" : "";
-      document.body.style.overflow = isHelpTab ? "hidden" : "";
 
       Object.values(tabMap).forEach((id) => document.getElementById(id).classList.remove("active"));
       document.getElementById(tabMap[nextTab]).classList.add("active");
@@ -2483,7 +2492,7 @@
     function playTutorialVideo() {
       document.getElementById("videoPosterLayer").style.display = "none";
       const iframe = document.getElementById("tutorialIframe");
-      iframe.src = "https://www.youtube.com/embed/5chSvhAKZAU?autoplay=1&rel=0&modestbranding=1";
+      iframe.src = `https://www.youtube.com/embed/${TUTORIAL_VIDEO_ID}?autoplay=1&rel=0&modestbranding=1`;
       iframe.classList.add("active");
     }
 
@@ -3241,7 +3250,7 @@
     document.getElementById("emailAuthForm").addEventListener("submit", handleEmailAuthSubmit);
 
     document.getElementById("videoPosterImg").addEventListener("error", function () {
-      this.src = "https://img.youtube.com/vi/5chSvhAKZAU/hqdefault.jpg";
+      this.src = `https://img.youtube.com/vi/${TUTORIAL_VIDEO_ID}/hqdefault.jpg`;
     }, { once: true });
     document.getElementById("videoPosterLayer").addEventListener("click", playTutorialVideo);
     document.getElementById("homePlanPillBtn").addEventListener("click", () => switchTab("subscription"));
