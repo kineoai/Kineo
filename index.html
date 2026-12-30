@@ -1448,7 +1448,7 @@
       </div>
 
       <div class="premium-section-header">
-        <span id="homePremiumHeading" class="premium-section-title">GO Ultra / PREMIUM</span>
+        <span id="homePremiumHeading" class="premium-section-title">GO ULTRA / PREMIUM</span>
       </div>
 
       <div id="homeBenefitsContainer" class="benefits-list"></div>
@@ -2490,12 +2490,12 @@
       const homePillLabel = document.getElementById("homePlanPillLabel");
       if (homePillLabel) homePillLabel.textContent = active ? "Ultra" : "Upgrade";
 
-      document.getElementById("homePremiumHeading").textContent = active ? "YOUR PREMIUM BENEFITS" : "GO PRO / PREMIUM";
+      document.getElementById("homePremiumHeading").textContent = active ? "YOUR ULTRA BENEFITS" : "GO ULTRA / PREMIUM";
       document.getElementById("homeUpgradeBtnWrap").classList.toggle("hidden", active);
       document.getElementById("offerLoopBanner").classList.toggle("hidden", active);
       document.getElementById("activePlanBanner").classList.toggle("visible", active);
       document.getElementById("pricingOfferCard").classList.toggle("hidden", active);
-      document.getElementById("subSectionHeading").textContent = active ? "Your Premium Benefits" : "Become a Lifetime Member";
+      document.getElementById("subSectionHeading").textContent = active ? "Your Ultra Benefits" : "Become a Lifetime Member";
       document.getElementById("subSectionSubheading").textContent = active
         ? "Active benefits unlocked with your Kineo Lifetime Plan:"
         : "Everything included in the Kineo Lifetime Subscription:";
