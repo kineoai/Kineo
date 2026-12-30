@@ -126,8 +126,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-
   <style>
     :root {
       color-scheme: light only;
@@ -397,8 +395,6 @@
 
     .auth-forgot-btn:hover { color: var(--text-primary); text-decoration: underline; }
 
-    .turnstile-signup-wrap { display: flex; justify-content: center; margin-top: 2px; }
-
     .auth-submit-btn, .btn-primary-pill {
       width: 100%;
       height: 52px;
@@ -414,6 +410,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      text-decoration: none;
       transition: background-color 0.15s ease, transform 0.15s ease;
     }
 
@@ -1293,17 +1290,6 @@
       cursor: pointer;
     }
 
-    .qr-preview-box {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 18px 14px 14px;
-      text-align: center;
-      margin-bottom: 12px;
-    }
-
-    .qr-preview-img { width: 220px; max-width: 100%; border-radius: 12px; display: block; margin: 0 auto; }
-    .qr-instruction-note { margin-top: 12px; font-size: 12.5px; color: var(--text-secondary); }
     .modal-actions-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
     #activationFormState .modal-actions-stack { margin-top: 10px; }
 
@@ -1410,17 +1396,6 @@
           <button id="forgotPasswordBtn" type="button" class="auth-forgot-btn">Forgot password?</button>
         </div>
 
-        <div id="turnstileSignupWrap" class="turnstile-signup-wrap">
-          <div
-            class="cf-turnstile"
-            data-sitekey="0x4AAAAAAG6iO3oPAAKcQeKV"
-            data-appearance="always"
-            data-callback="onTurnstileVerified"
-            data-expired-callback="onTurnstileExpired"
-            data-error-callback="onTurnstileError"
-          ></div>
-        </div>
-
         <button id="emailAuthSubmitBtn" type="submit" class="auth-submit-btn">Sign up</button>
       </form>
 
@@ -1512,7 +1487,7 @@
           <span class="price-strike">₹20,000</span>
           <span class="price-current">₹100</span>
         </div>
-        <button id="openPaymentModalBtn" type="button" class="btn-primary-pill">Get Lifetime Access</button>
+        <a id="openPaymentModalBtn" href="https://rzp.io/rzp/XyC1XwM" target="_blank" rel="noopener noreferrer" class="btn-primary-pill">Get Lifetime Access</a>
         <div>
           <button id="openActivationModalBtn" type="button" class="activation-link-btn">
             <span>Have an Activation Key?</span>
@@ -1811,7 +1786,7 @@
         <div class="policy-content-card">
           <p><strong>1. Information Collected:</strong> Account credentials (email/authentication identifiers), optional profile details (gender, bio), user-submitted prompts/scripts, and support or refund correspondence. Payment card/UPI PIN/CVV details are handled by the payment gateway and not stored by Kineo.</p>
           <p><strong>2. Purpose & Lawful Basis (DPDP Act Alignment):</strong> Data is processed to authenticate accounts, deliver AI workflows, prevent fraud/bot abuse, handle refunds/disputes, and meet statutory obligations. Personal data is not sold for unrelated third-party behavioral advertising.</p>
-          <p><strong>3. Disclosures & Sub-Processors:</strong> Technical processing may involve infrastructure, authentication, anti-bot verification, and payment providers (such as Firebase, Cloudflare Turnstile, and Razorpay) under confidentiality and security safeguards, or where required by law.</p>
+          <p><strong>3. Disclosures & Sub-Processors:</strong> Technical processing may involve infrastructure, authentication, and payment providers (such as Firebase and Razorpay) under confidentiality and security safeguards, or where required by law.</p>
           <p><strong>4. Retention, Security & User Rights:</strong> Records are retained only as long as necessary for active accounts, support resolution, tax/audit compliance, or legal defense. Users should never share OTPs, passwords, or banking PINs in support chats, and may request access, correction, or deletion via the contact channels below.</p>
           <p><strong>5. Grievance Redressal:</strong> Under applicable Indian IT/data-protection norms, privacy or billing grievances may be sent to Dhananjay Dwivedi at support@kineo.live or +91 84678 94654 (acknowledgement and resolution within statutory timelines).</p>
         </div>
@@ -1854,24 +1829,6 @@
   </div>
 
   <!-- ==================== MODALS ==================== -->
-  <div id="paymentModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="paymentModalTitle" class="modal-title">Lifetime Plan — ₹100</h3>
-        <button type="button" class="modal-close-btn" data-close-modal="paymentModal" aria-label="Close">×</button>
-      </div>
-      <div class="qr-preview-box">
-        <img src="https://kineo.live/qr.png" alt="Kineo Payment QR Code" class="qr-preview-img" />
-        <p class="qr-instruction-note">
-          Scan this QR code using PhonePe, Paytm, GPay, or any UPI app (or take a screenshot to upload), then tap <strong>Confirm Payment</strong> to activate your access.
-        </p>
-      </div>
-      <div class="modal-actions-stack">
-        <button id="confirmPaymentBtn" type="button" class="btn-primary-pill">Confirm Payment</button>
-      </div>
-    </div>
-  </div>
-
   <div id="activationModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="activationModalTitle">
     <div class="modal-card">
       <div class="modal-header">
@@ -1935,7 +1892,7 @@
 
     const TUTORIAL_VIDEO_ID = "rfeDSKRUy6c";
     const ACTIVATION_KEY_SECRET = "D2H0A2N7";
-    const TELEGRAM_CONFIRM_URL = "https://t.me/thekineo?text=I%20have%20purchased%20the%20subscription.%20Please%20activate%20my%20subscription.";
+    const RAZORPAY_PAYMENT_URL = "https://rzp.io/rzp/XyC1XwM";
     const AUDIO_PROXY_WORKER_URL = "https://autumn-mountain-0cd3.kineoofficial.workers.dev/";
     const AUDIO_ALLOWED_ORIGINS = ["https://kineo.live", "https://www.kineo.live", "https://keno.live", "https://www.keno.live"];
     const AUDIO_REQUEST_TIMEOUT_MS = 12000;
@@ -1964,7 +1921,6 @@
     let isHydratingUserState = false;
     let authEpoch = 0;
     let authMode = "signup";
-    let turnstileToken = "";
     let studioMode = "video";
     let mediaWorkflowStage = "prompt";
     let lastSavedPromptText = "";
@@ -2334,23 +2290,6 @@
     const authPasswordLabel = document.getElementById("authPasswordLabel");
     const welcomeAuthTriggerBtn = document.getElementById("welcomeAuthTriggerBtn");
     const emailAuthForm = document.getElementById("emailAuthForm");
-    const turnstileSignupWrap = document.getElementById("turnstileSignupWrap");
-
-    function getTurnstileWidgetEl() {
-      return turnstileSignupWrap ? (turnstileSignupWrap.querySelector(".cf-turnstile") || turnstileSignupWrap) : null;
-    }
-
-    window.onTurnstileVerified = function (token) { turnstileToken = token || "verified"; if (authMode === "signup") setAuthMessage(""); };
-    window.onTurnstileExpired = function () { turnstileToken = ""; };
-    window.onTurnstileError = function () { turnstileToken = ""; };
-
-    function resetTurnstileWidget() {
-      turnstileToken = "";
-      const widgetEl = getTurnstileWidgetEl();
-      if (window.turnstile && typeof window.turnstile.reset === "function" && widgetEl) {
-        try { window.turnstile.reset(widgetEl); } catch (e) {}
-      }
-    }
 
     function setAuthMessage(text, isSuccess = false) {
       authStatusMsg.textContent = text;
@@ -2392,7 +2331,6 @@
       emailAuthSubmitBtn.textContent = isSignUp ? "Sign up" : "Log in";
       authPasswordInput.setAttribute("autocomplete", isSignUp ? "new-password" : "current-password");
       document.getElementById("forgotPasswordRow").style.display = isSignUp ? "none" : "flex";
-      if (turnstileSignupWrap) turnstileSignupWrap.style.display = isSignUp ? "flex" : "none";
     }
 
     function togglePasswordVisibility() {
@@ -2414,21 +2352,6 @@
       if (!email) { setAuthMessage("Please enter a valid email address."); return; }
       if (password.length < 8) { setAuthMessage("Password must be at least 8 characters long."); return; }
 
-      if (authMode === "signup") {
-        let token = turnstileToken;
-        const widgetEl = getTurnstileWidgetEl();
-        if (!token && window.turnstile && typeof window.turnstile.getResponse === "function" && widgetEl) {
-          try { token = window.turnstile.getResponse(widgetEl) || ""; } catch (e) {}
-        }
-        if (!token) {
-          if (window.turnstile && typeof window.turnstile.execute === "function" && widgetEl) {
-            try { window.turnstile.execute(widgetEl); } catch (e) {}
-          }
-          setAuthMessage("Please complete the human verification before signing up.");
-          return;
-        }
-      }
-
       const epoch = ++authEpoch;
       isProcessingAuth = true;
       emailAuthSubmitBtn.disabled = true;
@@ -2441,7 +2364,6 @@
         if (epoch !== authEpoch) return;
         if (cred && cred.user) await enterAuthenticatedApp(cred.user, epoch);
       } catch (err) {
-        if (authMode === "signup") resetTurnstileWidget();
         const code = err && err.code ? err.code : "";
         if (code === "auth/email-already-in-use") setAuthMessage("This email is already registered. Please switch to Log in.");
         else if (code === "auth/invalid-email") setAuthMessage("Please enter a valid email address.");
@@ -2477,7 +2399,6 @@
       if (!user || !user.uid || expectedEpoch !== authEpoch) return;
       isHydratingUserState = true;
       currentUser = user;
-      turnstileToken = "";
       userCycleAnchorMs = getUserTimerAnchorMs(user);
       const localAct = parseInt(safeStorageGet(`kineo_v1_${user.uid}_sub_activated_at_ms`) || "0", 10);
       cloudSubActivatedAtMs = localAct > 0 ? localAct : null;
@@ -2517,7 +2438,6 @@
         document.getElementById("mainApp").classList.remove("active");
         loginScreenEl.style.display = "flex";
         backToWelcomeOverview();
-        resetTurnstileWidget();
         updateOfferCountdownDisplay();
       }
     });
@@ -2629,9 +2549,6 @@
         }
       });
     });
-
-    function openPaymentModal() { openModal("paymentModal"); }
-    function confirmPaymentAndRedirectTelegram() { closeModal("paymentModal"); window.open(TELEGRAM_CONFIRM_URL, "_blank", "noopener,noreferrer"); }
 
     function openActivationModal() {
       resetActivationFormUI();
@@ -3308,9 +3225,8 @@
     document.getElementById("videoPosterLayer").addEventListener("click", playTutorialVideo);
     document.getElementById("homePlanPillBtn").addEventListener("click", () => switchTab("subscription"));
     document.getElementById("homeUpgradeBtn").addEventListener("click", () => switchTab("subscription"));
-    document.getElementById("openPaymentModalBtn").addEventListener("click", openPaymentModal);
+    document.getElementById("openPaymentModalBtn").setAttribute("href", RAZORPAY_PAYMENT_URL);
     document.getElementById("openActivationModalBtn").addEventListener("click", openActivationModal);
-    document.getElementById("confirmPaymentBtn").addEventListener("click", confirmPaymentAndRedirectTelegram);
     document.getElementById("activateKeySubmitBtn").addEventListener("click", submitActivationKey);
     document.getElementById("activationKeyInput").addEventListener("input", clearActivationErrorState);
     document.getElementById("activationKeyInput").addEventListener("keydown", (e) => {
